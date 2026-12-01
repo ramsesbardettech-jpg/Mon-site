@@ -660,7 +660,7 @@
           <div class="sh-body">
             <input class="cat-search" id="catQ" placeholder="Rechercher une prestation (réseau, logo, élevage…)" aria-label="Rechercher dans le catalogue" autocomplete="off">
             <div id="catList"></div>
-            <p class="sh-note">Répertoire officiel Rams Cod Innovation, édition 2026 : 55 domaines, plus de 1 400 prestations. Touchez un domaine pour en parler à l'assistant.</p>
+            <p class="sh-note">Répertoire officiel Rams Cod Innovation, édition 2026 : 55 domaines, plus de 1 400 prestations et 15 catégories d'infographie. Touchez un domaine pour en parler à l'assistant.</p>
           </div>
         </div>
         <div class="sheet" id="diagSheet" hidden>
@@ -906,9 +906,29 @@
     [54,'Communication visuelle et identité institutionnelle',9],
     [55,'Digitalisation des processus et services',9]
   ];
+  var INFO15 = [
+    ["Identité visuelle et branding","logos, charte graphique, brand book"],
+    ["Publicité et marketing","flyers, affiches, bannières"],
+    ["Communication institutionnelle et administrative","papier en-tête, cartes, rapports"],
+    ["Infographie numérique et réseaux sociaux","publications, stories, carrousels"],
+    ["Édition et mise en page","livres, magazines, rapports"],
+    ["Impression et signalétique","bâches, panneaux, roll-up"],
+    ["Packaging et emballage","étiquettes, boîtes, sachets"],
+    ["Événementiel et cérémonies","invitations, badges, backdrops"],
+    ["Graphisme commercial et produits personnalisés","t-shirts, mugs, gadgets"],
+    ["Illustration et création artistique","dessins, personnages, mascottes"],
+    ["Infographie scientifique, technique et pédagogique","schémas, planches, cours"],
+    ["Design web et interfaces numériques","maquettes, landing pages, UI"],
+    ["Motion design et animation graphique","logos animés, vidéos explicatives"],
+    ["Photographie et retouche numérique","portraits, produits, retouche"],
+    ["Technologies avancées et intelligence artificielle","visuels générés, création assistée"]
+  ];
+  var PROFILE_FACTS = "Entreprise : Rams Cod Innovation, Bunia (Ituri, RDC), dirigée par Kibundila Blaise Ramsès — technicien polyvalent en technologies de l'information et du numérique, concepteur et gestionnaire de projets, licencié en sciences agronomiques ; six ans d'expérience, 255 participants formés, quatre brevets de formation en infographie. Devise : Innovate, Build, Transform. Contacts : +243 814 856 353 / +243 993 598 248, kibundilablaise7@gmail.com.\n";
+  var INFO_BRIEF = "Catalogue infographie (15 catégories) : " + INFO15.map(function(x){ return x[0]; }).join(" ; ") + ".\n";
   var CAT_BRIEF = 'Référentiel officiel Rams Cod Innovation (catalogue 2026) — 55 domaines, plus de 1 400 prestations :\n'
     + CAT_PARTS.map(function(p,i){ return p.toUpperCase() + ' : ' + CAT55.filter(function(d){ return d[2]===i; }).map(function(d){ return d[1]; }).join(' ; ') + '.'; }).join('\n')
-    + '\nAppuie-toi sur ce référentiel pour nommer le bon domaine et la bonne prestation. Ne cite jamais de prix : renvoie vers un devis personnalisé.\n\n';
+    + '\n' + INFO_BRIEF + PROFILE_FACTS
+    + 'Appuie-toi sur ce référentiel pour nommer le bon domaine et la bonne prestation. Ne cite jamais de prix : renvoie vers un devis personnalisé.\n\n';
 
   function catRender(q){
     var box = $('catList'); if (!box) return;
@@ -921,7 +941,15 @@
       out += '<button type="button" class="cat-row" data-cat="' + d[0] + '"><b>' + d[0] + '</b><span>' + d[1] + '</span></button>';
       shown++;
     }
-    box.innerHTML = shown ? out : '<div class="cat-empty">Aucun domaine ne correspond à « ' + q + ' ». Décrivez votre besoin à l\'assistant, il vous orientera.</div>';
+    var infoShown = 0;
+    for (var j=0;j<INFO15.length;j++){
+      var it = INFO15[j];
+      if (q && it[0].toLowerCase().indexOf(q) === -1 && it[1].toLowerCase().indexOf(q) === -1) continue;
+      if (!infoShown) out += '<div class="cat-part">Infographie — 15 catégories (catalogue dédié)</div>';
+      out += '<button type="button" class="cat-row" data-info="' + j + '"><b>•</b><span>' + it[0] + ' <em style="font-style:normal;color:#7FA3C8;font-size:11.5px">(' + it[1] + ')</em></span></button>';
+      infoShown++;
+    }
+    box.innerHTML = (shown + infoShown) ? out : '<div class="cat-empty">Aucune prestation ne correspond à « ' + q + ' ». Décrivez votre besoin à l\'assistant, il vous orientera.</div>';
     $('catQ').setAttribute('data-count', shown);
   }
   function catOpen(){ $('catQ').value = ''; catRender(''); $('catSheet').hidden = false; setTimeout(function(){ try{ $('catQ').focus(); }catch(e){} }, 60); }
@@ -1378,6 +1406,13 @@
   $('catList').addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('.cat-row') : null;
     if (!b) return;
+    if (b.getAttribute('data-info') !== null){
+      var it = INFO15[parseInt(b.getAttribute('data-info'),10)];
+      if (!it || busy) return;
+      $('catSheet').hidden = true;
+      ask('Catalogue infographie, catégorie « ' + it[0] + ' » (' + it[1] + '). Présentez-moi ce que Rams Cod Innovation réalise dans cette catégorie, puis dites-moi comment demander un devis.');
+      return;
+    }
     var n = b.getAttribute('data-cat');
     var d = null; for (var i=0;i<CAT55.length;i++){ if (String(CAT55[i][0]) === n) d = CAT55[i]; }
     if (!d || busy) return;
