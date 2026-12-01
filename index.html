@@ -435,8 +435,10 @@
   /* ===== v17 : cockpit conversation ===== */
   .sheet{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;
          background:linear-gradient(180deg,rgba(12,19,36,.985),rgba(8,13,26,.99));backdrop-filter:blur(10px);
-         animation:fade .18s ease both}
+         animation:sheetIn .18s ease both}
+  @keyframes sheetIn{from{opacity:0}to{opacity:1}}
   .sheet[hidden]{display:none}
+  .sheet{transform:none !important}
   .sh-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.07)}
   .sh-head b{font-size:13.5px;letter-spacing:-.1px}
   .sh-x{width:32px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);
