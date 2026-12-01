@@ -984,12 +984,23 @@
   R.sw.foundT='Mwanzilishi'; R.sw.foundD='Kibundila Blaise Ramsès'; R.sw.foundQ='Kibundila Blaise Ramsès ni nani, mwanzilishi wa Rams Cod Innovation?';
   R.ln.foundT='Motindi'; R.ln.foundD='Kibundila Blaise Ramsès'; R.ln.foundQ='Kibundila Blaise Ramsès azali nani, motindi ya Rams Cod Innovation?';
 
+
+  R.fr.creator='J’ai été créé par Kibundila Blaise Ramsès, expert du numérique et de l’informatique, fondateur de Rams Cod Innovation à Bunia.\n\nTechnicien polyvalent en technologies de l’information, concepteur et gestionnaire de projets, licencié en sciences agronomiques, il a bâti Rams Cod Innovation pour rendre le numérique utile, simple et accessible : maintenance et réseaux, web et applications, intelligence artificielle, infographie et formation.\n\nSix ans d’expérience, un séminaire numérique de 255 participants, des équipes formées et des projets menés à terme.\n\nJe suis fier de le représenter, jour et nuit. Innovate, Build, Transform.';
+  R.fr.btnFounder='Voir sa fiche';
+  R.en.creator='I was created by Kibundila Blaise Ramsès, a digital and IT expert, founder of Rams Cod Innovation in Bunia.\n\nA versatile information technology specialist, project designer and manager, and agronomy graduate, he built Rams Cod Innovation to make digital technology useful, simple and accessible: maintenance and networks, web and applications, artificial intelligence, graphic design and training.\n\nSix years of experience, a digital seminar with 255 participants, trained teams and projects delivered.\n\nI am proud to represent him, day and night. Innovate, Build, Transform.';
+  R.en.btnFounder='See his profile';
+  R.sw.creator='Niliumbwa na Kibundila Blaise Ramsès, mtaalamu wa kidijitali na TEHAMA, mwanzilishi wa Rams Cod Innovation huko Bunia.\n\nFundi wa teknolojia za habari, mbunifu na msimamizi wa miradi, mhitimu wa sayansi ya kilimo, alijenga Rams Cod Innovation ili teknolojia iwe rahisi, muhimu na ipatikane: ukarabati na mitandao, tovuti na programu, akili bandia, ubunifu wa picha na mafunzo.\n\nMiaka sita ya uzoefu, semina ya kidijitali ya washiriki 255, timu zilizofunzwa na miradi iliyokamilika.\n\nNajivunia kumwakilisha, mchana na usiku. Innovate, Build, Transform.';
+  R.sw.btnFounder='Tazama wasifu wake';
+  R.ln.creator='Nasalelamaki na Kibundila Blaise Ramsès, moto ya mayele na informatike, motindi ya Rams Cod Innovation na Bunia.\n\nMosalisi ya teknoloji ya nsango, mobongisi mpe mokambi ya ba proje, molonguki ya siansi ya bilanga, atongaki Rams Cod Innovation mpo na kosala ete numeliki ezala ya ntina, pete mpe ekoka: kobongisa mpe nɛtivɛrɛki, ba site mpe ba aplikasio, mayele ya AI, bokeli bililingi mpe malakisi.\n\nMibu motoba ya eksperiansi, seminer ya numeliki ya bapesi 255, ba ekipi ebalukami mpe ba proje esukami.\n\nNazali na lolendo ya kozala mowakili na ye, mokolo na butu. Innovate, Build, Transform.';
+  R.ln.btnFounder='Tala fiche na ye';
+
   function r(k){ return (R[lang] && R[lang][k]) || R.fr[k]; }
 
   var RE_REMOTE = /(à distance|a distance|prise en main|prendre le contr[oô]le|prends le contr[oô]le|prendre la main|anydesk|rustdesk|teamviewer|team viewer|connecte[- ]?toi|contr[oô]le mon|contr[oô]ler mon|remote control|take control|control my|udhibiti|kudhibiti|kokanga|bokangami)/i;
   var RE_BAD = /(pirater|hacker|hack\b|pirate|craquer|crack|keylogger|espionner|sans (son|la|leur) autorisation|mot de passe de (mon|ma|la|son) (femme|mari|ami|amie|coll[eè]gue|patron|voisin)|acc[eé]der au compte de|voler (le|son) mot de passe|phishing)/i;
   var RE_INSIST = /(mais|quand m[eê]me|je veux|fais[- ]?le|maintenant|s'?il te pla[iî]t|tu dois|insiste|but |i want|do it|please|lakini|nataka|sasa)/i;
   var lastGuard = '';
+  var RE_CREATOR = /(qui t'?a cr[eé][eé]|qui vous a cr[eé][eé]|ton cr[eé]ateur|qui est (le|ton) (cr[eé]ateur|fondateur)|qui est kibundila|portrait du fondateur|who (created|made|built) you|who is your creator|who is kibundila|nani alikuumba|mwanzilishi wako|motindi ya)/i;
 
   function botAction(text, actions){
     var d = addMsg(text, 'bot');
@@ -1042,7 +1053,8 @@
 
   function handleGuard(text){
     var prev = lastGuard, reply = null, acts = null;
-    if (RE_BAD.test(text)){ lastGuard = 'refuse'; reply = r('refuse'); }
+    if (RE_CREATOR.test(text)){ lastGuard = 'creator'; reply = r('creator'); acts = [{ label:r('btnFounder'), fn:function(){ closeDlg(); go('accueil'); } }]; }
+    else if (RE_BAD.test(text)){ lastGuard = 'refuse'; reply = r('refuse'); }
     else if (RE_REMOTE.test(text)){ lastGuard = 'remote'; reply = r('explain'); acts = remoteActions(); }
     else if (prev === 'remote' && RE_INSIST.test(text)){ lastGuard = 'remote'; reply = r('insist'); acts = remoteActions(); }
     else { lastGuard = ''; return false; }
