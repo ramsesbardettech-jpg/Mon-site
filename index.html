@@ -431,6 +431,42 @@
   .speak:hover{border-color:rgba(63,224,176,.55);color:#CFF3E7}
   .typing{background:linear-gradient(180deg,#16233D,#111B31);border:1px solid rgba(255,255,255,.075);
           border-radius:18px;border-bottom-left-radius:6px;padding:15px 17px;display:flex;gap:5px;align-self:flex-start}
+
+  /* ===== v17 : cockpit conversation ===== */
+  .sheet{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;
+         background:linear-gradient(180deg,rgba(12,19,36,.985),rgba(8,13,26,.99));backdrop-filter:blur(10px);
+         animation:fade .18s ease both}
+  .sheet[hidden]{display:none}
+  .sh-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.07)}
+  .sh-head b{font-size:13.5px;letter-spacing:-.1px}
+  .sh-x{width:32px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);
+        color:#A9BDD6;font-size:18px;line-height:1;cursor:pointer}
+  .sh-body{padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+  .sh-act{text-align:left;padding:13px 14px;border-radius:13px;border:1px solid rgba(255,255,255,.09);
+          background:rgba(19,31,55,.8);color:#E6EEFA;font-size:13.5px;cursor:pointer}
+  .sh-act:hover{border-color:rgba(63,224,176,.5)}
+  .sh-note{margin:6px 2px 0;font-size:11px;color:#8095B2;line-height:1.45}
+  .hrow{display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:13px;border:1px solid rgba(255,255,255,.08);
+        background:rgba(19,31,55,.7);cursor:pointer}
+  .hrow:hover{border-color:rgba(63,224,176,.45)}
+  .hrow.on{border-color:rgba(63,224,176,.6);background:rgba(18,166,124,.12)}
+  .hrow .hi{flex:1;min-width:0}
+  .hrow b{display:block;font-size:12.8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hrow span{display:block;font-size:10.5px;color:#8095B2;margin-top:3px}
+  .hrow .hx{border:0;background:none;color:#6F84A2;font-size:16px;cursor:pointer;padding:4px}
+  .findbar{position:absolute;left:10px;right:10px;top:64px;z-index:8;display:flex;align-items:center;gap:7px;
+           padding:8px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.1);
+           background:rgba(12,19,36,.97);box-shadow:0 20px 40px -26px rgba(0,0,0,.95)}
+  .findbar[hidden]{display:none}
+  .findbar input{flex:1;min-width:0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+                 border-radius:10px;padding:9px 11px;color:#fff;font-size:13px;font-family:inherit}
+  .findbar span{font-size:11px;color:#8095B2;white-space:nowrap}
+  .findbar button{width:30px;height:30px;border-radius:9px;border:1px solid rgba(255,255,255,.1);
+                  background:rgba(255,255,255,.03);color:#C6D6E8;cursor:pointer}
+  .msg.hit{box-shadow:0 0 0 2px rgba(63,224,176,.55),0 18px 34px -26px rgba(0,0,0,.95)}
+  .fb{font-size:13px;line-height:1;padding:6px 9px}
+  .fb.on{border-color:rgba(63,224,176,.7);background:rgba(18,166,124,.2)}
+  .sh-empty{font-size:12px;color:#8095B2;text-align:center;padding:20px 10px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -541,6 +577,15 @@
             <span id="spkTxt">Lecture</span>
           </button>
           <div class="spacer"></div>
+          <button class="pill" id="btnHist" aria-label="Historique des conversations" title="Historique">
+            <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg>
+          </button>
+          <button class="pill" id="btnFind" aria-label="Rechercher dans la conversation" title="Rechercher">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+          </button>
+          <button class="pill" id="btnExp" aria-label="Exporter la conversation" title="Exporter">
+            <svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M4 19h16"/></svg>
+          </button>
           <button class="pill" id="privPill" aria-label="Confidentialité">
             <svg viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
           </button>
@@ -550,6 +595,25 @@
         </div>
         <div id="log"></div>
         <div id="quick"></div>
+        <div class="sheet" id="histSheet" hidden>
+          <div class="sh-head"><b>Mes conversations</b><button class="sh-x" data-close="histSheet" aria-label="Fermer">×</button></div>
+          <div class="sh-body" id="histList"></div>
+        </div>
+        <div class="sheet" id="expSheet" hidden>
+          <div class="sh-head"><b>Exporter la conversation</b><button class="sh-x" data-close="expSheet" aria-label="Fermer">×</button></div>
+          <div class="sh-body">
+            <button class="sh-act" id="expTxt">Télécharger le fichier texte</button>
+            <button class="sh-act" id="expCopy">Copier toute la conversation</button>
+            <button class="sh-act" id="expShare">Partager</button>
+            <p class="sh-note">Aucun serveur n'est utilisé : le fichier est créé sur votre appareil.</p>
+          </div>
+        </div>
+        <div class="findbar" id="findBar" hidden>
+          <input id="findQ" placeholder="Rechercher dans la conversation" aria-label="Rechercher">
+          <span id="findCount"></span>
+          <button id="findNext" aria-label="Suivant">↓</button>
+          <button id="findClose" aria-label="Fermer">×</button>
+        </div>
         <form id="f">
           <button type="button" id="mic" aria-label="Parler à l'assistant"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button>
           <input id="q" placeholder="Écrivez votre message" autocomplete="off" enterkeyhint="send">
@@ -801,6 +865,102 @@
   });
 
   /* ---------- messages ---------- */
+
+  /* ---------- cockpit : historique, export, recherche ---------- */
+  var RC_KEY = 'rc_conv_v1';
+  var RC = { threads: [], cur: null, restoring: false };
+
+  function RC_save(){
+    try { localStorage.setItem(RC_KEY, JSON.stringify({ threads: RC.threads.slice(0,20), cur: RC.cur })); } catch(e){}
+  }
+  function RC_current(){
+    for (var i=0;i<RC.threads.length;i++){ if (RC.threads[i].id === RC.cur) return RC.threads[i]; }
+    return null;
+  }
+  function RC_new(){
+    var t = { id:'t'+Date.now(), title:'', at:Date.now(), msgs:[] };
+    RC.threads.unshift(t); RC.cur = t.id; RC_save(); return t;
+  }
+  function RC_push(kind, text){
+    if (RC.restoring) return;
+    var t = RC_current(); if (!t) t = RC_new();
+    t.msgs.push({ r: kind === 'bot' ? 'b' : 'u', t: text, ts: Date.now() });
+    t.at = Date.now();
+    if (!t.title && kind === 'me'){ t.title = text.replace(/\s+/g,' ').slice(0,46); }
+    if (t.msgs.length > 200) t.msgs = t.msgs.slice(-200);
+    RC_save();
+    if (!$('histSheet').hidden) RC_list();
+  }
+  function RC_open(id){
+    RC.cur = id; RC_save();
+    var t = RC_current(); if (!t) return;
+    RC.restoring = true;
+    log.innerHTML = '';
+    msgs = [];
+    for (var i=0;i<t.msgs.length;i++){
+      var m = t.msgs[i];
+      addMsg(m.t, m.r === 'b' ? 'bot' : 'me', { persist:false });
+      msgs.push({ role: m.r === 'b' ? 'assistant' : 'user', content: m.t });
+    }
+    RC.restoring = false;
+    quick.hidden = t.msgs.length > 0;
+    $('histSheet').hidden = true;
+  }
+  function RC_list(){
+    var box = $('histList'); box.innerHTML = '';
+    if (!RC.threads.length){ box.innerHTML = '<div class="sh-empty">Aucune conversation enregistrée pour le moment.</div>'; return; }
+    RC.threads.forEach(function(t){
+      var row = document.createElement('div');
+      row.className = 'hrow' + (t.id === RC.cur ? ' on' : '');
+      var hi = document.createElement('div'); hi.className = 'hi';
+      var b = document.createElement('b'); b.textContent = t.title || 'Nouvelle conversation';
+      var s = document.createElement('span');
+      var d = new Date(t.at);
+      s.textContent = d.toLocaleDateString('fr-FR') + ' · ' + Math.max(1, Math.round(t.msgs.length/2)) + ' échange(s)';
+      hi.appendChild(b); hi.appendChild(s);
+      row.appendChild(hi);
+      var x = document.createElement('button'); x.className = 'hx'; x.textContent = '×'; x.title = 'Supprimer';
+      x.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        RC.threads = RC.threads.filter(function(o){ return o.id !== t.id; });
+        if (RC.cur === t.id){ RC_new(); resetChat(); }
+        RC_save(); RC_list();
+      });
+      row.appendChild(x);
+      row.addEventListener('click', function(){ RC_open(t.id); });
+      box.appendChild(row);
+    });
+  }
+  function RC_transcript(){
+    var t = RC_current(); if (!t || !t.msgs.length) return '';
+    var out = 'Conversation Rams Cod Innovation — ' + new Date(t.at).toLocaleString('fr-FR') + '\n';
+    out += 'Fondateur : Kibundila Blaise Ramsès · Bunia, RDC\n\n';
+    t.msgs.forEach(function(m){
+      out += (m.r === 'b' ? 'Rams Cod' : 'Vous') + ' : ' + m.t + '\n\n';
+    });
+    return out;
+  }
+  function RC_download(){
+    var txt = RC_transcript();
+    if (!txt) return;
+    var blob = new Blob([txt], { type:'text/plain;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'RamsCod-conversation-' + new Date().toISOString().slice(0,10) + '.txt';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+  }
+  function RC_feedback(text, dir, up, dn){
+    var t = RC_current(); if (!t) return;
+    for (var i=t.msgs.length-1;i>=0;i--){
+      if (t.msgs[i].r === 'b' && t.msgs[i].t === text){ t.msgs[i].fb = (t.msgs[i].fb === dir ? '' : dir); break; }
+    }
+    RC_save();
+    var on = (t.msgs[i] && t.msgs[i].fb === 'up');
+    up.classList.toggle('on', !!(t.msgs[i] && t.msgs[i].fb === 'up'));
+    dn.classList.toggle('on', !!(t.msgs[i] && t.msgs[i].fb === 'down'));
+  }
+
   var DAY_LABEL = { fr:"Aujourd'hui", en:'Today', sw:'Leo', ln:'Lelo' };
   var YOU_LABEL = { fr:'Vous', en:'You', sw:'Wewe', ln:'Yo' };
   function stamp(){
@@ -817,7 +977,8 @@
     s.textContent = DAY_LABEL[lang] || DAY_LABEL.fr;
     log.appendChild(s);
   }
-  function addMsg(text, kind){
+  function addMsg(text, kind, opts){
+    opts = opts || {};
     ensureDay();
     var line = document.createElement('div');
     line.className = 'line ' + kind;
@@ -849,12 +1010,18 @@
         try { navigator.clipboard.writeText(text); c.textContent = '✓'; setTimeout(function(){ c.innerHTML = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Copier'; }, 1400); } catch(e){}
       });
       tools.appendChild(c);
+      var up = document.createElement('button'); up.type='button'; up.className='speak fb'; up.textContent='👍'; up.title='Réponse utile';
+      var dn = document.createElement('button'); dn.type='button'; dn.className='speak fb'; dn.textContent='👎'; dn.title='Réponse à revoir';
+      up.addEventListener('click', function(){ RC_feedback(text, 'up', up, dn); });
+      dn.addEventListener('click', function(){ RC_feedback(text, 'down', up, dn); });
+      tools.appendChild(up); tools.appendChild(dn);
       d.appendChild(tools);
     }
     col.appendChild(d);
     col.appendChild(meta);
     line.appendChild(col);
     log.appendChild(line);
+    if (opts.persist !== false) RC_push(kind, text);
     log.scrollTop = log.scrollHeight;
     return d;
   }
@@ -997,9 +1164,55 @@
   form.addEventListener('submit', function(e){ e.preventDefault(); ask(input.value.trim()); });
   function resetChat(){
     msgs = []; log.innerHTML = ''; quick.hidden = false; stopSpeak();
-    addMsg(t('greet'), 'bot');
+    RC_new();
+    addMsg(t('greet'), 'bot', { persist:false });
   }
   $('reset').addEventListener('click', resetChat);
+
+  $('btnHist').addEventListener('click', function(){ RC_list(); $('histSheet').hidden = false; });
+  $('btnExp').addEventListener('click', function(){ $('expSheet').hidden = false; });
+  $('btnFind').addEventListener('click', function(){ $('findBar').hidden = false; $('findQ').focus(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function(b){
+    b.addEventListener('click', function(){ $(b.getAttribute('data-close')).hidden = true; });
+  });
+  $('expTxt').addEventListener('click', function(){ RC_download(); $('expSheet').hidden = true; });
+  $('expCopy').addEventListener('click', function(){
+    try { navigator.clipboard.writeText(RC_transcript()); } catch(e){}
+    var btn = $('expCopy'); btn.textContent = 'Conversation copiée'; setTimeout(function(){ btn.textContent='Copier toute la conversation'; $('expSheet').hidden = true; }, 900);
+  });
+  $('expShare').addEventListener('click', function(){
+    var txt = RC_transcript();
+    if (navigator.share){ navigator.share({ title:'Conversation Rams Cod', text: txt }).catch(function(){}); }
+    else { try { navigator.clipboard.writeText(txt); } catch(e){} }
+    $('expSheet').hidden = true;
+  });
+
+  var findHits = [], findIdx = -1;
+  function clearHits(){ Array.prototype.forEach.call(log.querySelectorAll('.msg'), function(el){ el.classList.remove('hit'); }); }
+  function nextFind(){
+    if (!findHits.length) return;
+    clearHits();
+    findIdx = (findIdx + 1) % findHits.length;
+    var el = findHits[findIdx];
+    el.classList.add('hit');
+    try { el.scrollIntoView({ block:'center', behavior:'smooth' }); } catch(e){}
+    $('findCount').textContent = (findIdx+1) + '/' + findHits.length;
+  }
+  function runFind(){
+    var q = ($('findQ').value || '').trim().toLowerCase();
+    findHits = []; findIdx = -1; clearHits();
+    if (!q){ $('findCount').textContent = ''; return; }
+    Array.prototype.forEach.call(log.querySelectorAll('.msg'), function(el){
+      if (el.textContent.toLowerCase().indexOf(q) >= 0) findHits.push(el);
+    });
+    $('findCount').textContent = findHits.length ? ('0/' + findHits.length) : '0';
+    if (findHits.length) nextFind();
+  }
+  $('findQ').addEventListener('input', runFind);
+  $('findNext').addEventListener('click', nextFind);
+  $('findClose').addEventListener('click', function(){
+    $('findBar').hidden = true; $('findQ').value = ''; $('findCount').textContent = ''; clearHits(); findHits = []; findIdx = -1;
+  });
 
   function renderQuick(){
     quick.innerHTML = '';
@@ -1337,7 +1550,14 @@
   spkTxt.textContent = t('listen');
   renderQuick();
   applyChrome();
-  addMsg(t('greet'), 'bot');
+  try {
+    var saved = JSON.parse(localStorage.getItem(RC_KEY) || '{}');
+    RC.threads = saved.threads || []; RC.cur = saved.cur || null;
+  } catch(e){ RC.threads = []; RC.cur = null; }
+  if (!RC.threads.length || !RC_current()) RC_new();
+  var t0 = RC_current();
+  if (t0 && t0.msgs && t0.msgs.length){ RC_open(t0.id); }
+  else { addMsg(t('greet'), 'bot', { persist:false }); }
   var initial = (location.hash || '').replace('#','');
   go(initial === 'assistant' || initial === 'services' || initial === 'contact' ? initial : 'accueil');
 })();
