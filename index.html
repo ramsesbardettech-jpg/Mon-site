@@ -414,6 +414,23 @@
     #quick .sug img{height:56px}
     #log{min-height:200px}
   }
+
+  /* ===== v16 : messages premium ===== */
+  #log{gap:15px;padding:18px 16px 10px}
+  .day{align-self:center;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#8095B2;
+       background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:5px 13px;border-radius:999px;margin:4px 0 2px}
+  .line{display:flex;gap:9px;align-items:flex-end;width:100%}
+  .line.me{justify-content:flex-end}
+  .ava{width:30px;height:30px;border-radius:10px;border:1px solid rgba(255,255,255,.14);object-fit:cover;
+       flex:0 0 auto;box-shadow:0 10px 20px -14px rgba(0,0,0,.95)}
+  .col{display:flex;flex-direction:column;gap:5px;min-width:0;max-width:84%}
+  .line.me .col{align-items:flex-end}
+  .msg{max-width:100%;font-size:14.6px;line-height:1.62}
+  .meta{font-size:10px;color:#7186A3;padding:0 5px;letter-spacing:.02em}
+  .tools{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .speak:hover{border-color:rgba(63,224,176,.55);color:#CFF3E7}
+  .typing{background:linear-gradient(180deg,#16233D,#111B31);border:1px solid rgba(255,255,255,.075);
+          border-radius:18px;border-bottom-left-radius:6px;padding:15px 17px;display:flex;gap:5px;align-self:flex-start}
 </style>
 </head>
 <body>
@@ -784,10 +801,39 @@
   });
 
   /* ---------- messages ---------- */
+  var DAY_LABEL = { fr:"Aujourd'hui", en:'Today', sw:'Leo', ln:'Lelo' };
+  var YOU_LABEL = { fr:'Vous', en:'You', sw:'Wewe', ln:'Yo' };
+  function stamp(){
+    try {
+      var d = new Date();
+      var hh = d.getHours(), mm = d.getMinutes();
+      return (hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;
+    } catch(e){ return ''; }
+  }
+  function ensureDay(){
+    if (log.querySelector('.day')) return;
+    var s = document.createElement('div');
+    s.className = 'day';
+    s.textContent = DAY_LABEL[lang] || DAY_LABEL.fr;
+    log.appendChild(s);
+  }
   function addMsg(text, kind){
+    ensureDay();
+    var line = document.createElement('div');
+    line.className = 'line ' + kind;
+    if (kind === 'bot'){
+      var av = document.createElement('img');
+      av.className = 'ava'; av.src = 'icon-192.png'; av.alt = '';
+      line.appendChild(av);
+    }
+    var col = document.createElement('div');
+    col.className = 'col';
     var d = document.createElement('div');
     d.className = 'msg ' + kind;
     d.textContent = text;
+    var meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.textContent = (kind === 'bot' ? 'Rams Cod' : (YOU_LABEL[lang] || 'Vous')) + ' · ' + stamp();
     if (kind === 'bot'){
       var tools = document.createElement('div');
       tools.className = 'tools';
@@ -795,14 +841,30 @@
       b.type = 'button'; b.className = 'speak';
       b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M16 9c1.2 1.6 1.2 4.4 0 6"/></svg>' + t('listen');
       b.addEventListener('click', function(){ speak(text); });
-      tools.appendChild(b); d.appendChild(tools);
+      tools.appendChild(b);
+      var c = document.createElement('button');
+      c.type = 'button'; c.className = 'speak';
+      c.innerHTML = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Copier';
+      c.addEventListener('click', function(){
+        try { navigator.clipboard.writeText(text); c.textContent = '✓'; setTimeout(function(){ c.innerHTML = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Copier'; }, 1400); } catch(e){}
+      });
+      tools.appendChild(c);
+      d.appendChild(tools);
     }
-    log.appendChild(d);
+    col.appendChild(d);
+    col.appendChild(meta);
+    line.appendChild(col);
+    log.appendChild(line);
     log.scrollTop = log.scrollHeight;
     return d;
   }
-  function showTyping(){ typingEl = document.createElement('div'); typingEl.className='typing'; typingEl.innerHTML='<i></i><i></i><i></i>'; log.appendChild(typingEl); log.scrollTop = log.scrollHeight; }
-  function hideTyping(){ if (typingEl && typingEl.parentNode) typingEl.parentNode.removeChild(typingEl); typingEl = null; }
+  function showTyping(){
+    typingEl = document.createElement('div');
+    typingEl.className = 'line bot';
+    typingEl.innerHTML = '<img class="ava" src="icon-192.png" alt=""><div class="col"><div class="typing"><i></i><i></i><i></i></div></div>';
+    log.appendChild(typingEl);
+    log.scrollTop = log.scrollHeight;
+  }
 
   /* ---------- voix ---------- */
   var voiceLib = [];
