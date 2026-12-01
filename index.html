@@ -55,8 +55,10 @@
 
   /* ---------- vues ---------- */
   main{flex:1 1 auto;position:relative;overflow:hidden}
-  .view{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px 20px;display:none}
-  .view.on{display:block}
+  .view{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:820px;overflow-y:auto;
+        -webkit-overflow-scrolling:touch;padding:16px 16px 20px;display:none}
+  .view.on{display:block;animation:fade .22s ease both}
+  @keyframes fade{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
   #v-chat{padding:0;display:none;flex-direction:column}
   #v-chat.on{display:flex}
   .eyebrow{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mint);font-weight:700}
@@ -387,6 +389,11 @@
       <div class="hint">Le message part de votre propre WhatsApp ou de votre messagerie, avec les informations déjà remplies.</div>
     </div>
 
+    <button class="btn ghost" id="shareApp" style="width:100%;justify-content:center;margin-top:14px">
+      <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+      Partager l’application
+    </button>
+
     <p style="text-align:center;color:#5F7391;font-size:11.5px;margin:22px 0 6px">© 2026 Rams Cod Innovation · Kibundila Blaise Ramsès · Bunia, RDC</p>
   </section>
 </main>
@@ -420,7 +427,8 @@
   function go(name){
     var views = document.querySelectorAll('.view');
     for (var i=0;i<views.length;i++) views[i].classList.remove('on');
-    var v = $('v-' + (name === 'assistant' ? 'chat' : name));
+    var ids = { accueil:'home', assistant:'chat', services:'services', contact:'contact' };
+    var v = $('v-' + (ids[name] || 'home'));
     if (v) v.classList.add('on');
     var btns = document.querySelectorAll('#tabs button');
     for (var j=0;j<btns.length;j++) btns[j].classList.toggle('on', btns[j].getAttribute('data-go') === name);
@@ -600,6 +608,24 @@
     window.location.href = 'mailto:kibundilablaise7@gmail.com?subject=' +
       encodeURIComponent('Demande de devis - Rams Cod') + '&body=' + encodeURIComponent(devisText());
   });
+
+  /* ---------- partage ---------- */
+  var shareBtn = $('shareApp');
+  if (shareBtn){
+    shareBtn.addEventListener('click', function(){
+      var url = location.origin + location.pathname;
+      if (navigator.share){
+        navigator.share({ title:'Rams Cod Innovation', text:'Assistant et services numériques Rams Cod, 24h/24.', url:url }).catch(function(){});
+      } else {
+        var t = document.createElement('textarea');
+        t.value = url; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); shareBtn.textContent = 'Lien copié'; }
+        catch(e){ window.prompt('Copiez ce lien :', url); }
+        document.body.removeChild(t);
+        setTimeout(function(){ shareBtn.innerHTML = 'Partager l\u2019application'; }, 2200);
+      }
+    });
+  }
 
   /* ---------- installation ---------- */
   var deferred=null, ua=navigator.userAgent||'', isIOS=/iPad|iPhone|iPod/.test(ua) && !window.MSStream;
