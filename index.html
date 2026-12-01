@@ -496,6 +496,21 @@
         background:linear-gradient(120deg,#3FE0B0,#5AB6FF)}
   .d-png{width:100%;margin-top:8px;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,.12);
          background:rgba(255,255,255,.03);color:#C6D6E8;font-size:12.5px;cursor:pointer}
+
+  /* --- catalogue 55 domaines --- */
+  #catSheet .sh-body{max-height:58vh;overflow:auto}
+  #catSheet .sh-body::-webkit-scrollbar{width:8px}
+  #catSheet .sh-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:8px}
+  .cat-search{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:11px;
+              padding:10px 12px;color:#E6EEFA;font-size:13px;margin-bottom:4px}
+  .cat-search:focus{outline:none;border-color:rgba(63,224,176,.5)}
+  .cat-part{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7FA3C8;margin:14px 2px 7px;font-weight:600}
+  .cat-row{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;padding:9px 11px;border-radius:11px;
+           border:1px solid rgba(255,255,255,.07);background:rgba(19,31,55,.62);color:#DDE8F6;font-size:13px;
+           cursor:pointer;margin-bottom:5px;line-height:1.4;font-family:inherit}
+  .cat-row:hover{border-color:rgba(63,224,176,.45);background:rgba(23,38,63,.9)}
+  .cat-row b{color:#8FD8C6;font-size:11.5px;font-weight:700;min-width:18px;flex:0 0 auto;padding-top:1px}
+  .cat-empty{font-size:12.5px;color:var(--muted);padding:10px 2px}
 </style>
 </head>
 <body>
@@ -606,6 +621,9 @@
             <span id="spkTxt">Lecture</span>
           </button>
           <div class="spacer"></div>
+          <button class="pill" id="btnCat" aria-label="Catalogue des services" title="Catalogue des 55 domaines">
+            <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 7h7M8 11h7"/></svg>
+          </button>
           <button class="pill" id="btnHist" aria-label="Historique des conversations" title="Historique">
             <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg>
           </button>
@@ -635,6 +653,14 @@
             <button class="sh-act" id="expCopy">Copier toute la conversation</button>
             <button class="sh-act" id="expShare">Partager</button>
             <p class="sh-note">Aucun serveur n'est utilisé : le fichier est créé sur votre appareil.</p>
+          </div>
+        </div>
+        <div class="sheet" id="catSheet" hidden>
+          <div class="sh-head"><b>Catalogue · 55 domaines</b><button class="sh-x" data-close="catSheet" aria-label="Fermer">×</button></div>
+          <div class="sh-body">
+            <input class="cat-search" id="catQ" placeholder="Rechercher une prestation (réseau, logo, élevage…)" aria-label="Rechercher dans le catalogue" autocomplete="off">
+            <div id="catList"></div>
+            <p class="sh-note">Répertoire officiel Rams Cod Innovation, édition 2026 : 55 domaines, plus de 1 400 prestations. Touchez un domaine pour en parler à l'assistant.</p>
           </div>
         </div>
         <div class="sheet" id="diagSheet" hidden>
@@ -687,7 +713,8 @@
   <!-- SERVICES -->
   <section class="view" id="v-services">
     <div class="eyebrow">Nos pôles</div>
-    <h2 style="margin:6px 0 14px;font-size:22px;letter-spacing:-.4px">Huit domaines, une seule équipe</h2>
+    <h2 style="margin:6px 0 6px;font-size:22px;letter-spacing:-.4px">55 domaines, une seule équipe</h2>
+    <p style="margin:0 0 14px;font-size:13px;color:#9FB3CC;line-height:1.55">Répertoire officiel 2026 : plus de 1 400 prestations, de la réparation d'ordinateur au SIG, en passant par l'IA, la vidéo et la formation.</p>
 
     <div class="svc"><div class="head"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L5 16v3h3l4.3-4.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-2.1 2.7-2.5z"/></svg></div><h3>Assistance & maintenance</h3></div>
       <ul><li>Dépannage d'ordinateurs et de périphériques</li><li>Installation et configuration de Windows</li><li>Nettoyage, optimisation, sauvegarde des données</li></ul></div>
@@ -815,6 +842,89 @@
       langPill = $('langPill'), langCode = $('langCode'), voicePill = $('voicePill'), voiceCode = $('voiceCode'),
       spkTxt = $('spkTxt'), privPill = $('privPill'), dlg = $('dlg'), dlgT = $('dlgT'), dlgB = $('dlgB');
   var msgs = [], busy = false, voiceOn = false, listening = false, rec = null, typingEl = null;
+  var catSent = false;
+
+  /* ---------- référentiel Rams Cod : 55 domaines (catalogue officiel 2026) ---------- */
+  var CAT_PARTS = ['Informatique et technologies','Bureautique et productivité','Internet et services numériques',
+    'Intelligence artificielle et data','Infographie, design et création','Marketing et communication',
+    'Commerce et entreprise','Transformation numérique et secteurs','Documentation, support et formation',
+    'Services complémentaires'];
+  var CAT55 = [
+    [1,'Services informatiques généraux',0],
+    [2,'Maintenance et dépannage informatique',0],
+    [3,"Systèmes d'exploitation et logiciels",0],
+    [4,'Cybersécurité informatique',0],
+    [5,'Réseaux informatiques et télécommunications',0],
+    [6,'Serveurs et administration système',0],
+    [7,'Bureautique professionnelle',1],
+    [8,'Secrétariat numérique et services administratifs',1],
+    [9,'Comptabilité et gestion informatisée',1],
+    [10,'Services internet et connectivité',2],
+    [11,'Services web et présence en ligne',2],
+    [12,'Développement web et programmation',2],
+    [13,"Développement d'applications mobiles",2],
+    [14,'Cloud computing et hébergement',2],
+    [15,'Messagerie, communication et collaboration numérique',2],
+    [16,'Intelligence artificielle',3],
+    [17,'Automatisation numérique',3],
+    [18,'Data science et analyse des données',3],
+    [19,"Bases de données et gestion de l'information",3],
+    [20,'Infographie et design graphique',4],
+    [21,'Design numérique et UI/UX',4],
+    [22,'Photographie numérique',4],
+    [23,'Vidéographie et production audiovisuelle',4],
+    [24,'Motion design et animation',4],
+    [25,'Modélisation 3D et réalité immersive',4],
+    [26,'Marketing digital',5],
+    [27,'Gestion des réseaux sociaux',5],
+    [28,'Création de contenus numériques',5],
+    [29,'Référencement web et SEO',5],
+    [30,'Commerce électronique et e-commerce',6],
+    [31,"Logiciels de gestion d'entreprise",6],
+    [32,'ERP et CRM',6],
+    [33,'Fintech et services financiers numériques',6],
+    [34,'Transformation digitale des entreprises',7],
+    [35,"Solutions numériques pour l'éducation – EdTech",7],
+    [36,'Solutions numériques pour la santé – HealthTech',7],
+    [37,"Solutions numériques pour l'agriculture – AgriTech",7],
+    [38,"Solutions numériques pour l'élevage",7],
+    [39,"Solutions numériques pour les ONG et projets de développement",7],
+    [40,'Gouvernement numérique et services institutionnels',7],
+    [41,'Cartographie numérique et SIG',7],
+    [42,'Internet des objets – IoT et systèmes connectés',7],
+    [43,'Robotique et automatisation',7],
+    [44,'Blockchain et technologies décentralisées',7],
+    [45,'Drones et imagerie aérienne',7],
+    [46,'Vidéosurveillance et sécurité électronique',7],
+    [47,'Gestion électronique des documents – GED',8],
+    [48,'Sauvegarde, récupération et continuité numérique',8],
+    [49,'Assistance technique, conseil et audit informatique',8],
+    [50,'Formation professionnelle en informatique et numérique',8],
+    [51,'Développement DevOps et ingénierie logicielle',9],
+    [52,'Accessibilité numérique',9],
+    [53,'Services mobiles et téléphonie numérique',9],
+    [54,'Communication visuelle et identité institutionnelle',9],
+    [55,'Digitalisation des processus et services',9]
+  ];
+  var CAT_BRIEF = 'Référentiel officiel Rams Cod Innovation (catalogue 2026) — 55 domaines, plus de 1 400 prestations :\n'
+    + CAT_PARTS.map(function(p,i){ return p.toUpperCase() + ' : ' + CAT55.filter(function(d){ return d[2]===i; }).map(function(d){ return d[1]; }).join(' ; ') + '.'; }).join('\n')
+    + '\nAppuie-toi sur ce référentiel pour nommer le bon domaine et la bonne prestation. Ne cite jamais de prix : renvoie vers un devis personnalisé.\n\n';
+
+  function catRender(q){
+    var box = $('catList'); if (!box) return;
+    q = (q || '').toLowerCase().trim();
+    var out = '', shown = 0, lastPart = -1;
+    for (var i=0;i<CAT55.length;i++){
+      var d = CAT55[i];
+      if (q && d[1].toLowerCase().indexOf(q) === -1 && String(d[0]).indexOf(q) === -1) continue;
+      if (d[2] !== lastPart){ out += '<div class="cat-part">' + CAT_PARTS[d[2]] + '</div>'; lastPart = d[2]; }
+      out += '<button type="button" class="cat-row" data-cat="' + d[0] + '"><b>' + d[0] + '</b><span>' + d[1] + '</span></button>';
+      shown++;
+    }
+    box.innerHTML = shown ? out : '<div class="cat-empty">Aucun domaine ne correspond à « ' + q + ' ». Décrivez votre besoin à l\'assistant, il vous orientera.</div>';
+    $('catQ').setAttribute('data-count', shown);
+  }
+  function catOpen(){ $('catQ').value = ''; catRender(''); $('catSheet').hidden = false; setTimeout(function(){ try{ $('catQ').focus(); }catch(e){} }, 60); }
   var lang = localStorage.getItem('rc_lang') || 'fr';
   var vgender = localStorage.getItem('rc_voice') || 'female';
 
@@ -1227,6 +1337,7 @@
     quick.hidden = true;
     addMsg(text, 'me');
     var payload = (directive[lang] || '') + text + ' (Ne cite jamais de montant, de tarif ni de prix ; renvoie toujours vers un devis personnalisé.)';
+    if (!catSent){ payload = CAT_BRIEF + payload; catSent = true; }
     msgs.push({ role:'user', content: payload });
     input.value=''; busy = true; sendBtn.disabled = true;
     showTyping();
@@ -1245,7 +1356,7 @@
   }
   form.addEventListener('submit', function(e){ e.preventDefault(); ask(input.value.trim()); });
   function resetChat(){
-    msgs = []; log.innerHTML = ''; quick.hidden = false; stopSpeak();
+    msgs = []; log.innerHTML = ''; quick.hidden = false; stopSpeak(); catSent = false;
     RC_new();
     addMsg(t('greet'), 'bot', { persist:false });
   }
@@ -1262,6 +1373,17 @@
   });
   $('dSound').addEventListener('click', dSound);
   $('dGo').addEventListener('click', dLaunch);
+  $('btnCat').addEventListener('click', catOpen);
+  $('catQ').addEventListener('input', function(){ catRender(this.value); });
+  $('catList').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.cat-row') : null;
+    if (!b) return;
+    var n = b.getAttribute('data-cat');
+    var d = null; for (var i=0;i<CAT55.length;i++){ if (String(CAT55[i][0]) === n) d = CAT55[i]; }
+    if (!d || busy) return;
+    $('catSheet').hidden = true;
+    ask('Domaine ' + d[0] + ' du catalogue : ' + d[1] + '. Présentez-moi ce que Rams Cod Innovation propose dans ce domaine, puis dites-moi comment demander un devis.');
+  });
   $('btnHist').addEventListener('click', function(){ RC_list(); $('histSheet').hidden = false; });
   $('btnExp').addEventListener('click', function(){
     var empty = !RC_transcript();
