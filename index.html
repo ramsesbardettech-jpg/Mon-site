@@ -3,22 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Rams Cod Innovation - Assistant</title>
-<meta name="description" content="Assistant commercial Rams Cod Innovation, disponible 24h/24.">
+<title>Rams Cod Innovation — Application</title>
+<meta name="description" content="Assistant Rams Cod Innovation, disponible 24h/24. Installez l'application en un geste.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f2f5c">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RamsCod">
-<style>html,body{margin:0;height:100%;background:#0d1117}iframe{border:0;width:100%;height:100vh;display:block}</style>
+<style>
+  :root{--navy:#0B1020;--blue:#1E6FD9;--green:#12A67C;--gold:#C9A227;--grey:#D6DEEA}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--navy);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,DejaVu Sans,sans-serif}
+  #bar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;gap:10px;padding:10px 14px;
+       background:linear-gradient(90deg,#0F2F5C,#0A4D2F);box-shadow:0 2px 14px rgba(0,0,0,.45)}
+  #bar img{width:30px;height:30px;border-radius:7px;background:#000}
+  #bar .t{font-size:15px;font-weight:700;line-height:1.1}
+  #bar .s{font-size:11px;color:#CBE3D8}
+  #install{margin-left:auto;border:0;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;
+           color:#04121F;background:linear-gradient(90deg,#3FE0B0,#5AB6FF);cursor:pointer}
+  #install[hidden]{display:none}
+  iframe{border:0;width:100%;height:100vh;display:block;padding-top:54px;box-sizing:border-box;background:var(--navy)}
+  #sheet{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;
+         background:rgba(4,10,20,.82);backdrop-filter:blur(6px);padding:22px}
+  #sheet.on{display:flex}
+  #card{max-width:420px;width:100%;background:#101A2C;border:1px solid #22304A;border-radius:20px;padding:22px}
+  #card h2{margin:0 0 6px;font-size:19px}
+  #card p{margin:0 0 14px;font-size:14px;color:var(--grey);line-height:1.5}
+  #card ol{margin:0 0 16px 18px;padding:0;font-size:14px;color:var(--grey);line-height:1.8}
+  #card button{width:100%;border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:700;color:#04121F;
+               background:linear-gradient(90deg,#3FE0B0,#5AB6FF);cursor:pointer}
+</style>
 </head>
 <body>
-<iframe src="https://ramscod.ramsesbardettech.workers.dev" title="Assistant Rams Cod Innovation"></iframe>
+<div id="bar">
+  <img src="icon-192.png" alt="Rams Cod">
+  <div>
+    <div class="t">Rams Cod Innovation</div>
+    <div class="s">Assistant en ligne · 24h/24</div>
+  </div>
+  <button id="install" hidden>Installer</button>
+</div>
+
+<iframe id="app" src="https://ramscod.ramsesbardettech.workers.dev" title="Assistant Rams Cod Innovation"></iframe>
+
+<div id="sheet"><div id="card">
+  <h2 id="ttl">Installer l'application</h2>
+  <p id="sub"></p>
+  <ol id="steps"></ol>
+  <button id="close">J'ai compris</button>
+</div></div>
+
 <script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
-}
+  var deferred = null, btn = document.getElementById('install');
+  var sheet = document.getElementById('sheet'), ttl = document.getElementById('ttl'),
+      sub = document.getElementById('sub'), steps = document.getElementById('steps');
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferred = e; if (!btn.hidden) return; btn.hidden = false;
+  });
+  window.addEventListener('appinstalled', function () { btn.hidden = true; });
+
+  function showSheet() {
+    if (isIOS) {
+      ttl.textContent = "Installer sur iPhone";
+      sub.textContent = "Safari ne propose pas de bouton automatique : l'ajout se fait en trois gestes.";
+      steps.innerHTML = "<li>Appuyez sur l'icône Partager, en bas de l'écran.</li>" +
+                        "<li>Choisissez « Sur l'écran d'accueil ».</li>" +
+                        "<li>Appuyez sur Ajouter : l'icône Rams Cod apparaît.</li>";
+    } else {
+      ttl.textContent = "Installer sur Android";
+      sub.textContent = "Ouvrez le menu du navigateur, puis choisissez l'option d'installation.";
+      steps.innerHTML = "<li>Appuyez sur le menu ⋮ du navigateur.</li>" +
+                        "<li>Choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil ».</li>" +
+                        "<li>Confirmez : l'icône Rams Cod apparaît sur votre écran.</li>";
+    }
+    sheet.classList.add('on');
+  }
+
+  btn.addEventListener('click', function () {
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.then(function () { deferred = null; btn.hidden = true; });
+    } else { showSheet(); }
+  });
+  document.getElementById('close').addEventListener('click', function () { sheet.classList.remove('on'); });
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.classList.remove('on'); });
+
+  if (isIOS) btn.hidden = false;
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
 </script>
 </body>
 </html>
