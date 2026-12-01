@@ -179,6 +179,33 @@
   .form .actions .btn{flex:1;justify-content:center}
   .hint{font-size:11.5px;color:var(--dim);margin-top:10px;text-align:center}
 
+  /* ---------- chat professionnel ---------- */
+  #chatbar{flex-wrap:wrap}
+  .pill .code{font-weight:700;letter-spacing:.5px}
+  #quick{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 14px 10px}
+  #quick[hidden]{display:none}
+  #quick .sug{display:flex;flex-direction:column;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;
+       overflow:hidden;padding:0;cursor:pointer;color:inherit}
+  #quick .sug img{width:100%;height:74px;object-fit:cover;display:block;opacity:.9}
+  #quick .sug b{font-size:12.5px;padding:8px 10px 0;display:block}
+  #quick .sug span{font-size:10.5px;color:var(--muted);padding:2px 10px 10px;display:block;line-height:1.3}
+  #dlg{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(4,10,20,.88);
+       backdrop-filter:blur(6px);padding:20px}
+  #dlg.on{display:flex}
+  #dlgCard{max-width:440px;width:100%;max-height:86vh;overflow-y:auto;background:#101A2C;border:1px solid var(--line);border-radius:20px;padding:20px}
+  #dlgCard h2{margin:0 0 12px;font-size:17px}
+  #dlgX{width:100%;border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:700;color:#04121F;
+        background:linear-gradient(90deg,var(--mint),#5AB6FF);cursor:pointer;margin-top:8px}
+  .opt{display:flex;align-items:center;gap:12px;width:100%;background:#0F1B30;border:1px solid #2A3A56;border-radius:14px;
+       padding:13px 14px;margin-bottom:8px;color:#fff;cursor:pointer;text-align:left}
+  .opt.on{border-color:var(--mint);background:rgba(63,224,176,.12)}
+  .opt .k{display:block;font-size:13px;font-weight:700}
+  .opt .v{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .opt .tick{margin-left:auto;color:var(--mint);font-size:15px}
+  .priv{font-size:13px;color:#C4D2E6;line-height:1.65;white-space:pre-line}
+  .live{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--dim);padding:0 14px 8px}
+  .live i{width:6px;height:6px;border-radius:50%;background:var(--mint);display:block}
+
   /* ---------- onglets ---------- */
   nav{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);background:#080E1B;border-top:1px solid #17233A;
       padding-bottom:env(safe-area-inset-bottom)}
@@ -272,23 +299,28 @@
   <!-- ASSISTANT -->
   <section class="view" id="v-chat">
     <div id="chatbar">
-      <button class="pill" id="spk" aria-pressed="false">
+      <button class="pill" id="langPill" aria-label="Langue">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9z"/></svg>
+        <span class="code" id="langCode">FR</span>
+      </button>
+      <button class="pill" id="voicePill" aria-label="Voix">
+        <svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+        <span id="voiceCode">♀</span>
+      </button>
+      <button class="pill" id="spk" aria-pressed="false" aria-label="Lecture vocale">
         <svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M16 9c1.2 1.6 1.2 4.4 0 6"/></svg>
-        Lecture vocale
+        <span id="spkTxt">Lecture</span>
       </button>
       <div class="spacer"></div>
-      <button class="pill" id="reset">
+      <button class="pill" id="privPill" aria-label="Confidentialité">
+        <svg viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </button>
+      <button class="pill" id="reset" aria-label="Recommencer">
         <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg>
-        Recommencer
       </button>
     </div>
     <div id="log"></div>
-    <div id="quick">
-      <button>Vos services ?</button>
-      <button>Demander un devis</button>
-      <button>Où êtes-vous ?</button>
-      <button>Parler à un humain</button>
-    </div>
+    <div id="quick"></div>
     <form id="f">
       <button type="button" id="mic" aria-label="Parler à l'assistant"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button>
       <input id="q" placeholder="Écrivez, ou appuyez sur le micro" autocomplete="off" enterkeyhint="send">
@@ -405,6 +437,12 @@
   <button data-go="contact"><svg viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3z"/></svg>Contact</button>
 </nav>
 
+<div id="dlg"><div id="dlgCard">
+  <h2 id="dlgT">Confidentialité</h2>
+  <div id="dlgB"></div>
+  <button id="dlgX">Fermer</button>
+</div></div>
+
 <div id="sheet"><div id="card">
   <h2 id="ttl">Installer l'application</h2>
   <p id="sub"></p>
@@ -415,14 +453,101 @@
 <script>
 (function(){
   var API = 'https://ramscod.ramsesbardettech.workers.dev/';
-  var FALLBACK = 'La connexion a été interrompue. Écrivez-nous sur WhatsApp au +243 814 856 353.';
   var $ = function(id){ return document.getElementById(id); };
   var log = $('log'), form = $('f'), input = $('q'), sendBtn = $('send'), micBtn = $('mic'),
-      spkBtn = $('spk'), quick = $('quick'), subtitle = $('subtitle'), instBtn = $('inst');
-  var msgs = [], busy = false, voiceOn = false, listening = false, rec = null, typingEl = null, greeted = false;
+      spkBtn = $('spk'), quick = $('quick'), subtitle = $('subtitle'), instBtn = $('inst'),
+      langPill = $('langPill'), langCode = $('langCode'), voicePill = $('voicePill'), voiceCode = $('voiceCode'),
+      spkTxt = $('spkTxt'), privPill = $('privPill'), dlg = $('dlg'), dlgT = $('dlgT'), dlgB = $('dlgB');
+  var msgs = [], busy = false, voiceOn = false, listening = false, rec = null, typingEl = null;
+  var lang = localStorage.getItem('rc_lang') || 'fr';
+  var vgender = localStorage.getItem('rc_voice') || 'female';
+
+  var L = {
+    fr: {
+      greet: 'Bonjour et bienvenue chez Rams Cod Innovation. Comment puis-je vous aider ?',
+      ph: 'Écrivez, ou appuyez sur le micro',
+      listen: 'Lecture', langT: 'Langue de conversation', voiceT: 'Choisir la voix',
+      vFemale: 'Voix féminine', vMale: 'Voix masculine', vPrev: 'Écouter un exemple',
+      vNone: 'Aucune voix de cette langue n’est installée sur cet appareil.',
+      vList: 'voix disponibles', privT: 'Confidentialité', reset: 'Recommencer',
+      priv: 'Vos messages servent uniquement à vous répondre et à assurer le suivi de votre demande.\n\nIls sont conservés dans un journal privé, accessible seulement à Rams Cod Innovation. Ils ne sont ni vendus, ni transmis à des tiers.\n\nL’assistant utilise un service d’intelligence artificielle gratuit de Google : selon ses conditions, les échanges peuvent être exploités pour améliorer ses produits. Pour un échange sensible, écrivez-nous directement sur WhatsApp au +243 814 856 353.\n\nVous pouvez demander la suppression de votre conversation à tout moment : kibundilablaise7@gmail.com.',
+      micDenied: 'Le microphone est bloqué. Autorisez-le dans les réglages du navigateur, puis réessayez.',
+      noSpeech: 'Je n’ai rien entendu. Touchez le micro et reparlez.',
+      net: 'Le micro demande une connexion internet.',
+      fallback: 'La connexion a été interrompue. Écrivez-nous sur WhatsApp au +243 814 856 353.',
+      sample: 'Bonjour, je suis l’assistant Rams Cod. Je peux vous renseigner sur nos services et vous orienter vers un devis.',
+      cards: [
+        { t:'Dépannage', d:'Ordinateur, réseau, imprimante', img:'illu_depannage.jpg', q:'Mon ordinateur ne démarre plus. Donne-moi les causes probables et les vérifications à faire, étape par étape.' },
+        { t:'Site web', d:'Vitrine, boutique, application', img:'illu_web.jpg', q:'Je veux un site web pour mon activité. Que faut-il prévoir et quelles informations dois-je préparer ?' },
+        { t:'Sécurité', d:'Protéger les données et les accès', img:'illu_securite.jpg', q:'Comment protéger mes données et mes comptes professionnels ?' },
+        { t:'Formation', d:'Former une équipe', img:'illu_formation.jpg', q:'Je souhaite former mon équipe à l’informatique. Quelles formules proposez-vous ?' }
+      ]
+    },
+    en: {
+      greet: 'Hello and welcome to Rams Cod Innovation. How can I help you?',
+      ph: 'Type, or tap the microphone',
+      listen: 'Voice', langT: 'Conversation language', voiceT: 'Choose a voice',
+      vFemale: 'Female voice', vMale: 'Male voice', vPrev: 'Play a sample',
+      vNone: 'No voice for this language is installed on this device.',
+      vList: 'voices available', privT: 'Privacy', reset: 'Restart',
+      priv: 'Your messages are used only to answer you and to follow up on your request.\n\nThey are kept in a private log accessible only to Rams Cod Innovation. They are never sold or shared with third parties.\n\nThe assistant uses a free Google artificial intelligence service: under its terms, exchanges may be used to improve its products. For sensitive matters, write to us directly on WhatsApp at +243 814 856 353.\n\nYou can ask us to delete your conversation at any time: kibundilablaise7@gmail.com.',
+      micDenied: 'Microphone access is blocked. Allow it in your browser settings, then try again.',
+      noSpeech: 'I did not hear anything. Tap the microphone and speak again.',
+      net: 'Speech input needs an internet connection.',
+      fallback: 'Connection interrupted. Write to us on WhatsApp at +243 814 856 353.',
+      sample: 'Hello, I am the Rams Cod assistant. I can tell you about our services and guide you to a quote.',
+      cards: [
+        { t:'Repair', d:'Computer, network, printer', img:'illu_depannage.jpg', q:'My computer will not start. What are the likely causes and what should I check, step by step?' },
+        { t:'Website', d:'Showcase, shop, application', img:'illu_web.jpg', q:'I want a website for my business. What is needed and what information should I prepare?' },
+        { t:'Security', d:'Protect data and accounts', img:'illu_securite.jpg', q:'How do I protect my business data and accounts?' },
+        { t:'Training', d:'Train a team', img:'illu_formation.jpg', q:'I would like to train my team in IT. What options do you offer?' }
+      ]
+    },
+    sw: {
+      greet: 'Karibu Rams Cod Innovation. Naweza kukusaidia nini?',
+      ph: 'Andika, au gusa kipaza sauti',
+      listen: 'Sauti', langT: 'Lugha ya mazungumzo', voiceT: 'Chagua sauti',
+      vFemale: 'Sauti ya mwanamke', vMale: 'Sauti ya mwanaume', vPrev: 'Sikiliza mfano',
+      vNone: 'Hakuna sauti ya lugha hii kwenye kifaa hiki.',
+      vList: 'sauti zilizopo', privT: 'Faragha', reset: 'Anza upya',
+      priv: 'Ujumbe wako hutumika tu kukujibu na kufuatilia ombi lako.\n\nUhifadhiwa katika kumbukumbu ya faragha inayopatikana tu kwa Rams Cod Innovation. Hauuzwi wala hautolewi kwa watu wengine.\n\nMsaidizi anatumia huduma ya akili bandia ya bure ya Google: kwa masharti yake, mazungumzo yanaweza kutumika kuboresha huduma zake. Kwa jambo la siri, tuandikie moja kwa moja WhatsApp: +243 814 856 353.\n\nUnaweza kuomba mazungumzo yako yafutwe wakati wowote: kibundilablaise7@gmail.com.',
+      micDenied: 'Kipaza sauti kimezuiwa. Kiruhusu kwenye mipangilio ya kivinjari, kisha ujaribu tena.',
+      noSpeech: 'Sikusikia kitu. Gusa kipaza sauti na uzungumze tena.',
+      net: 'Kipaza sauti kinahitaji mtandao.',
+      fallback: 'Mawasiliano yamekatika. Tuandikie WhatsApp: +243 814 856 353.',
+      sample: 'Habari, mimi ni msaidizi wa Rams Cod. Naweza kukueleza kuhusu huduma zetu na kukuelekeza kupata nukuu ya bei.',
+      cards: [
+        { t:'Ukarabati', d:'Kompyuta, mtandao, printa', img:'illu_depannage.jpg', q:'Kompyuta yangu haiwashe. Nini sababu zinazowezekana na nifanye vipimo gani, hatua kwa hatua?' },
+        { t:'Tovuti', d:'Tovuti, duka, programu', img:'illu_web.jpg', q:'Nataka tovuti kwa biashara yangu. Nini kinahitajika na ni taarifa gani nijiandae nazo?' },
+        { t:'Usalama', d:'Kulinda data na akaunti', img:'illu_securite.jpg', q:'Ninawezaje kulinda data na akaunti za biashara yangu?' },
+        { t:'Mafunzo', d:'Kufundisha timu', img:'illu_formation.jpg', q:'Ningependa kufundisha timu yangu kuhusu teknolojia. Mnapeana mafunzo gani?' }
+      ]
+    },
+    ln: {
+      greet: 'Mbote mpe boyei malamu na Rams Cod Innovation. Nakoki kosalisa yo na nini?',
+      ph: 'Koma, to finá na mikoro',
+      listen: 'Koyoka', langT: 'Monoko ya masolo', voiceT: 'Popa ndinga',
+      vFemale: 'Ndinga ya mwasi', vMale: 'Ndinga ya mobali', vPrev: 'Yoka ndakisa',
+      vNone: 'Ndinga ya monoko oyo ezali te na appareil oyo.',
+      vList: 'bandinga ezali', privT: 'Ndimbola', reset: 'Kobanda lisusu',
+      priv: 'Nsango na yo esalelaka kaka mpo na kozongisa eyano mpe kolanda bosenga na yo.\n\nEbombamaka na buku ya sekele oyo Rams Cod Innovation kaka ekoki kokuta. Etɛkisamaka te mpe epesamaka te na bato mosusu.\n\nMosalisi asalelaka sevisi ya mayele ya ofele ya Google: na mibeko na yango, masolo ekoki kosalelama mpo na kobongisa misala na yango. Mpo na makambo ya sekele, koma kpenza na biso na WhatsApp: +243 814 856 353.\n\nOkoki kosenga bolongoli ya masolo na yo tango nyonso: kibundilablaise7@gmail.com.',
+      micDenied: 'Mikoro ekangami. Fungola yango na paramɛtrɛ ya navigatɛrɛ, mpe meka lisusu.',
+      noSpeech: 'Nayokaki eloko te. Finá na mikoro mpe loba lisusu.',
+      net: 'Mikoro esengeli internet.',
+      fallback: 'Boyokani ekatanaki. Koma na biso na WhatsApp: +243 814 856 353.',
+      sample: 'Mbote, nazali mosalisi ya Rams Cod. Nakoki kolimbola yo makambo ya misala na biso mpe kokamba yo epai ya devis.',
+      cards: [
+        { t:'Kobongisa', d:'Ordinatɛrɛ, nɛtivɛrɛki, imprimante', img:'illu_depannage.jpg', q:'Ordinatɛrɛ na ngai ezali kobanda te. Nini bikoki kozala ntina mpe nini nakosa, etape na etape?' },
+        { t:'Site internet', d:'Site, magazini, aplikasio', img:'illu_web.jpg', q:'Nalingi site internet mpo na mosala na ngai. Nini esengeli mpe nini nabongisa?' },
+        { t:'Kobatela', d:'Kobatela ba done mpe ba konti', img:'illu_securite.jpg', q:'Nakoki kobatela ba done mpe ba konti ya mosala na ngai ndenge nini?' },
+        { t:'Malakisi', d:'Kolakisa ekipi', img:'illu_formation.jpg', q:'Nalingi kolakisa ekipi na ngai makambo ya informatike. Bozali na formasio nini?' }
+      ]
+    }
+  };
+  function t(k){ return (L[lang] && L[lang][k]) || L.fr[k]; }
 
   /* ---------- navigation ---------- */
-  var titles = { accueil:'Bunia · RDC · Assistant 24h/24', assistant:'Assistant en ligne · répondez à l\'écrit ou à la voix',
+  var titles = { accueil:'Bunia · RDC · Assistant 24h/24', assistant:'Assistant en ligne · texte ou voix',
                  services:'Nos huit pôles de services', contact:'Contact et devis' };
   function go(name){
     var views = document.querySelectorAll('.view');
@@ -433,14 +558,15 @@
     var btns = document.querySelectorAll('#tabs button');
     for (var j=0;j<btns.length;j++) btns[j].classList.toggle('on', btns[j].getAttribute('data-go') === name);
     subtitle.textContent = titles[name] || '';
-    if (name === 'assistant' && !greeted){ greeted = true; }
-    if (name === 'assistant') setTimeout(function(){ input.focus({ preventScroll:true }); }, 250);
+    if (name === 'assistant') setTimeout(function(){ try{ input.focus({ preventScroll:true }); }catch(e){} }, 250);
     try { history.replaceState(null, '', '#' + name); } catch(e){}
   }
   document.addEventListener('click', function(e){
-    var t = e.target.closest('[data-go]');
-    if (t){ e.preventDefault(); go(t.getAttribute('data-go')); return; }
-    var a = e.target.closest('[data-ask]');
+    var target = e.target;
+    if (!target || !target.closest) return;
+    var t2 = target.closest('[data-go]');
+    if (t2){ e.preventDefault(); go(t2.getAttribute('data-go')); return; }
+    var a = target.closest('[data-ask]');
     if (a){ e.preventDefault(); go('assistant'); setTimeout(function(){ ask(a.getAttribute('data-ask')); }, 120); }
   });
 
@@ -454,7 +580,7 @@
       tools.className = 'tools';
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'speak';
-      b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M16 9c1.2 1.6 1.2 4.4 0 6"/></svg>Écouter';
+      b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M16 9c1.2 1.6 1.2 4.4 0 6"/></svg>' + t('listen');
       b.addEventListener('click', function(){ speak(text); });
       tools.appendChild(b); d.appendChild(tools);
     }
@@ -465,22 +591,28 @@
   function showTyping(){ typingEl = document.createElement('div'); typingEl.className='typing'; typingEl.innerHTML='<i></i><i></i><i></i>'; log.appendChild(typingEl); log.scrollTop = log.scrollHeight; }
   function hideTyping(){ if (typingEl && typingEl.parentNode) typingEl.parentNode.removeChild(typingEl); typingEl = null; }
 
-  /* ---------- lecture vocale ---------- */
-  var voice = null;
+  /* ---------- voix ---------- */
+  var voiceLib = [];
+  function refreshVoices(){ try { voiceLib = (window.speechSynthesis && window.speechSynthesis.getVoices()) || []; } catch(e){ voiceLib = []; } }
+  if ('speechSynthesis' in window){ refreshVoices(); window.speechSynthesis.onvoiceschanged = refreshVoices; setTimeout(refreshVoices, 700); }
+  var prefMap = { fr:'fr', en:'en', sw:'sw', ln:'ln' }, langMap = { fr:'fr-FR', en:'en-GB', sw:'sw-KE', ln:'ln-CD' };
+  function cands(){ var p = prefMap[lang] || 'fr'; return voiceLib.filter(function(v){ return (v.lang || '').toLowerCase().indexOf(p) === 0; }); }
   function pickVoice(){
-    if (!('speechSynthesis' in window)) return;
-    var v = window.speechSynthesis.getVoices() || [], fr = [], i;
-    for (i=0;i<v.length;i++) if (/^fr/i.test(v[i].lang || '')) fr.push(v[i]);
-    voice = null;
-    for (i=0;i<fr.length;i++) if (/fr[-_]FR/i.test(fr[i].lang)) { voice = fr[i]; break; }
-    if (!voice && fr.length) voice = fr[0];
+    refreshVoices();
+    var list = cands();
+    if (!list.length) return null;
+    var fem = /amelie|amélie|audrey|aurelie|aurélie|marie|julie|virginie|zira|hazel|susan|samantha|karen|victoria|moira|tessa|fiona|serena|female|femme|wanita/i;
+    var mal = /thomas|paul|daniel|alex|david|fred|george|james|guy|male|homme/i;
+    var want = vgender === 'male' ? mal : fem, avoid = vgender === 'male' ? fem : mal, hit = null, i;
+    for (i=0;i<list.length;i++){ if (want.test(list[i].name)){ hit = list[i]; break; } }
+    if (!hit){ for (i=0;i<list.length;i++){ if (!avoid.test(list[i].name)){ hit = list[i]; break; } } }
+    return hit || list[0];
   }
-  if ('speechSynthesis' in window){ pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; setTimeout(pickVoice, 700); }
-  function cleanForSpeech(t){
-    return String(t).replace(/https?:\/\/\S+/g,' le lien affiché à l’écran ').replace(/[*_#`>]/g,' ').replace(/\s+/g,' ').trim();
+  function cleanForSpeech(x){
+    return String(x).replace(/https?:\/\/\S+/g,' le lien affiché à l’écran ').replace(/[*_#`>]/g,' ').replace(/\s+/g,' ').trim();
   }
-  function chunk(t, size){
-    var out=[], s=t;
+  function chunk(x, size){
+    var out=[], s=x;
     while (s.length > size){
       var cut = s.lastIndexOf('. ', size);
       if (cut < size*0.5) cut = s.lastIndexOf(' ', size);
@@ -490,28 +622,32 @@
     if (s.trim()) out.push(s);
     return out;
   }
-  var queue=[], qi=0;
-  function speak(text){
+  function say(body, single){
     if (!('speechSynthesis' in window)) return;
-    var body = cleanForSpeech(text); if (!body) return;
+    if (!body) return;
     try { window.speechSynthesis.cancel(); } catch(e){}
-    queue = chunk(body, 170); qi = 0; nextSpeak();
+    var v = pickVoice();
+    var parts = single ? [body] : chunk(body, 170), i = 0;
+    function next(){
+      if (i >= parts.length) return;
+      var u = new SpeechSynthesisUtterance(parts[i++]);
+      u.lang = v ? v.lang : (langMap[lang] || 'fr-FR');
+      u.rate = 0.98;
+      u.pitch = vgender === 'male' ? 0.9 : 1.08;
+      if (v) u.voice = v;
+      u.onend = next;
+      try { window.speechSynthesis.speak(u); } catch(e){}
+    }
+    next();
   }
-  function nextSpeak(){
-    if (qi >= queue.length) return;
-    var u = new SpeechSynthesisUtterance(queue[qi++]);
-    u.lang = 'fr-FR'; u.rate = 0.98; u.pitch = 1;
-    if (voice) u.voice = voice;
-    u.onend = nextSpeak;
-    try { window.speechSynthesis.speak(u); } catch(e){}
-  }
-  function stopSpeak(){ try { window.speechSynthesis.cancel(); } catch(e){} queue=[]; qi=0; }
+  function speak(text){ say(cleanForSpeech(text), false); }
+  function stopSpeak(){ try { window.speechSynthesis.cancel(); } catch(e){} }
+
   spkBtn.addEventListener('click', function(){
     voiceOn = !voiceOn;
     spkBtn.classList.toggle('on', voiceOn);
     spkBtn.setAttribute('aria-pressed', voiceOn ? 'true' : 'false');
-    if (voiceOn) speak('Lecture vocale activée. Je lirai mes réponses à voix haute.');
-    else stopSpeak();
+    if (voiceOn) speak(t('sample')); else stopSpeak();
   });
 
   /* ---------- micro ---------- */
@@ -521,12 +657,13 @@
     if (!voiceOn){ voiceOn = true; spkBtn.classList.add('on'); spkBtn.setAttribute('aria-pressed','true'); }
     stopSpeak();
     try { rec = new SR(); } catch(e){ voiceHelp(); return; }
-    rec.lang='fr-FR'; rec.interimResults=true; rec.continuous=false; rec.maxAlternatives=1;
-    listening = true; micBtn.classList.add('rec'); input.value='';
+    rec.lang = langMap[lang] || 'fr-FR';
+    rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+    listening = true; micBtn.classList.add('rec'); input.value = '';
     rec.onresult = function(e){
-      var interim='', final='';
+      var interim = '', final = '';
       for (var i=e.resultIndex;i<e.results.length;i++){
-        var r=e.results[i];
+        var r = e.results[i];
         if (r.isFinal) final += r[0].transcript; else interim += r[0].transcript;
       }
       if (interim) input.value = interim;
@@ -536,8 +673,8 @@
       endListen();
       var err = e && e.error;
       if (err === 'not-allowed' || err === 'service-not-allowed') voiceHelp('mic');
-      else if (err === 'no-speech') flash('Je n’ai rien entendu. Touchez le micro et reparlez.');
-      else if (err === 'network') flash('Le micro demande une connexion internet.');
+      else if (err === 'no-speech') addMsg(t('noSpeech'), 'bot');
+      else if (err === 'network') addMsg(t('net'), 'bot');
     };
     rec.onend = function(){ endListen(); };
     try { rec.start(); } catch(e){ endListen(); }
@@ -545,61 +682,136 @@
   function endListen(){ listening = false; micBtn.classList.remove('rec'); }
   function stopListen(){ if (rec){ try { rec.stop(); } catch(e){} } endListen(); }
   micBtn.addEventListener('click', function(){ if (listening) stopListen(); else startListen(); });
-  function flash(t){ addMsg(t, 'bot'); }
   function voiceHelp(kind){
-    var ttl=$('ttl'), sub=$('sub'), steps=$('steps'), sheet=$('sheet');
+    var ttl = $('ttl'), sub = $('sub'), steps = $('steps'), sheet = $('sheet');
     if (kind === 'mic'){
-      ttl.textContent = 'Autoriser le micro';
-      sub.textContent = 'Le navigateur a refusé l’accès au microphone.';
-      steps.innerHTML = '<li>Appuyez sur l’icône de réglages à gauche de l’adresse du site.</li><li>Autorisez le microphone, puis rechargez la page.</li><li>Touchez de nouveau le bouton micro et parlez.</li>';
+      ttl.textContent = t('micDenied');
+      sub.textContent = '';
     } else {
       ttl.textContent = 'Parler à l’assistant';
       sub.textContent = 'La saisie vocale n’est pas disponible dans ce navigateur. Elle fonctionne sur Chrome, Edge et Safari sur iPhone.';
-      steps.innerHTML = '<li>Ouvrez cette page dans Chrome ou dans Safari.</li><li>Touchez le bouton micro bleu et vert, puis parlez normalement.</li><li>Vous pouvez toujours écrire, et faire lire chaque réponse avec « Écouter ».</li>';
     }
+    steps.innerHTML = '<li>Ouvrez cette page dans Chrome ou dans Safari.</li><li>Touchez le bouton micro, puis parlez normalement.</li><li>Vous pouvez aussi écrire, et faire lire chaque réponse.</li>';
     sheet.classList.add('on');
   }
 
-  /* ---------- envoi ---------- */
+  /* ---------- conversation ---------- */
+  var directive = { fr:'', en:'(Reply only in English.) ', sw:'(Jibu kwa Kiswahili pekee.) ', ln:'(Zongisa na Lingala kaka.) ' };
   function ask(text){
     if (!text || busy) return;
     quick.hidden = true;
     addMsg(text, 'me');
-    msgs.push({ role:'user', content:text });
+    var payload = (directive[lang] || '') + text;
+    msgs.push({ role:'user', content: payload });
     input.value=''; busy = true; sendBtn.disabled = true;
     showTyping();
     fetch(API, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ messages: msgs }) })
       .then(function(r){ return r.json(); })
       .then(function(d){
         hideTyping(); busy=false; sendBtn.disabled=false;
-        var rep = (d && d.reply) ? d.reply : 'Écrivez-nous sur WhatsApp au +243 814 856 353.';
+        var rep = (d && d.reply) ? d.reply : t('fallback');
         addMsg(rep,'bot'); msgs.push({ role:'assistant', content: rep });
         if (voiceOn) speak(rep);
       })
       .catch(function(){
         hideTyping(); busy=false; sendBtn.disabled=false;
-        addMsg(FALLBACK,'bot'); if (voiceOn) speak('La connexion a été interrompue.');
+        addMsg(t('fallback'),'bot');
       });
   }
   form.addEventListener('submit', function(e){ e.preventDefault(); ask(input.value.trim()); });
-  Array.prototype.forEach.call(quick.querySelectorAll('button'), function(b){
-    b.addEventListener('click', function(){ ask(b.textContent); });
-  });
-  $('reset').addEventListener('click', function(){
+  function resetChat(){
     msgs = []; log.innerHTML = ''; quick.hidden = false; stopSpeak();
-    addMsg('Bonjour et bienvenue chez Rams Cod Innovation. Comment puis-je vous aider ?','bot');
+    addMsg(t('greet'), 'bot');
+  }
+  $('reset').addEventListener('click', resetChat);
+
+  function renderQuick(){
+    quick.innerHTML = '';
+    var cards = t('cards');
+    for (var i=0;i<cards.length;i++){
+      (function(c){
+        var b = document.createElement('button');
+        b.className = 'sug';
+        b.type = 'button';
+        b.innerHTML = '<img src="' + c.img + '" alt="" loading="lazy"><b></b><span></span>';
+        b.querySelector('b').textContent = c.t;
+        b.querySelector('span').textContent = c.d;
+        b.addEventListener('click', function(){ ask(c.q); });
+        quick.appendChild(b);
+      })(cards[i]);
+    }
+  }
+
+  /* ---------- feuilles ---------- */
+  function openDlg(){ dlg.classList.add('on'); }
+  function closeDlg(){ dlg.classList.remove('on'); }
+  $('dlgX').addEventListener('click', closeDlg);
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) closeDlg(); });
+
+  function sheetChoice(title, items, current, onPick){
+    dlgT.textContent = title;
+    dlgB.innerHTML = '';
+    for (var i=0;i<items.length;i++){
+      (function(it){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt' + (it.val === current ? ' on' : '');
+        var left = document.createElement('span');
+        var k = document.createElement('span'); k.className='k'; k.textContent = it.label;
+        left.appendChild(k);
+        if (it.sub){ var v = document.createElement('span'); v.className='v'; v.textContent = it.sub; left.appendChild(v); }
+        b.appendChild(left);
+        if (it.val === current){ var tk = document.createElement('span'); tk.className='tick'; tk.textContent='✓'; b.appendChild(tk); }
+        b.addEventListener('click', function(){ onPick(it.val); closeDlg(); });
+        dlgB.appendChild(b);
+      })(items[i]);
+    }
+    openDlg();
+  }
+
+  langPill.addEventListener('click', function(){
+    sheetChoice(t('langT'), [
+      { val:'fr', label:'Français', sub:'Rams Cod · français' },
+      { val:'en', label:'English', sub:'Rams Cod · English' },
+      { val:'sw', label:'Kiswahili', sub:'Rams Cod · Kiswahili' },
+      { val:'ln', label:'Lingala', sub:'Rams Cod · Lingala' }
+    ], lang, function(v){
+      lang = v; localStorage.setItem('rc_lang', v);
+      langCode.textContent = v.toUpperCase();
+      input.placeholder = t('ph');
+      spkTxt.textContent = t('listen');
+      renderQuick(); resetChat();
+    });
   });
 
-  addMsg('Bonjour et bienvenue chez Rams Cod Innovation. Comment puis-je vous aider ?','bot');
+  voicePill.addEventListener('click', function(){
+    var list = cands();
+    sheetChoice(t('voiceT'), [
+      { val:'female', label:t('vFemale'), sub:list.length ? (list.length + ' ' + t('vList')) : t('vNone') },
+      { val:'male', label:t('vMale'), sub:list.length ? (list.length + ' ' + t('vList')) : t('vNone') }
+    ], vgender, function(v){
+      vgender = v; localStorage.setItem('rc_voice', v);
+      voiceCode.textContent = v === 'male' ? '♂' : '♀';
+      say(t('sample'), true);
+    });
+  });
+
+  privPill.addEventListener('click', function(){
+    dlgT.textContent = t('privT');
+    dlgB.innerHTML = '';
+    var p = document.createElement('div'); p.className = 'priv'; p.textContent = t('priv');
+    dlgB.appendChild(p);
+    openDlg();
+  });
 
   /* ---------- devis ---------- */
   function devisText(){
     var n = $('dn').value.trim(), s = $('ds').value, b = $('db').value, d = $('dd').value, m = $('dm').value.trim();
-    var t = 'Bonjour Rams Cod, je souhaite un devis.\n';
-    if (n) t += 'Nom : ' + n + '\n';
-    t += 'Service : ' + s + '\nBudget : ' + b + '\nDélai : ' + d + '\n';
-    if (m) t += 'Besoin : ' + m + '\n';
-    return t;
+    var x = 'Bonjour Rams Cod, je souhaite un devis.\n';
+    if (n) x += 'Nom : ' + n + '\n';
+    x += 'Service : ' + s + '\nBudget : ' + b + '\nDélai : ' + d + '\n';
+    if (m) x += 'Besoin : ' + m + '\n';
+    return x;
   }
   $('sendWa').addEventListener('click', function(){
     window.open('https://wa.me/243814856353?text=' + encodeURIComponent(devisText()), '_blank');
@@ -617,12 +829,10 @@
       if (navigator.share){
         navigator.share({ title:'Rams Cod Innovation', text:'Assistant et services numériques Rams Cod, 24h/24.', url:url }).catch(function(){});
       } else {
-        var t = document.createElement('textarea');
-        t.value = url; document.body.appendChild(t); t.select();
-        try { document.execCommand('copy'); shareBtn.textContent = 'Lien copié'; }
-        catch(e){ window.prompt('Copiez ce lien :', url); }
-        document.body.removeChild(t);
-        setTimeout(function(){ shareBtn.innerHTML = 'Partager l\u2019application'; }, 2200);
+        var ta = document.createElement('textarea');
+        ta.value = url; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch(e){ window.prompt('Copiez ce lien :', url); }
+        document.body.removeChild(ta);
       }
     });
   }
@@ -652,6 +862,15 @@
   if ('serviceWorker' in navigator){
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
+
+  /* ---------- démarrage ---------- */
+  if (L[lang] === undefined) lang = 'fr';
+  langCode.textContent = lang.toUpperCase();
+  voiceCode.textContent = vgender === 'male' ? '♂' : '♀';
+  input.placeholder = t('ph');
+  spkTxt.textContent = t('listen');
+  renderQuick();
+  addMsg(t('greet'), 'bot');
   var initial = (location.hash || '').replace('#','');
   go(initial === 'assistant' || initial === 'services' || initial === 'contact' ? initial : 'accueil');
 })();
