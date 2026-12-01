@@ -1215,12 +1215,18 @@
 
   /* ---------- conversation ---------- */
   var directive = { fr:'', en:'(Reply only in English.) ', sw:'(Jibu kwa Kiswahili pekee.) ', ln:'(Zongisa na Lingala kaka.) ' };
+  function noPriceGuard(t){
+    if (!t) return t;
+    var RE = /(\d[\d\s.,]*\s*(?:\$|€|USD|CDF|FC\b|FCFA|francs?|dollars?))|(?:\$|€)\s*\d/i;
+    if (RE.test(t)) return r('noPrice');
+    return t;
+  }
   function ask(text){
     if (!text || busy) return;
     if (handleGuard(text)) return;
     quick.hidden = true;
     addMsg(text, 'me');
-    var payload = (directive[lang] || '') + text;
+    var payload = (directive[lang] || '') + text + ' (Ne cite jamais de montant, de tarif ni de prix ; renvoie toujours vers un devis personnalisé.)';
     msgs.push({ role:'user', content: payload });
     input.value=''; busy = true; sendBtn.disabled = true;
     showTyping();
@@ -1228,7 +1234,7 @@
       .then(function(r){ return r.json(); })
       .then(function(d){
         hideTyping(); busy=false; sendBtn.disabled=false;
-        var rep = (d && d.reply) ? d.reply : t('fallback');
+        var rep = (d && d.reply) ? noPriceGuard(d.reply) : t('fallback');
         addMsg(rep,'bot'); msgs.push({ role:'assistant', content: rep });
         if (voiceOn) speak(rep);
       })
@@ -1544,6 +1550,12 @@
   R.sw.btnFounder='Tazama wasifu wake';
   R.ln.creator='Nasalelamaki na Kibundila Blaise Ramsès, moto ya mayele na informatike, motindi ya Rams Cod Innovation na Bunia.\n\nMosalisi ya teknoloji ya nsango, mobongisi mpe mokambi ya ba proje, molonguki ya siansi ya bilanga, atongaki Rams Cod Innovation mpo na kosala ete numeliki ezala ya ntina, pete mpe ekoka: kobongisa mpe nɛtivɛrɛki, ba site mpe ba aplikasio, mayele ya AI, bokeli bililingi mpe malakisi.\n\nMibu motoba ya eksperiansi, seminer ya numeliki ya bapesi 255, ba ekipi ebalukami mpe ba proje esukami.\n\nNazali na lolendo ya kozala mowakili na ye, mokolo na butu. Innovate, Build, Transform.';
   R.ln.btnFounder='Tala fiche na ye';
+
+
+  R.fr.noPrice='Je ne communique aucun prix : chaque projet a son devis. Décrivez-moi votre besoin et Rams Cod Innovation vous répond par un devis personnalisé. WhatsApp : +243 814 856 353 ou +243 993 598 248 · kibundilablaise7@gmail.com';
+  R.en.noPrice='I never quote prices: every project has its own estimate. Describe your need and Rams Cod Innovation will reply with a personalised quote. WhatsApp: +243 814 856 353 or +243 993 598 248 · kibundilablaise7@gmail.com';
+  R.sw.noPrice='Sitoi bei bei yoyote: kila mradi una bei yake maalum. Nieleze hitaji lako, Rams Cod Innovation itakujibu kwa ofa maalum. WhatsApp: +243 814 856 353 au +243 993 598 248 · kibundilablaise7@gmail.com';
+  R.ln.noPrice='Nazali kopesa motu ya mbongo te: proje nyonso ezali na devis na yango. Yebisa ngai oyo ozali na yango, Rams Cod Innovation ekoyanola yo na devis. WhatsApp : +243 814 856 353 to +243 993 598 248 · kibundilablaise7@gmail.com';
 
   function r(k){ return (R[lang] && R[lang][k]) || R.fr[k]; }
 
