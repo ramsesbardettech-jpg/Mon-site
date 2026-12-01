@@ -7,6 +7,8 @@
 <meta name="description" content="Rams Cod Innovation, Bunia en RDC : maintenance, réseaux, cybersécurité, web, intelligence artificielle et formation. Un assistant disponible 24h/24, à l'écrit comme à la voix.">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://ramscod.ramsesbardettech.workers.dev" crossorigin>
+<link rel="dns-prefetch" href="https://ramscod.ramsesbardettech.workers.dev">
 <meta name="theme-color" content="#0B1020">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1369,7 +1371,8 @@
     msgs.push({ role:'user', content: payload });
     input.value=''; busy = true; sendBtn.disabled = true;
     showTyping();
-    fetch(API, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ messages: msgs }) })
+    var hist = msgs.length > 13 ? msgs.slice(-13) : msgs;
+    fetch(API, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ messages: hist }) })
       .then(function(r){ return r.json(); })
       .then(function(d){
         hideTyping(); busy=false; sendBtn.disabled=false;
