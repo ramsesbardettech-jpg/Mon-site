@@ -1012,6 +1012,7 @@
     quick.hidden = true;
     addMsg(text, 'me');
     msgs.push({ role:'user', content:text });
+    input.value = '';
     botAction(reply, acts || []);
     return true;
   }
