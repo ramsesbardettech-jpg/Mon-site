@@ -777,6 +777,13 @@
     rb.querySelector('span').textContent = r('cardD');
     rb.addEventListener('click', function(){ openRemote(); });
     quick.appendChild(rb);
+    var fb = document.createElement('button');
+    fb.className = 'sug'; fb.type = 'button';
+    fb.innerHTML = '<img src="fondateur.jpg" alt="" loading="lazy"><b></b><span></span>';
+    fb.querySelector('b').textContent = r('foundT');
+    fb.querySelector('span').textContent = r('foundD');
+    fb.addEventListener('click', function(){ ask(r('foundQ')); });
+    quick.appendChild(fb);
   }
 
   /* ---------- feuilles ---------- */
@@ -971,6 +978,12 @@
       btnAllow:'Pesa ndingisa ya bokangami', btnWhy:'Mpo na nini ezali malamu?'
     }
   };
+
+  R.fr.foundT='Le fondateur'; R.fr.foundD='Kibundila Blaise Ramsès'; R.fr.foundQ='Qui est Kibundila Blaise Ramsès, le fondateur de Rams Cod Innovation ?';
+  R.en.foundT='The founder'; R.en.foundD='Kibundila Blaise Ramsès'; R.en.foundQ='Who is Kibundila Blaise Ramsès, the founder of Rams Cod Innovation?';
+  R.sw.foundT='Mwanzilishi'; R.sw.foundD='Kibundila Blaise Ramsès'; R.sw.foundQ='Kibundila Blaise Ramsès ni nani, mwanzilishi wa Rams Cod Innovation?';
+  R.ln.foundT='Motindi'; R.ln.foundD='Kibundila Blaise Ramsès'; R.ln.foundQ='Kibundila Blaise Ramsès azali nani, motindi ya Rams Cod Innovation?';
+
   function r(k){ return (R[lang] && R[lang][k]) || R.fr[k]; }
 
   var RE_REMOTE = /(à distance|a distance|prise en main|prendre le contr[oô]le|prends le contr[oô]le|prendre la main|anydesk|rustdesk|teamviewer|team viewer|connecte[- ]?toi|contr[oô]le mon|contr[oô]ler mon|remote control|take control|control my|udhibiti|kudhibiti|kokanga|bokangami)/i;
