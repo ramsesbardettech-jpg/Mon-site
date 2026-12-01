@@ -456,7 +456,7 @@
   .hrow b{display:block;font-size:12.8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .hrow span{display:block;font-size:10.5px;color:#8095B2;margin-top:3px}
   .hrow .hx{border:0;background:none;color:#6F84A2;font-size:16px;cursor:pointer;padding:4px}
-  .findbar{position:absolute;left:10px;right:10px;top:64px;z-index:8;display:flex;align-items:center;gap:7px;
+  .findbar{position:absolute;left:10px;right:10px;top:72px;z-index:8;display:flex;align-items:center;gap:7px;
            padding:8px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.1);
            background:rgba(12,19,36,.97);box-shadow:0 20px 40px -26px rgba(0,0,0,.95)}
   .findbar[hidden]{display:none}
@@ -471,7 +471,7 @@
   .sh-empty{font-size:12px;color:#8095B2;text-align:center;padding:20px 10px;line-height:1.5}
 
   /* ===== v18 : diagnostic assisté ===== */
-  #btnDiag{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.12);flex:0 0 auto;
+  #btnDiag{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.12);flex:0 0 auto;
            display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(19,31,55,.9)}
   #btnDiag svg{width:20px;height:20px;fill:none;stroke:#8FD8C6;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   #btnDiag:hover{border-color:rgba(63,224,176,.5)}
@@ -932,7 +932,16 @@
   var RC = { threads: [], cur: null, restoring: false };
 
   function RC_save(){
-    try { localStorage.setItem(RC_KEY, JSON.stringify({ threads: RC.threads.slice(0,20), cur: RC.cur })); } catch(e){}
+    var data = { threads: RC.threads.slice(0,10).map(function(t){
+      return { id:t.id, title:t.title, at:t.at, msgs:t.msgs.slice(-80) };
+    }), cur: RC.cur };
+    try { localStorage.setItem(RC_KEY, JSON.stringify(data)); }
+    catch(e){
+      try {
+        data.threads = data.threads.slice(0,3).map(function(t){ t.msgs = t.msgs.slice(-30); return t; });
+        localStorage.setItem(RC_KEY, JSON.stringify(data));
+      } catch(e2){}
+    }
   }
   function RC_current(){
     for (var i=0;i<RC.threads.length;i++){ if (RC.threads[i].id === RC.cur) return RC.threads[i]; }
@@ -960,7 +969,7 @@
     msgs = [];
     for (var i=0;i<t.msgs.length;i++){
       var m = t.msgs[i];
-      addMsg(m.t, m.r === 'b' ? 'bot' : 'me', { persist:false });
+      addMsg(m.t, m.r === 'b' ? 'bot' : 'me', { persist:false, ts:m.ts });
       msgs.push({ role: m.r === 'b' ? 'assistant' : 'user', content: m.t });
     }
     RC.restoring = false;
@@ -984,7 +993,7 @@
       x.addEventListener('click', function(ev){
         ev.stopPropagation();
         RC.threads = RC.threads.filter(function(o){ return o.id !== t.id; });
-        if (RC.cur === t.id){ RC_new(); resetChat(); }
+        if (RC.cur === t.id){ resetChat(); }
         RC_save(); RC_list();
       });
       row.appendChild(x);
@@ -1057,7 +1066,10 @@
     d.textContent = text;
     var meta = document.createElement('div');
     meta.className = 'meta';
-    meta.textContent = (kind === 'bot' ? 'Rams Cod' : (YOU_LABEL[lang] || 'Vous')) + ' · ' + stamp();
+    var hh = '';
+    if (opts.ts){ var dd = new Date(opts.ts); var H = dd.getHours(), M = dd.getMinutes(); hh = (H<10?'0':'')+H+':'+(M<10?'0':'')+M; }
+    else { hh = stamp(); }
+    meta.textContent = (kind === 'bot' ? 'Rams Cod' : (YOU_LABEL[lang] || 'Vous')) + ' · ' + hh;
     if (kind === 'bot'){
       var tools = document.createElement('div');
       tools.className = 'tools';
@@ -1068,9 +1080,9 @@
       tools.appendChild(b);
       var c = document.createElement('button');
       c.type = 'button'; c.className = 'speak';
-      c.innerHTML = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Copier';
+      c.innerHTML = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>' + ({fr:'Copier',en:'Copy',sw:'Nakili',ln:'Kopi'}[lang] || 'Copier');
       c.addEventListener('click', function(){
-        try { navigator.clipboard.writeText(text); c.textContent = '✓'; setTimeout(function(){ c.innerHTML = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Copier'; }, 1400); } catch(e){}
+        try { navigator.clipboard.writeText(text); c.textContent = '✓'; setTimeout(function(){ c.innerHTML = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>' + ({fr:'Copier',en:'Copy',sw:'Nakili',ln:'Kopi'}[lang] || 'Copier'); }, 1400); } catch(e){}
       });
       tools.appendChild(c);
       var up = document.createElement('button'); up.type='button'; up.className='speak fb'; up.textContent='👍'; up.title='Réponse utile';
@@ -1245,7 +1257,13 @@
   $('dSound').addEventListener('click', dSound);
   $('dGo').addEventListener('click', dLaunch);
   $('btnHist').addEventListener('click', function(){ RC_list(); $('histSheet').hidden = false; });
-  $('btnExp').addEventListener('click', function(){ $('expSheet').hidden = false; });
+  $('btnExp').addEventListener('click', function(){
+    var empty = !RC_transcript();
+    $('expTxt').disabled = empty; $('expCopy').disabled = empty; $('expShare').disabled = empty;
+    if (empty){ $('expTxt').textContent = 'Aucun échange à exporter pour le moment'; }
+    else { $('expTxt').textContent = 'Télécharger le fichier texte'; }
+    $('expSheet').hidden = false;
+  });
   $('btnFind').addEventListener('click', function(){ $('findBar').hidden = false; $('findQ').focus(); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function(b){
     b.addEventListener('click', function(){ $(b.getAttribute('data-close')).hidden = true; });
@@ -1743,6 +1761,7 @@
     if (DIAG.sound) t += 'Son mesuré : niveau moyen ' + DIAG.sound.avg + ' %, pic ' + DIAG.sound.max + ' %, ' + DIAG.sound.peaks + ' pic(s) en 5 s\n';
     if (DIAG.photo) t += 'Photo de référence fournie par le client (conservée sur son appareil)\n';
     t += 'Donne un diagnostic pas à pas : causes probables classées, tests numérotés dans l’ordre avec le résultat attendu, et le moment où il faut arrêter et passer à un technicien. Sois précis et confiant, sans inventer.';
+    if (busy){ $('dSoundRes').textContent = 'Une réponse est en cours : patientez un instant avant de lancer le diagnostic.'; return; }
     $('diagSheet').hidden = true;
     ask(t);
   }
