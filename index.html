@@ -419,9 +419,9 @@
   #log{gap:15px;padding:18px 16px 10px}
   .day{align-self:center;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#8095B2;
        background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:5px 13px;border-radius:999px;margin:4px 0 2px}
-  .line{display:flex;gap:9px;align-items:flex-end;width:100%}
+  .line{display:flex;gap:9px;align-items:flex-start;width:100%}
   .line.me{justify-content:flex-end}
-  .ava{width:30px;height:30px;border-radius:10px;border:1px solid rgba(255,255,255,.14);object-fit:cover;
+  .ava{margin-top:2px;width:30px;height:30px;border-radius:10px;border:1px solid rgba(255,255,255,.14);object-fit:cover;
        flex:0 0 auto;box-shadow:0 10px 20px -14px rgba(0,0,0,.95)}
   .col{display:flex;flex-direction:column;gap:5px;min-width:0;max-width:84%}
   .line.me .col{align-items:flex-end}
@@ -467,6 +467,33 @@
   .fb{font-size:13px;line-height:1;padding:6px 9px}
   .fb.on{border-color:rgba(63,224,176,.7);background:rgba(18,166,124,.2)}
   .sh-empty{font-size:12px;color:#8095B2;text-align:center;padding:20px 10px;line-height:1.5}
+
+  /* ===== v18 : diagnostic assisté ===== */
+  #btnDiag{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.12);flex:0 0 auto;
+           display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(19,31,55,.9)}
+  #btnDiag svg{width:20px;height:20px;fill:none;stroke:#8FD8C6;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  #btnDiag:hover{border-color:rgba(63,224,176,.5)}
+  .d-lab{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8095B2;margin:10px 2px 6px}
+  .d-in{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:11px;
+        padding:11px 12px;color:#fff;font-size:13.5px;font-family:inherit}
+  .d-chips{display:flex;flex-wrap:wrap;gap:7px}
+  .d-chip{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:#C6D6E8;border-radius:999px;
+          padding:8px 12px;font-size:12px;cursor:pointer}
+  .d-chip.on{background:rgba(18,166,124,.2);border-color:rgba(63,224,176,.65);color:#CFF3E7}
+  .d-photo{display:flex;align-items:center;gap:10px}
+  .d-photo input{font-size:11.5px;color:#A9BDD6;flex:1;min-width:0}
+  .d-photo img{width:64px;height:64px;border-radius:12px;object-fit:cover;border:1px solid rgba(255,255,255,.12);display:none}
+  .d-photo img.on{display:block}
+  .d-sound{display:flex;align-items:center;gap:10px}
+  .d-meter{flex:1;height:10px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+  .d-meter i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#3FE0B0,#C9A227,#E0573F);transition:width .08s linear}
+  .d-res{font-size:11.5px;color:#9FB0C9;margin-top:8px;line-height:1.5}
+  .d-preview{margin-top:12px}
+  .d-preview svg{width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.1);display:block}
+  .d-go{width:100%;margin-top:12px;padding:13px;border-radius:13px;border:0;cursor:pointer;font-size:14px;font-weight:700;color:#04121F;
+        background:linear-gradient(120deg,#3FE0B0,#5AB6FF)}
+  .d-png{width:100%;margin-top:8px;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,.12);
+         background:rgba(255,255,255,.03);color:#C6D6E8;font-size:12.5px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -608,6 +635,37 @@
             <p class="sh-note">Aucun serveur n'est utilisé : le fichier est créé sur votre appareil.</p>
           </div>
         </div>
+        <div class="sheet" id="diagSheet" hidden>
+          <div class="sh-head"><b>Diagnostic assisté</b><button class="sh-x" data-close="diagSheet" aria-label="Fermer">×</button></div>
+          <div class="sh-body" id="diagBody">
+            <p class="sh-note" style="margin:0 2px 4px">Décrivez la panne : je prépare un plan de tests, une mesure du son et une fiche visuelle.</p>
+            <label class="d-lab">Appareil</label>
+            <select id="dDev" class="d-in">
+              <option value="Ordinateur de bureau">Ordinateur de bureau</option>
+              <option value="Ordinateur portable">Ordinateur portable</option>
+              <option value="Imprimante">Imprimante</option>
+              <option value="Téléphone">Téléphone</option>
+              <option value="Réseau / Wi-Fi">Réseau / Wi-Fi</option>
+              <option value="Autre équipement">Autre équipement</option>
+            </select>
+            <label class="d-lab">Symptômes</label>
+            <div class="d-chips" id="dSym"></div>
+            <label class="d-lab">Photo de référence (optionnel)</label>
+            <div class="d-photo">
+              <input type="file" id="dFile" accept="image/*" capture="environment">
+              <img id="dPrev" alt="">
+            </div>
+            <label class="d-lab">Mesure du son (optionnel)</label>
+            <div class="d-sound">
+              <button class="sh-act" id="dSound" style="flex:0 0 auto">Mesurer 5 s</button>
+              <div class="d-meter"><i id="dBar"></i></div>
+            </div>
+            <div class="d-res" id="dSoundRes"></div>
+            <div class="d-preview" id="dPlan"></div>
+            <button class="d-go" id="dGo">Lancer le diagnostic</button>
+            <p class="sh-note">La photo reste sur votre appareil : le moteur gratuit lit le texte, pas les images. Elle sert de référence visuelle pour votre fiche.</p>
+          </div>
+        </div>
         <div class="findbar" id="findBar" hidden>
           <input id="findQ" placeholder="Rechercher dans la conversation" aria-label="Rechercher">
           <span id="findCount"></span>
@@ -615,6 +673,7 @@
           <button id="findClose" aria-label="Fermer">×</button>
         </div>
         <form id="f">
+          <button type="button" id="btnDiag" aria-label="Diagnostic assisté" title="Diagnostic assisté"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg></button>
           <button type="button" id="mic" aria-label="Parler à l'assistant"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button>
           <input id="q" placeholder="Écrivez votre message" autocomplete="off" enterkeyhint="send">
           <button id="send" aria-label="Envoyer"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.4-6.2L4 12z"/></svg></button>
@@ -1000,7 +1059,7 @@
       tools.className = 'tools';
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'speak';
-      b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M16 9c1.2 1.6 1.2 4.4 0 6"/></svg>' + t('listen');
+      b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M16 9c1.2 1.6 1.2 4.4 0 6"/></svg>' + ({fr:'Écouter',en:'Listen',sw:'Sikiliza',ln:'Yoka'}[lang] || 'Écouter');
       b.addEventListener('click', function(){ speak(text); });
       tools.appendChild(b);
       var c = document.createElement('button');
@@ -1025,6 +1084,7 @@
     log.scrollTop = log.scrollHeight;
     return d;
   }
+  function hideTyping(){ if (typingEl && typingEl.parentNode) typingEl.parentNode.removeChild(typingEl); typingEl = null; }
   function showTyping(){
     typingEl = document.createElement('div');
     typingEl.className = 'line bot';
@@ -1169,6 +1229,17 @@
   }
   $('reset').addEventListener('click', resetChat);
 
+
+  $('btnDiag').addEventListener('click', dOpen);
+  $('dDev').addEventListener('change', function(){ DIAG.dev = $('dDev').value; DIAG.sym = []; dRenderChips(); dPlan(); });
+  $('dFile').addEventListener('change', function(e){
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function(){ DIAG.photo = r.result; var im = $('dPrev'); im.src = DIAG.photo; im.classList.add('on'); };
+    r.readAsDataURL(f);
+  });
+  $('dSound').addEventListener('click', dSound);
+  $('dGo').addEventListener('click', dLaunch);
   $('btnHist').addEventListener('click', function(){ RC_list(); $('histSheet').hidden = false; });
   $('btnExp').addEventListener('click', function(){ $('expSheet').hidden = false; });
   $('btnFind').addEventListener('click', function(){ $('findBar').hidden = false; $('findQ').focus(); });
@@ -1540,6 +1611,136 @@
     }
     subtitle.textContent = ui('sub');
     var x = $('dlgX'); if (x) x.textContent = ui('close');
+  }
+
+
+  /* ---------- diagnostic assisté ---------- */
+  var DIAG = { dev:'Ordinateur de bureau', sym:[], photo:'', sound:null };
+  var SYM = {
+    'Ordinateur de bureau':['Ne s’allume pas','S’allume puis s’éteint','Écran noir','Bips répétés','Ventilateur bruyant','Très lent','Redémarre seul'],
+    'Ordinateur portable':['Ne s’allume pas','Écran noir','Bips répétés','Surchauffe','Batterie ne tient pas','Très lent','Clavier ou écran défaillant'],
+    'Imprimante':['Ne s’allume pas','N’imprime pas','Bourrage papier','Traces ou lignes','Non détectée par l’ordinateur'],
+    'Téléphone':['Ne s’allume pas','Ne charge pas','Écran cassé ou noir','Chauffe','Très lent','Pas de réseau'],
+    'Réseau / Wi-Fi':['Pas d’internet','Wi-Fi instable','Débit très lent','Un seul appareil affecté','Coupures fréquentes'],
+    'Autre équipement':['Ne s’allume pas','Bruit anormal','Fonctionne mal','Surchauffe','Connexion instable']
+  };
+  var CP = {
+    'Ordinateur de bureau':['Alimentation','Bouton et façade','Carte mère','Mémoire RAM','Disque et système','Affichage'],
+    'Ordinateur portable':['Chargeur','Batterie','Bouton','Mémoire RAM','Disque et système','Écran'],
+    'Imprimante':['Alimentation','Connexion','Cartouches','Bac papier','Tête et rouleaux'],
+    'Téléphone':['Batterie','Chargeur','Écran','Mémoire','Réseau'],
+    'Réseau / Wi-Fi':['Box ou routeur','Câble','Antenne Wi-Fi','Adresse IP','Fournisseur'],
+    'Autre équipement':['Alimentation','Connexions','Réglages','Pièces d’usure']
+  };
+  function dSuspects(){
+    var s = DIAG.sym.join(' ').toLowerCase();
+    var marks = {};
+    if (/allume|alimentation|charge/.test(s)){ marks[0]=1; }
+    if (/bip|carte/.test(s)){ marks[2]=1; }
+    if (/lent|mémoire|ram|redémarre/.test(s)){ marks[3]=1; }
+    if (/disque|système|imprime/.test(s)){ marks[4]=1; }
+    if (/écran|affichage/.test(s)){ marks[5]=1; }
+    if (/surchauffe|bruit|ventilateur/.test(s)){ marks[1]=1; }
+    if (/réseau|internet|wi-fi|wifi|connexion|coupure/.test(s)){ marks[2]=1; }
+    return marks;
+  }
+  function dPlan(){
+    var box = $('dPlan'); if (!box) return;
+    var list = CP[DIAG.dev] || CP['Autre équipement'];
+    var marks = dSuspects();
+    var W = 600, rowH = 38, H = 96 + list.length*rowH + 46;
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'">';
+    svg += '<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12A67C" stop-opacity=".22"/><stop offset="1" stop-color="#2B7BF3" stop-opacity=".18"/></linearGradient></defs>';
+    svg += '<rect width="'+W+'" height="'+H+'" rx="18" fill="#0C1424"/>';
+    svg += '<rect x="1" y="1" width="'+(W-2)+'" height="'+(H-2)+'" rx="17" fill="url(#g1)" stroke="rgba(255,255,255,.10)"/>';
+    svg += '<text x="28" y="44" fill="#EAF3FF" font-family="Segoe UI,Arial" font-size="19" font-weight="700">Plan de diagnostic</text>';
+    svg += '<text x="28" y="68" fill="#8FA3BE" font-family="Segoe UI,Arial" font-size="12.5">'+DIAG.dev.replace(/&/g,'&amp;')+(DIAG.sym.length?(' — '+DIAG.sym.join(' · ').replace(/&/g,'&amp;')):'')+'</text>';
+    for (var i=0;i<list.length;i++){
+      var y = 96 + i*rowH;
+      var hot = !!marks[i];
+      svg += '<circle cx="42" cy="'+(y+13)+'" r="11" fill="'+(hot?'rgba(201,162,39,.22)':'rgba(63,224,176,.14)')+'" stroke="'+(hot?'#C9A227':'#3FE0B0')+'" stroke-width="1.4"/>';
+      svg += '<text x="42" y="'+(y+18)+'" text-anchor="middle" fill="'+(hot?'#EBD08A':'#9FEBD6')+'" font-family="Segoe UI,Arial" font-size="11.5" font-weight="700">'+(i+1)+'</text>';
+      svg += '<text x="66" y="'+(y+18)+'" fill="'+(hot?'#F4E6BF':'#D7E4F5')+'" font-family="Segoe UI,Arial" font-size="13.5">'+list[i]+'</text>';
+      if (hot){ svg += '<text x="'+(W-28)+'" y="'+(y+18)+'" text-anchor="end" fill="#C9A227" font-family="Segoe UI,Arial" font-size="10.5" letter-spacing="1.2">À VÉRIFIER</text>'; }
+    }
+    svg += '<text x="28" y="'+(H-18)+'" fill="#6F84A2" font-family="Segoe UI,Arial" font-size="10.5" letter-spacing="1.4">RAMS COD INNOVATION · BUNIA · DIAGNOSTIC ASSISTÉ</text>';
+    svg += '</svg>';
+    box.innerHTML = svg;
+    if (!box.querySelector('.d-png')){
+      var b = document.createElement('button'); b.className='d-png'; b.textContent='Télécharger le schéma (PNG)';
+      b.addEventListener('click', dPng);
+      box.appendChild(b);
+    }
+  }
+  function dPng(){
+    var svgEl = $('dPlan').querySelector('svg'); if (!svgEl) return;
+    var data = new XMLSerializer().serializeToString(svgEl);
+    var img = new Image();
+    img.onload = function(){
+      var c = document.createElement('canvas');
+      c.width = 1200; c.height = 1200 * img.height / img.width;
+      var x = c.getContext('2d');
+      x.fillStyle = '#0C1424'; x.fillRect(0,0,c.width,c.height);
+      x.drawImage(img,0,0,c.width,c.height);
+      var a = document.createElement('a');
+      a.href = c.toDataURL('image/png');
+      a.download = 'RamsCod-diagnostic.png';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    };
+    img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(data)));
+  }
+  function dRenderChips(){
+    var box = $('dSym'); box.innerHTML = '';
+    (SYM[DIAG.dev] || SYM['Autre équipement']).forEach(function(s){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'd-chip' + (DIAG.sym.indexOf(s) >= 0 ? ' on' : '');
+      b.textContent = s;
+      b.addEventListener('click', function(){
+        var i = DIAG.sym.indexOf(s);
+        if (i >= 0) DIAG.sym.splice(i,1); else DIAG.sym.push(s);
+        dRenderChips(); dPlan();
+      });
+      box.appendChild(b);
+    });
+  }
+  function dSound(){
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ $('dSoundRes').textContent = 'Micro indisponible sur ce navigateur.'; return; }
+    $('dSoundRes').textContent = 'Mesure en cours…';
+    navigator.mediaDevices.getUserMedia({ audio:true }).then(function(stream){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      var ctx = new AC(), src = ctx.createMediaStreamSource(stream), an = ctx.createAnalyser();
+      an.fftSize = 1024; src.connect(an);
+      var buf = new Uint8Array(an.fftSize), peaks = 0, last = 0, sum = 0, n = 0, max = 0, t0 = Date.now();
+      var timer = setInterval(function(){
+        an.getByteTimeDomainData(buf);
+        var rms = 0;
+        for (var i=0;i<buf.length;i++){ var v = (buf[i]-128)/128; rms += v*v; }
+        rms = Math.sqrt(rms/buf.length);
+        $('dBar').style.width = Math.min(100, Math.round(rms*140)) + '%';
+        sum += rms; n++; if (rms > max) max = rms;
+        if (rms > 0.16 && Date.now() - last > 220){ peaks++; last = Date.now(); }
+        if (Date.now() - t0 > 5000){
+          clearInterval(timer);
+          stream.getTracks().forEach(function(t){ t.stop(); });
+          try { ctx.close(); } catch(e){}
+          var avg = Math.round((sum/n)*140), pk = Math.round(max*140);
+          DIAG.sound = { avg:avg, max:pk, peaks:peaks };
+          $('dSoundRes').textContent = 'Niveau moyen ' + avg + ' %, pic ' + pk + ' %, ' + peaks + ' pic(s) sonore(s) en 5 s.';
+          $('dBar').style.width = '0%';
+          dPlan();
+        }
+      }, 60);
+    }).catch(function(){ $('dSoundRes').textContent = 'Accès au micro refusé.'; });
+  }
+  function dOpen(){ dRenderChips(); dPlan(); $('diagSheet').hidden = false; }
+  function dLaunch(){
+    var t = 'Diagnostic assisté — ' + DIAG.dev + '\n';
+    t += 'Symptômes : ' + (DIAG.sym.length ? DIAG.sym.join(' ; ') : 'non précisés') + '\n';
+    if (DIAG.sound) t += 'Son mesuré : niveau moyen ' + DIAG.sound.avg + ' %, pic ' + DIAG.sound.max + ' %, ' + DIAG.sound.peaks + ' pic(s) en 5 s\n';
+    if (DIAG.photo) t += 'Photo de référence fournie par le client (conservée sur son appareil)\n';
+    t += 'Donne un diagnostic pas à pas : causes probables classées, tests numérotés dans l’ordre avec le résultat attendu, et le moment où il faut arrêter et passer à un technicien. Sois précis et confiant, sans inventer.';
+    $('diagSheet').hidden = true;
+    ask(t);
   }
 
   /* ---------- démarrage ---------- */
