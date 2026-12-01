@@ -2,11 +2,23 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rams Cod Innovation - Assistant</title>
+<meta name="description" content="Assistant commercial Rams Cod Innovation, disponible 24h/24.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f2f5c">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RamsCod">
 <style>html,body{margin:0;height:100%;background:#0d1117}iframe{border:0;width:100%;height:100vh;display:block}</style>
 </head>
 <body>
 <iframe src="https://ramscod.ramsesbardettech.workers.dev" title="Assistant Rams Cod Innovation"></iframe>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
 </body>
 </html>
