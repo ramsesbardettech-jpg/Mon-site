@@ -1010,14 +1010,16 @@
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
   }
   function RC_feedback(text, dir, up, dn){
+    var cur = up.classList.contains('on') ? 'up' : (dn.classList.contains('on') ? 'down' : '');
+    var next = (cur === dir) ? '' : dir;
+    up.classList.toggle('on', next === 'up');
+    dn.classList.toggle('on', next === 'down');
+    up.setAttribute('aria-pressed', next === 'up' ? 'true' : 'false');
+    dn.setAttribute('aria-pressed', next === 'down' ? 'true' : 'false');
     var t = RC_current(); if (!t) return;
     for (var i=t.msgs.length-1;i>=0;i--){
-      if (t.msgs[i].r === 'b' && t.msgs[i].t === text){ t.msgs[i].fb = (t.msgs[i].fb === dir ? '' : dir); break; }
+      if (t.msgs[i].r === 'b' && t.msgs[i].t === text){ t.msgs[i].fb = next; RC_save(); break; }
     }
-    RC_save();
-    var on = (t.msgs[i] && t.msgs[i].fb === 'up');
-    up.classList.toggle('on', !!(t.msgs[i] && t.msgs[i].fb === 'up'));
-    dn.classList.toggle('on', !!(t.msgs[i] && t.msgs[i].fb === 'down'));
   }
 
   var DAY_LABEL = { fr:"Aujourd'hui", en:'Today', sw:'Leo', ln:'Lelo' };
