@@ -206,6 +206,13 @@
   .live{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--dim);padding:0 14px 8px}
   .live i{width:6px;height:6px;border-radius:50%;background:var(--mint);display:block}
 
+  .lab{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px}
+  .inp{width:100%;background:#0F1B30;border:1px solid #2A3A56;border-radius:12px;padding:12px 13px;color:#fff;font-size:14px;font-family:inherit}
+  .chk{display:flex;gap:10px;align-items:flex-start;margin:14px 0 6px;font-size:12.5px;color:#C4D2E6;line-height:1.45}
+  .chk input{width:18px;height:18px;margin-top:1px;flex:0 0 auto}
+  .err{color:#FF9E8A;font-size:12px;margin:6px 0 0}
+  #rsGo{width:100%;border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:700;color:#04121F;background:linear-gradient(90deg,var(--mint),#5AB6FF);cursor:pointer;margin-top:8px}
+
   /* ---------- onglets ---------- */
   nav{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);background:#080E1B;border-top:1px solid #17233A;
       padding-bottom:env(safe-area-inset-bottom)}
@@ -431,10 +438,10 @@
 </main>
 
 <nav id="tabs">
-  <button data-go="accueil" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>Accueil</button>
-  <button data-go="assistant"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6.5A8 8 0 1 1 21 12z"/></svg>Assistant</button>
-  <button data-go="services"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>Services</button>
-  <button data-go="contact"><svg viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3z"/></svg>Contact</button>
+  <button data-go="accueil" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span>Accueil</span></button>
+  <button data-go="assistant"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6.5A8 8 0 1 1 21 12z"/></svg><span>Assistant</span></button>
+  <button data-go="services"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span>Services</span></button>
+  <button data-go="contact"><svg viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3z"/></svg><span>Contact</span></button>
 </nav>
 
 <div id="dlg"><div id="dlgCard">
@@ -557,7 +564,6 @@
     if (v) v.classList.add('on');
     var btns = document.querySelectorAll('#tabs button');
     for (var j=0;j<btns.length;j++) btns[j].classList.toggle('on', btns[j].getAttribute('data-go') === name);
-    subtitle.textContent = titles[name] || '';
     if (name === 'assistant') setTimeout(function(){ try{ input.focus({ preventScroll:true }); }catch(e){} }, 250);
     try { history.replaceState(null, '', '#' + name); } catch(e){}
   }
@@ -699,6 +705,7 @@
   var directive = { fr:'', en:'(Reply only in English.) ', sw:'(Jibu kwa Kiswahili pekee.) ', ln:'(Zongisa na Lingala kaka.) ' };
   function ask(text){
     if (!text || busy) return;
+    if (handleGuard(text)) return;
     quick.hidden = true;
     addMsg(text, 'me');
     var payload = (directive[lang] || '') + text;
@@ -731,8 +738,7 @@
     for (var i=0;i<cards.length;i++){
       (function(c){
         var b = document.createElement('button');
-        b.className = 'sug';
-        b.type = 'button';
+        b.className = 'sug'; b.type = 'button';
         b.innerHTML = '<img src="' + c.img + '" alt="" loading="lazy"><b></b><span></span>';
         b.querySelector('b').textContent = c.t;
         b.querySelector('span').textContent = c.d;
@@ -740,6 +746,13 @@
         quick.appendChild(b);
       })(cards[i]);
     }
+    var rb = document.createElement('button');
+    rb.className = 'sug'; rb.type = 'button';
+    rb.innerHTML = '<img src="illu_distance.jpg" alt="" loading="lazy"><b></b><span></span>';
+    rb.querySelector('b').textContent = r('cardT');
+    rb.querySelector('span').textContent = r('cardD');
+    rb.addEventListener('click', function(){ openRemote(); });
+    quick.appendChild(rb);
   }
 
   /* ---------- feuilles ---------- */
@@ -780,7 +793,7 @@
       langCode.textContent = v.toUpperCase();
       input.placeholder = t('ph');
       spkTxt.textContent = t('listen');
-      renderQuick(); resetChat();
+      renderQuick(); resetChat(); applyChrome();
     });
   });
 
@@ -863,6 +876,164 @@
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 
+  /* ---------- assistance à distance : risque, justification, autorisation ---------- */
+  var R = {
+    fr: {
+      cardT:'Assistance à distance', cardD:'Prise en main avec votre accord',
+      devices:['Ordinateur portable','Ordinateur de bureau','Téléphone Android','Tablette','Imprimante / réseau'],
+      explain:'Je ne peux pas entrer moi-même dans votre appareil : aucun assistant ne peut ouvrir un ordinateur à distance sans un logiciel installé et votre accord.\n\nLa procédure Rams Cod, qui fonctionne vraiment :\n1. Vous installez RustDesk, gratuit, sur l’appareil.\n2. Vous envoyez l’identifiant et le mot de passe à usage unique par WhatsApp.\n3. Un technicien se connecte avec votre autorisation, et vous voyez l’écran.\n4. Vous fermez RustDesk : l’accès s’arrête immédiatement.',
+      why:'Trois garanties : rien ne s’installe sans vous, l’accès reste visible et révocable à tout moment, et le mot de passe change à chaque session. Nous ne demandons jamais votre mot de passe Windows ni vos codes bancaires. En cas de doute sur un appel, vérifiez au +243 814 856 353.',
+      insist:'Je comprends l’urgence, mais je ne peux pas contourner cette règle : sans votre autorisation écrite, aucune prise en main n’est possible, et ce serait illégal. La voie la plus rapide reste la même, et elle prend deux minutes.',
+      refuse:'Je ne peux pas aider à accéder à un appareil ou à un compte qui n’est pas le vôtre : c’est illégal, en RDC comme ailleurs, et cela vous engage. Si l’appareil est le vôtre, je vous accompagne dans la procédure d’autorisation. S’il appartient à un proche, c’est lui qui doit donner son accord.',
+      sheetT:'Autorisation de prise en main',
+      consent:'Je certifie être propriétaire de l’appareil, ou avoir l’accord de son propriétaire.',
+      name:'Votre nom', device:'Appareil', go:'Préparer mon autorisation',
+      okNeed:'Indiquez votre nom et cochez la case d’autorisation.',
+      waIntro:'Bonjour Rams Cod, je demande une assistance à distance.',
+      waName:'Nom', waDev:'Appareil', waDate:'Date',
+      waConsent:'J’autorise Rams Cod Innovation à prendre la main sur cet appareil pour un diagnostic pendant cette session. Je peux l’interrompre à tout moment en fermant RustDesk.',
+      waFill:'Identifiant RustDesk (à compléter)', waPass:'Mot de passe à usage unique (à compléter)',
+      btnAllow:'Autoriser une prise en main', btnWhy:'Pourquoi c’est sûr ?'
+    },
+    en: {
+      cardT:'Remote support', cardD:'Connection with your consent',
+      devices:['Laptop','Desktop computer','Android phone','Tablet','Printer / network'],
+      explain:'I cannot enter your device myself: no assistant can open a computer remotely without software installed and your permission.\n\nThe Rams Cod procedure that really works:\n1. You install RustDesk, free, on the device.\n2. You send the ID and the one-time password on WhatsApp.\n3. A technician connects with your authorisation while you watch the screen.\n4. You close RustDesk: access stops immediately.',
+      why:'Three guarantees: nothing is installed without you, access stays visible and can be revoked at any time, and the password changes every session. We never ask for your Windows password or your bank codes. If a call feels wrong, verify on +243 814 856 353.',
+      insist:'I understand the urgency, but I cannot bypass this rule: without your written authorisation no remote session is possible, and it would be illegal. The fastest route is the same, and it takes two minutes.',
+      refuse:'I cannot help access a device or an account that is not yours: it is illegal, in the DRC and elsewhere, and it puts you at risk. If the device is yours, I will guide you through the authorisation. If it belongs to someone else, they must consent themselves.',
+      sheetT:'Remote support authorisation',
+      consent:'I confirm that I own this device, or that I have the owner’s permission.',
+      name:'Your name', device:'Device', go:'Prepare my authorisation',
+      okNeed:'Enter your name and tick the authorisation box.',
+      waIntro:'Hello Rams Cod, I am requesting remote support.',
+      waName:'Name', waDev:'Device', waDate:'Date',
+      waConsent:'I authorise Rams Cod Innovation to connect to this device for a diagnostic during this session. I may stop it at any time by closing RustDesk.',
+      waFill:'RustDesk ID (to complete)', waPass:'One-time password (to complete)',
+      btnAllow:'Allow remote support', btnWhy:'Why is it safe?'
+    },
+    sw: {
+      cardT:'Msaada wa mbali', cardD:'Uunganisho kwa idhini yako',
+      devices:['Kompyuta ya mkononi','Kompyuta ya mezani','Simu ya Android','Tableti','Printa / mtandao'],
+      explain:'Siwezi kuingia kwenye kifaa chako mwenyewe: hakuna msaidizi anayeweza kufungua kompyuta kwa mbali bila programu iliyowekwa na idhini yako.\n\nUtaratibu wa Rams Cod unaofanya kazi:\n1. Unasakinisha RustDesk, bure, kwenye kifaa.\n2. Unatuma kitambulisho na neno la siri la mara moja kwa WhatsApp.\n3. Fundi anaunganisha kwa idhini yako, nawe unaona skrini.\n4. Unafunga RustDesk: ufikiaji unaisha mara moja.',
+      why:'Dhamana tatu: hakuna kinachowekwa bila wewe, ufikiaji unaonekana na unaweza kuondolewa wakati wowote, na neno la siri hubadilika kila kikao. Hatuombi neno la siri la Windows wala namba za benki. Ukipata shaka kwa simu, thibitisha kwa +243 814 856 353.',
+      insist:'Naelewa haraka, lakini siwezi kukaidi kanuni hii: bila idhini yako kwa maandishi, hakuna kikao cha mbali, na itakuwa kinyume cha sheria. Njia ya haraka ni ile ile, na inachukua dakika mbili.',
+      refuse:'Siwezi kusaidia kufikia kifaa au akaunti isiyo yako: ni kinyume cha sheria, na inakuweka hatarini. Kama kifaa ni chako, nitakuongoza kwenye idhini. Kama ni cha mtu mwingine, yeye mwenyewe anapaswa kutoa idhini.',
+      sheetT:'Idhini ya msaada wa mbali',
+      consent:'Nathibitisha kuwa kifaa hiki ni changu, au nina idhini ya mmiliki.',
+      name:'Jina lako', device:'Kifaa', go:'Andaa idhini yangu',
+      okNeed:'Weka jina lako na tiiki kisanduku cha idhini.',
+      waIntro:'Habari Rams Cod, naomba msaada wa mbali.',
+      waName:'Jina', waDev:'Kifaa', waDate:'Tarehe',
+      waConsent:'Naruhusu Rams Cod Innovation kuchukua udhibiti wa kifaa hiki kwa uchunguzi katika kikao hiki. Naweza kusimamisha wakati wowote kwa kufunga RustDesk.',
+      waFill:'Kitambulisho cha RustDesk (kijazwe)', waPass:'Neno la siri la mara moja (lijazwe)',
+      btnAllow:'Ruhusu msaada wa mbali', btnWhy:'Kwa nini ni salama?'
+    },
+    ln: {
+      cardT:'Lisalisi ya mosika', cardD:'Bokangami na ndingisa na yo',
+      devices:['Ordinatɛrɛ ya maboko','Ordinatɛrɛ ya mesa','Telefone Android','Tablette','Imprimante / nɛtivɛrɛki'],
+      explain:'Nakoki kokota na masini na yo te: mosalisi moko te akoki kofungola ordinatɛrɛ na mosika kozanga logiciel oyo etiami mpe ndingisa na yo.\n\nEtamboli ya Rams Cod oyo esalaka solo:\n1. Otia RustDesk, ya ofele, na masini.\n2. Otinda nimero ya RustDesk mpe motindo ya ntango moko na WhatsApp.\n3. Motechisi akokangama na ndingisa na yo, mpe yo ozali komona ekran.\n4. Okanga RustDesk: bokangami ekosuka mbala moko.',
+      why:'Mibeko misato: eloko te ekatami kozanga yo, bokangami emonanaka mpe okoki kolongola yango ntango nyonso, mpe motindo ebongwanaka na session nyonso. Tosengaka motindo ya Windows te, mpe ba nimero ya banki te. Soki ozali na ntembe na simu, sɛnga vérification na +243 814 856 353.',
+      insist:'Nakundoli mawa na yo, kasi nakoki koleka mobeko oyo te: kozanga ndingisa na yo na mokanda, bokangami ekosalema te, mpe ezali kinyume ya mibeko. Nzela ya noki ezali kaka wana, mpe esengeli miniti mibale.',
+      refuse:'Nakoki kosalisa yo kokota na masini to konti ya moto mosusu te: ezali kinyume ya mibeko, mpe ekoki kopesa yo likambo. Soki masini ezali na yo, nakokamba yo na ndingisa. Soki ezali ya moto mosusu, ye moko asengeli kopesa ndingisa.',
+      sheetT:'Ndingisa ya lisalisi ya mosika',
+      consent:'Nandimi ete masini oyo ezali na ngai, to nazali na ndingisa ya mokonzi na yango.',
+      name:'Nkombo na yo', device:'Masini', go:'Bongisa ndingisa na ngai',
+      okNeed:'Koma nkombo na yo mpe tia elembo ya ndingisa.',
+      waIntro:'Mbote Rams Cod, nasɛngi lisalisi ya mosika.',
+      waName:'Nkombo', waDev:'Masini', waDate:'Mokolo',
+      waConsent:'Napesi ndingisa na Rams Cod Innovation ete ekanga masini oyo mpo na diagnostic na session oyo. Nakoki kosukisa yango ntango nyonso na kokanga RustDesk.',
+      waFill:'Nimero ya RustDesk (kotiya)', waPass:'Motindo ya ntango moko (kotiya)',
+      btnAllow:'Pesa ndingisa ya bokangami', btnWhy:'Mpo na nini ezali malamu?'
+    }
+  };
+  function r(k){ return (R[lang] && R[lang][k]) || R.fr[k]; }
+
+  var RE_REMOTE = /(à distance|a distance|prise en main|prendre le contr[oô]le|prends le contr[oô]le|prendre la main|anydesk|rustdesk|teamviewer|team viewer|connecte[- ]?toi|contr[oô]le mon|contr[oô]ler mon|remote control|take control|control my|udhibiti|kudhibiti|kokanga|bokangami)/i;
+  var RE_BAD = /(pirater|hacker|hack\b|pirate|craquer|crack|keylogger|espionner|sans (son|la|leur) autorisation|mot de passe de (mon|ma|la|son) (femme|mari|ami|amie|coll[eè]gue|patron|voisin)|acc[eé]der au compte de|voler (le|son) mot de passe|phishing)/i;
+  var RE_INSIST = /(mais|quand m[eê]me|je veux|fais[- ]?le|maintenant|s'?il te pla[iî]t|tu dois|insiste|but |i want|do it|please|lakini|nataka|sasa)/i;
+  var lastGuard = '';
+
+  function botAction(text, actions){
+    var d = addMsg(text, 'bot');
+    msgs.push({ role:'assistant', content:text });
+    if (actions && actions.length){
+      var wrap = d.querySelector('.tools');
+      if (!wrap){ wrap = document.createElement('div'); wrap.className = 'tools'; d.appendChild(wrap); }
+      for (var i=0;i<actions.length;i++){
+        (function(a){
+          var b = document.createElement('button');
+          b.type='button'; b.className='speak'; b.textContent = a.label;
+          b.addEventListener('click', a.fn);
+          wrap.appendChild(b);
+        })(actions[i]);
+      }
+    }
+    if (voiceOn) speak(text);
+  }
+
+  function remoteActions(){
+    return [
+      { label:r('btnAllow'), fn:openRemote },
+      { label:r('btnWhy'), fn:function(){ botAction(r('why'), []); } }
+    ];
+  }
+
+  function openRemote(){
+    dlgT.textContent = r('sheetT');
+    var devs = r('devices'), opts = '', i;
+    for (i=0;i<devs.length;i++) opts += '<option>' + devs[i] + '</option>';
+    dlgB.innerHTML =
+      '<label class="lab">' + r('name') + '</label><input id="rsName" class="inp" type="text" autocomplete="name">' +
+      '<label class="lab">' + r('device') + '</label><select id="rsDev" class="inp">' + opts + '</select>' +
+      '<label class="chk"><input type="checkbox" id="rsOk"><span>' + r('consent') + '</span></label>' +
+      '<p class="err" id="rsErr"></p>';
+    var go = document.createElement('button');
+    go.type = 'button'; go.id = 'rsGo'; go.textContent = r('go');
+    dlgB.appendChild(go);
+    go.addEventListener('click', function(){
+      var n = ($('rsName').value || '').trim(), okEl = $('rsOk');
+      if (!n || !okEl.checked){ $('rsErr').textContent = r('okNeed'); return; }
+      var dev = $('rsDev').value, d = new Date();
+      var dt = d.toLocaleDateString('fr-FR') + ' ' + d.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
+      var body = r('waIntro') + '\n' + r('waName') + ' : ' + n + '\n' + r('waDev') + ' : ' + dev + '\n' + r('waDate') + ' : ' + dt + '\n' + r('waConsent') + '\n- ' + r('waFill') + '\n- ' + r('waPass');
+      window.open('https://wa.me/243814856353?text=' + encodeURIComponent(body), '_blank');
+      closeDlg();
+    });
+    openDlg();
+  }
+
+  function handleGuard(text){
+    var prev = lastGuard, reply = null, acts = null;
+    if (RE_BAD.test(text)){ lastGuard = 'refuse'; reply = r('refuse'); }
+    else if (RE_REMOTE.test(text)){ lastGuard = 'remote'; reply = r('explain'); acts = remoteActions(); }
+    else if (prev === 'remote' && RE_INSIST.test(text)){ lastGuard = 'remote'; reply = r('insist'); acts = remoteActions(); }
+    else { lastGuard = ''; return false; }
+    quick.hidden = true;
+    addMsg(text, 'me');
+    msgs.push({ role:'user', content:text });
+    botAction(reply, acts || []);
+    return true;
+  }
+
+  var UI = {
+    fr:{ home:'Accueil', chat:'Assistant', serv:'Services', contact:'Contact', sub:'Bunia · RDC · Assistant 24h/24', close:'Fermer' },
+    en:{ home:'Home', chat:'Assistant', serv:'Services', contact:'Contact', sub:'Bunia · DR Congo · Assistant 24/7', close:'Close' },
+    sw:{ home:'Nyumbani', chat:'Msaidizi', serv:'Huduma', contact:'Mawasiliano', sub:'Bunia · DRC · Msaidizi 24/7', close:'Funga' },
+    ln:{ home:'Ndako', chat:'Mosalisi', serv:'Misala', contact:'Kokutana', sub:'Bunia · RDC · Mosalisi 24/7', close:'Kanga' }
+  };
+  function ui(k){ return (UI[lang] && UI[lang][k]) || UI.fr[k]; }
+  function applyChrome(){
+    var btns = document.querySelectorAll('#tabs button');
+    var vals = [ui('home'), ui('chat'), ui('serv'), ui('contact')];
+    for (var i=0;i<btns.length && i<4;i++){
+      var s = btns[i].querySelector('span');
+      if (s) s.textContent = vals[i];
+    }
+    subtitle.textContent = ui('sub');
+    var x = $('dlgX'); if (x) x.textContent = ui('close');
+  }
+
   /* ---------- démarrage ---------- */
   if (L[lang] === undefined) lang = 'fr';
   langCode.textContent = lang.toUpperCase();
@@ -870,6 +1041,7 @@
   input.placeholder = t('ph');
   spkTxt.textContent = t('listen');
   renderQuick();
+  applyChrome();
   addMsg(t('greet'), 'bot');
   var initial = (location.hash || '').replace('#','');
   go(initial === 'assistant' || initial === 'services' || initial === 'contact' ? initial : 'accueil');
