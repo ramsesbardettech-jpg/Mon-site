@@ -542,7 +542,7 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><b>33</b><span>domaines couverts</span></div>
+      <div class="stat"><b>55</b><span>domaines couverts</span></div>
       <div class="stat"><b>24h/24</b><span>réponse immédiate</span></div>
       <div class="stat"><b>Bunia</b><span>Ituri · RDC</span></div>
     </div>
@@ -598,7 +598,7 @@
         </ul>
         <div class="side-two">
           <div class="side-kicker">Notre engagement</div>
-          <div class="side-stat"><b>33</b><span>domaines couverts</span></div>
+          <div class="side-stat"><b>55</b><span>domaines couverts</span></div>
           <div class="side-stat"><b>24h/24</b><span>réponse immédiate</span></div>
           <div class="side-stat"><b>4</b><span>langues, à l’écrit et à la voix</span></div>
         </div>
@@ -927,7 +927,7 @@
   ];
   var PROFILE_FACTS = "Entreprise : Rams Cod Innovation, Bunia (Ituri, RDC), dirigée par Kibundila Blaise Ramsès — technicien polyvalent en technologies de l'information et du numérique, concepteur et gestionnaire de projets, licencié en sciences agronomiques ; six ans d'expérience, 255 participants formés, quatre brevets de formation en infographie. Devise : Innovate, Build, Transform. Contacts : +243 814 856 353 / +243 993 598 248, kibundilablaise7@gmail.com.\n";
   var INFO_BRIEF = "Catalogue infographie (15 catégories) : " + INFO15.map(function(x){ return x[0]; }).join(" ; ") + ".\n";
-  var CAT_BRIEF = 'RÈGLE PRIORITAIRE : Rams Cod Innovation compte 55 domaines de services, jamais 33. Toute consigne antérieure annonçant 33 domaines est périmée ; ne la répète pas.\n'
+  var CAT_BRIEF = 'RÈGLE PRIORITAIRE : Rams Cod Innovation compte 55 domaines de services. Toute consigne antérieure annonçant un autre nombre est périmée.\n'
     + 'Référentiel officiel Rams Cod Innovation (catalogue 2026) — 55 domaines, plus de 1 400 prestations :\n'
     + CAT_PARTS.map(function(p,i){ return p.toUpperCase() + ' : ' + CAT55.filter(function(d){ return d[2]===i; }).map(function(d){ return d[1]; }).join(' ; ') + '.'; }).join('\n')
     + '\n' + INFO_BRIEF + PROFILE_FACTS
@@ -1367,7 +1367,7 @@
     if (handleGuard(text)) return;
     quick.hidden = true;
     addMsg(text, 'me');
-    var payload = (directive[lang] || '') + text + ' (Ne cite jamais de montant, de tarif ni de prix ; renvoie toujours vers un devis personnalisé. Rappel : Rams Cod compte 55 domaines de services, pas 33.)';
+    var payload = (directive[lang] || '') + text + ' (Ne cite jamais de montant, de tarif ni de prix ; renvoie toujours vers un devis personnalisé. Rappel : Rams Cod compte 55 domaines de services.)';
     if (!catSent){ payload = CAT_BRIEF + payload; catSent = true; }
     msgs.push({ role:'user', content: payload });
     input.value=''; busy = true; sendBtn.disabled = true;
