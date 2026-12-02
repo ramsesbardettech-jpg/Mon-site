@@ -118,7 +118,7 @@
   .band span{display:block;font-size:12.5px;color:#BFD6CD;margin-bottom:12px}
 
   /* ---------- memoire par visiteur ---------- */
-  var CID = (function(){ try { var v = localStorage.getItem("rc_cid"); if (!v){ v = "c" + Date.now().toString(36) + Math.random().toString(36).slice(2,10); localStorage.setItem("rc_cid", v); } return v; } catch(e){ return ""; } })();
+  var CID = (function(){ try { var v = localStorage.getItem("rc_cid"); if (!v){ var a = new Uint8Array(16); (window.crypto || window.msCrypto).getRandomValues(a); var s = ""; for (var i=0;i<a.length;i++){ s += ("0" + a[i].toString(16)).slice(-2); } v = "c" + s; localStorage.setItem("rc_cid", v); } return v; } catch(e){ return ""; } })();
   var MEMO = false;
   try { MEMO = localStorage.getItem("rc_mem") === "1"; } catch(e){}
   (function memBanner(){
@@ -128,7 +128,7 @@
     bar.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0B1020;color:#E8EEF9;border:1px solid #1E2A44;border-radius:14px;padding:12px 14px;font:14px/1.35 system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.35)";
     var tx = document.createElement("div");
     tx.style.marginBottom = "8px";
-    tx.textContent = "Pour vous retrouver lors de votre prochaine visite, cet assistant peut garder un bref resume de vos echanges sur cet appareil. Aucun mot de passe, aucun paiement. Vous pouvez refuser.";
+    tx.textContent = "Pour vous retrouver lors de votre prochaine visite, cet assistant peut garder un bref résumé de vos échanges sur cet appareil. Aucun mot de passe, aucun paiement. Vous pouvez refuser.";
     var ok = document.createElement("button");
     ok.type = "button"; ok.textContent = "Autoriser";
     ok.style.cssText = "margin-right:8px;padding:8px 14px;border-radius:10px;border:0;background:#1E6BFF;color:#fff;font-weight:600";
@@ -1643,6 +1643,19 @@
     setChip(r3, 'Coupée', !voiceOn, function(){ if (voiceOn) spkBtn.click(); openSettings(); });
     var r4 = setGroup(t('privT'));
     setChip(r4, 'Lire la note', false, function(){ privPill.click(); });
+    var r5 = setGroup("Mémoire");
+    var bMemo = document.createElement("button");
+    bMemo.type = "button"; bMemo.className = "pill";
+    bMemo.textContent = MEMO ? "Effacer mes souvenirs" : "Mémoire désactivée";
+    bMemo.addEventListener("click", function(){
+      if (!CID) return;
+      bMemo.textContent = "Effacement…";
+      fetch(API, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ action:"oubli", cid: CID }) })
+        .then(function(r){ return r.json(); })
+        .then(function(d){ bMemo.textContent = (d && d.reply) ? d.reply : "Souvenirs effacés"; })
+        .catch(function(){ bMemo.textContent = "Échec, réessayez"; });
+    });
+    r5.appendChild(bMemo);
     openDlg();
   }
   setPill.addEventListener('click', openSettings);
