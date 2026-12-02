@@ -1,4 +1,4 @@
-const CACHE = 'ramscod-v11';
+const CACHE = 'ramscod-v12';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './og-image.png'];
 
 self.addEventListener('install', function (e) {
