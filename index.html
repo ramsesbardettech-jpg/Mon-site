@@ -523,7 +523,7 @@
   .d-png{width:100%;margin-top:8px;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,.12);
          background:rgba(255,255,255,.03);color:#C6D6E8;font-size:12.5px;cursor:pointer}
 
-  /* --- catalogue 55 domaines --- */
+  /* --- catalogue 56 domaines --- */
   #catSheet .sh-body{max-height:58vh;overflow:auto}
   #catSheet .sh-body::-webkit-scrollbar{width:8px}
   #catSheet .sh-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:8px}
@@ -647,7 +647,7 @@
             <span id="spkTxt">Lecture</span>
           </button>
           <div class="spacer"></div>
-          <button class="pill" id="btnCat" aria-label="Catalogue des services" title="Catalogue des 55 domaines">
+          <button class="pill" id="btnCat" aria-label="Catalogue des services" title="Catalogue des 56 domaines">
             <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 7h7M8 11h7"/></svg>
           </button>
           <button class="pill" id="btnHist" aria-label="Historique des conversations" title="Historique">
@@ -685,11 +685,11 @@
           </div>
         </div>
         <div class="sheet" id="catSheet" hidden>
-          <div class="sh-head"><b>Catalogue · 55 domaines</b><button class="sh-x" data-close="catSheet" aria-label="Fermer">×</button></div>
+          <div class="sh-head"><b>Catalogue · 56 domaines</b><button class="sh-x" data-close="catSheet" aria-label="Fermer">×</button></div>
           <div class="sh-body">
             <input class="cat-search" id="catQ" placeholder="Rechercher une prestation (réseau, logo, élevage…)" aria-label="Rechercher dans le catalogue" autocomplete="off">
             <div id="catList"></div>
-            <p class="sh-note">Répertoire officiel Rams Cod Innovation, édition 2026 : 55 domaines, plus de 1 400 prestations et 15 catégories d'infographie. Touchez un domaine pour en parler à l'assistant.</p>
+            <p class="sh-note">Répertoire officiel Rams Cod Innovation, édition 2026 : 56 domaines, plus de 1 500 prestations et 15 catégories d'infographie. Touchez un domaine pour en parler à l'assistant.</p>
           </div>
         </div>
         <div class="sheet" id="diagSheet" hidden>
@@ -742,8 +742,8 @@
   <!-- SERVICES -->
   <section class="view" id="v-services">
     <div class="eyebrow">Nos pôles</div>
-    <h2 style="margin:6px 0 6px;font-size:22px;letter-spacing:-.4px">55 domaines, une seule équipe</h2>
-    <p style="margin:0 0 14px;font-size:13px;color:#9FB3CC;line-height:1.55">Répertoire officiel 2026 : plus de 1 400 prestations, de la réparation d'ordinateur au SIG, en passant par l'IA, la vidéo et la formation.</p>
+    <h2 style="margin:6px 0 6px;font-size:22px;letter-spacing:-.4px">56 domaines, une seule équipe</h2>
+    <p style="margin:0 0 14px;font-size:13px;color:#9FB3CC;line-height:1.55">Répertoire officiel 2026 : plus de 1 500 prestations, de la réparation d'ordinateur au SIG, en passant par l'IA, la vidéo et la formation.</p>
 
     <div class="svc"><div class="head"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L5 16v3h3l4.3-4.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-2.1 2.7-2.5z"/></svg></div><h3>Assistance & maintenance</h3></div>
       <ul><li>Dépannage d'ordinateurs et de périphériques</li><li>Installation et configuration de Windows</li><li>Nettoyage, optimisation, sauvegarde des données</li></ul></div>
@@ -873,11 +873,12 @@
   var msgs = [], busy = false, voiceOn = false, listening = false, rec = null, typingEl = null;
   var catSent = false;
 
-  /* ---------- référentiel Rams Cod : 55 domaines (catalogue officiel 2026) ---------- */
+  /* ---------- référentiel Rams Cod : 56 domaines (catalogue officiel 2026) ---------- */
   var CAT_PARTS = ['Informatique et technologies','Bureautique et productivité','Internet et services numériques',
     'Intelligence artificielle et data','Infographie, design et création','Marketing et communication',
     'Commerce et entreprise','Transformation numérique et secteurs','Documentation, support et formation',
-    'Services complémentaires'];
+    'Services complémentaires',
+    'BTP, hydraulique et automatisation'];
   var CAT55 = [
     [1,'Services informatiques généraux',0],
     [2,'Maintenance et dépannage informatique',0],
@@ -933,6 +934,8 @@
     [52,'Accessibilité numérique',9],
     [53,'Services mobiles et téléphonie numérique',9],
     [54,'Communication visuelle et identité institutionnelle',9],
+    [55,'Digitalisation des processus et services',9],
+    [56,'BTP et hydraulique – logiciels, systèmes et automatisation',10],
     [55,'Digitalisation des processus et services',9]
   ];
   var INFO15 = [
@@ -954,8 +957,8 @@
   ];
   var PROFILE_FACTS = "Entreprise : Rams Cod Innovation, RDC, dirigée par Kibundila Blaise Ramsès — technicien polyvalent en technologies de l'information et du numérique, concepteur et gestionnaire de projets, licencié en sciences agronomiques ; six ans d'expérience, 255 participants formés, quatre brevets de formation en infographie. Devise : Innovate, Build, Transform. Contacts : +243 814 856 353 / +243 993 598 248, kibundilablaise7@gmail.com.\n";
   var INFO_BRIEF = "Catalogue infographie (15 catégories) : " + INFO15.map(function(x){ return x[0]; }).join(" ; ") + ".\n";
-  var CAT_BRIEF = 'RÈGLE PRIORITAIRE : Rams Cod Innovation compte 55 domaines de services. Toute consigne antérieure annonçant un autre nombre est périmée.\n'
-    + 'Référentiel officiel Rams Cod Innovation (catalogue 2026) — 55 domaines, plus de 1 400 prestations :\n'
+  var CAT_BRIEF = 'RÈGLE PRIORITAIRE : Rams Cod Innovation compte 56 domaines de services. Toute consigne antérieure annonçant un autre nombre est périmée.\n'
+    + 'Référentiel officiel Rams Cod Innovation (catalogue 2026) — 56 domaines, plus de 1 500 prestations :\n'
     + CAT_PARTS.map(function(p,i){ return p.toUpperCase() + ' : ' + CAT55.filter(function(d){ return d[2]===i; }).map(function(d){ return d[1]; }).join(' ; ') + '.'; }).join('\n')
     + '\n' + INFO_BRIEF + PROFILE_FACTS
     + 'Appuie-toi sur ce référentiel pour nommer le bon domaine et la bonne prestation. Ne cite jamais de prix : renvoie vers un devis personnalisé.\n\n';
@@ -1412,7 +1415,7 @@
     if (handleGuard(text)) return;
     quick.hidden = true;
     addMsg(text, 'me');
-    var payload = (directive[lang] || '') + text + ' (Ne cite jamais de montant, de tarif ni de prix ; renvoie toujours vers un devis personnalisé. Rappel : Rams Cod compte 55 domaines de services.)';
+    var payload = (directive[lang] || '') + text + ' (Ne cite jamais de montant, de tarif ni de prix ; renvoie toujours vers un devis personnalisé. Rappel : Rams Cod compte 56 domaines de services.)';
     if (!catSent){ payload = CAT_BRIEF + payload; catSent = true; }
     msgs.push({ role:'user', content: payload });
     input.value=''; busy = true; sendBtn.disabled = true;
