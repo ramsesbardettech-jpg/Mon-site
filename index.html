@@ -576,7 +576,7 @@
 
 <header>
   <img src="icon-192.png" alt="Logo Rams Cod">
-  <div class="who"><b>Rams Cod Innovation</b><span id="subtitle">Assistant professionnel · 24h/24 · RDC</span></div>
+  <div class="who"><b>Ramsès</b><span id="subtitle">Assistant automatique · Rams Cod Innovation</span></div>
   <button id="inst" class="icobtn" hidden aria-label="Installer l'application" title="Installer">
     <svg viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M8 10l4 4 4-4"/><path d="M5 19h14"/></svg>
   </button>
@@ -639,9 +639,9 @@
       <aside class="side">
         <div class="side-top">
           <img class="side-logo" src="icon-192.png" alt="Rams Cod Innovation" width="44" height="44">
-          <div class="side-name">Assistant officiel<span>Rams Cod Innovation · RDC</span></div>
+          <div class="side-name">Ramsès<span>Assistant automatique · Rams Cod Innovation · RDC</span></div>
         </div>
-        <div class="side-status"><i></i><span>Assistant en ligne · réponse immédiate</span></div>
+        <div class="side-status"><i></i><span>Réponses automatiques · reprise par une personne en journée</span></div>
         <div class="side-founder">
           <div class="sf-photo"><img src="fondateur.jpg" alt="Kibundila Blaise Ramsès" loading="lazy"></div>
           <b>Kibundila Blaise Ramsès</b>
@@ -1071,7 +1071,7 @@
 
   var L = {
     fr: {
-      greet: 'Bonjour et bienvenue chez Rams Cod Innovation. Je suis l\'assistant officiel de l\'entreprise : je vous conseille, vous accompagne dans vos projets et vous oriente vers la bonne solution, pour un particulier comme pour une entreprise. Dites-moi ce que vous souhaitez accomplir.',
+      greet: 'Bonjour et bienvenue chez Rams Cod Innovation. Je suis Ramsès, l\'assistant automatique de l\'entreprise, et non Ramsès Kibundila en personne : je vous conseille, vous accompagne dans vos projets et vous oriente vers la bonne solution, pour un particulier comme pour une entreprise. Dites-moi ce que vous souhaitez accomplir.',
       ph: 'Écrivez, ou appuyez sur le micro',
       listen: 'Lecture', langT: 'Langue de conversation', voiceT: 'Choisir la voix',
       vFemale: 'Voix féminine', vMale: 'Voix masculine', vPrev: 'Écouter un exemple',
@@ -1091,7 +1091,7 @@
       ]
     },
     en: {
-      greet: 'Hello and welcome to Rams Cod Innovation. I am the company\'s official assistant: I advise you, support your projects and point you to the right solution, for individuals and businesses alike. Tell me what you want to achieve.',
+      greet: 'Hello and welcome to Rams Cod Innovation. I am Ramsès, the company\'s automated assistant, not Ramsès Kibundila himself: I advise you, support your projects and point you to the right solution, for individuals and businesses alike. Tell me what you want to achieve.',
       ph: 'Type, or tap the microphone',
       listen: 'Voice', langT: 'Conversation language', voiceT: 'Choose a voice',
       vFemale: 'Female voice', vMale: 'Male voice', vPrev: 'Play a sample',
@@ -1111,7 +1111,7 @@
       ]
     },
     sw: {
-      greet: 'Karibu Rams Cod Innovation. Mimi ni msaidizi wa kampuni, nipo wakati wowote. Nieleze hitaji lako — ukarabati, tovuti, mitandao, mafunzo au mradi — nami nitakuelekeza kwenye suluhisho sahihi.',
+      greet: 'Karibu Rams Cod Innovation. Mimi ni Ramsès, msaidizi wa kiotomatiki wa kampuni, nipo wakati wowote. Nieleze hitaji lako — ukarabati, tovuti, mitandao, mafunzo au mradi — nami nitakuelekeza kwenye suluhisho sahihi.',
       ph: 'Andika, au gusa kipaza sauti',
       listen: 'Sauti', langT: 'Lugha ya mazungumzo', voiceT: 'Chagua sauti',
       vFemale: 'Sauti ya mwanamke', vMale: 'Sauti ya mwanaume', vPrev: 'Sikiliza mfano',
@@ -1131,7 +1131,7 @@
       ]
     },
     ln: {
-      greet: 'Boyei malamu na Rams Cod Innovation. Nazali mosungi ya kompani, nazali ntango nyonso. Yebisa ngai oyo ozali na yango — kobongisa, site, nɛtivɛrɛki, malakisi to proje — mpe nakakamba yo na ezi ya malamu.',
+      greet: 'Boyei malamu na Rams Cod Innovation. Nazali Ramsès, mosungi ya kompani oyo ezali kosala yango moko, nazali ntango nyonso. Yebisa ngai oyo ozali na yango — kobongisa, site, nɛtivɛrɛki, malakisi to proje — mpe nakakamba yo na ezi ya malamu.',
       ph: 'Koma, to finá na mikoro',
       listen: 'Koyoka', langT: 'Monoko ya masolo', voiceT: 'Popa ndinga',
       vFemale: 'Ndinga ya mwasi', vMale: 'Ndinga ya mobali', vPrev: 'Yoka ndakisa',
@@ -1359,7 +1359,7 @@
     var hh = '';
     if (opts.ts){ var dd = new Date(opts.ts); var H = dd.getHours(), M = dd.getMinutes(); hh = (H<10?'0':'')+H+':'+(M<10?'0':'')+M; }
     else { hh = stamp(); }
-    meta.textContent = (kind === 'bot' ? 'Rams Cod Innovation' : (YOU_LABEL[lang] || 'Vous')) + ' · ' + hh;
+    meta.textContent = (kind === 'bot' ? 'Ramsès · assistant' : (YOU_LABEL[lang] || 'Vous')) + ' · ' + hh;
     if (kind === 'bot'){
       var tools = document.createElement('div');
       tools.className = 'tools';
