@@ -117,30 +117,6 @@
   .band b{display:block;font-size:16px;margin-bottom:4px}
   .band span{display:block;font-size:12.5px;color:#BFD6CD;margin-bottom:12px}
 
-  /* ---------- memoire par visiteur ---------- */
-  var CID = (function(){ try { var v = localStorage.getItem("rc_cid"); if (!v){ var a = new Uint8Array(16); (window.crypto || window.msCrypto).getRandomValues(a); var s = ""; for (var i=0;i<a.length;i++){ s += ("0" + a[i].toString(16)).slice(-2); } v = "c" + s; localStorage.setItem("rc_cid", v); } return v; } catch(e){ return ""; } })();
-  var MEMO = false;
-  try { MEMO = localStorage.getItem("rc_mem") === "1"; } catch(e){}
-  (function memBanner(){
-    try { if (localStorage.getItem("rc_mem") !== null) return; } catch(e){ return; }
-    var bar = document.createElement("div");
-    bar.id = "memBar";
-    bar.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0B1020;color:#E8EEF9;border:1px solid #1E2A44;border-radius:14px;padding:12px 14px;font:14px/1.35 system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.35)";
-    var tx = document.createElement("div");
-    tx.style.marginBottom = "8px";
-    tx.textContent = "Pour vous retrouver lors de votre prochaine visite, cet assistant peut garder un bref résumé de vos échanges sur cet appareil. Aucun mot de passe, aucun paiement. Vous pouvez refuser.";
-    var ok = document.createElement("button");
-    ok.type = "button"; ok.textContent = "Autoriser";
-    ok.style.cssText = "margin-right:8px;padding:8px 14px;border-radius:10px;border:0;background:#1E6BFF;color:#fff;font-weight:600";
-    var no = document.createElement("button");
-    no.type = "button"; no.textContent = "Non merci";
-    no.style.cssText = "padding:8px 14px;border-radius:10px;border:1px solid #33415C;background:transparent;color:#C7D2E5";
-    function close(v){ try { localStorage.setItem("rc_mem", v); } catch(e){} MEMO = (v === "1"); if (bar.parentNode) bar.parentNode.removeChild(bar); }
-    ok.addEventListener("click", function(){ close("1"); });
-    no.addEventListener("click", function(){ close("0"); });
-    bar.appendChild(tx); bar.appendChild(ok); bar.appendChild(no);
-    document.body.appendChild(bar);
-  })();
   /* ---------- conversation ---------- */
   #chatbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid #17233A;background:#0C1526}
   .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid #2A3A56;background:#111D32;color:#A9BDD6;
@@ -882,6 +858,30 @@
 
 <script>
 (function(){
+  var CID = (function(){ try { var v = localStorage.getItem("rc_cid"); if (!v){ var a = new Uint8Array(16); (window.crypto || window.msCrypto).getRandomValues(a); var s = ""; for (var i=0;i<a.length;i++){ s += ("0" + a[i].toString(16)).slice(-2); } v = "c" + s; localStorage.setItem("rc_cid", v); } return v; } catch(e){ return ""; } })();
+  var MEMO = false;
+  try { MEMO = localStorage.getItem("rc_mem") === "1"; } catch(e){}
+  (function memBanner(){
+    try { if (localStorage.getItem("rc_mem") !== null) return; } catch(e){ return; }
+    var bar = document.createElement("div");
+    bar.id = "memBar";
+    bar.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0B1020;color:#E8EEF9;border:1px solid #1E2A44;border-radius:14px;padding:12px 14px;font:14px/1.35 system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.35)";
+    var tx = document.createElement("div");
+    tx.style.marginBottom = "8px";
+    tx.textContent = "Pour vous retrouver lors de votre prochaine visite, cet assistant peut garder un bref résumé de vos échanges sur cet appareil. Aucun mot de passe, aucun paiement. Vous pouvez refuser.";
+    var ok = document.createElement("button");
+    ok.type = "button"; ok.textContent = "Autoriser";
+    ok.style.cssText = "margin-right:8px;padding:8px 14px;border-radius:10px;border:0;background:#1E6BFF;color:#fff;font-weight:600";
+    var no = document.createElement("button");
+    no.type = "button"; no.textContent = "Non merci";
+    no.style.cssText = "padding:8px 14px;border-radius:10px;border:1px solid #33415C;background:transparent;color:#C7D2E5";
+    function close(v){ try { localStorage.setItem("rc_mem", v); } catch(e){} MEMO = (v === "1"); if (bar.parentNode) bar.parentNode.removeChild(bar); }
+    ok.addEventListener("click", function(){ close("1"); });
+    no.addEventListener("click", function(){ close("0"); });
+    bar.appendChild(tx); bar.appendChild(ok); bar.appendChild(no);
+    document.body.appendChild(bar);
+  })();
+
   var API = 'https://ramscod.ramsesbardettech.workers.dev/';
   var $ = function(id){ return document.getElementById(id); };
   var log = $('log'), form = $('f'), input = $('q'), sendBtn = $('send'), micBtn = $('mic'),
@@ -1452,19 +1452,26 @@
     input.value=''; busy = true; sendBtn.disabled = true;
     showTyping();
     var hist = msgs.length > 13 ? msgs.slice(-13) : msgs;
-    fetch(API, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ messages: hist, cid: CID, memoire: MEMO }) })
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        hideTyping(); busy=false; sendBtn.disabled=false;
-        var rep = (d && d.reply) ? noPriceGuard(d.reply) : t('fallback');
-        addMsg(rep,'bot'); msgs.push({ role:'assistant', content: rep });
-        if ((d && d.secours) || /satur[eé]/i.test(rep)) rcSecours();
-        if (voiceOn) speak(rep);
-      })
-      .catch(function(){
-        hideTyping(); busy=false; sendBtn.disabled=false;
-        addMsg(t('fallback'),'bot'); rcSecours();
-      });
+    var stop = function(){ hideTyping(); busy = false; sendBtn.disabled = false; };
+    try {
+      var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var to = setTimeout(function(){ try { if (ctl) ctl.abort(); } catch(e){} }, 45000);
+      fetch(API, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ messages: hist, cid: CID, memoire: MEMO }), signal: ctl ? ctl.signal : undefined })
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          clearTimeout(to); stop();
+          var rep = (d && d.reply) ? noPriceGuard(d.reply) : t('fallback');
+          addMsg(rep,'bot'); msgs.push({ role:'assistant', content: rep });
+          if ((d && d.secours) || /satur[eé]/i.test(rep)) rcSecours();
+          if (voiceOn) speak(rep);
+        })
+        .catch(function(){
+          clearTimeout(to); stop();
+          addMsg(t('fallback'),'bot'); rcSecours();
+        });
+    } catch(err){
+      stop(); addMsg(t('fallback'),'bot'); rcSecours();
+    }
   }
   form.addEventListener('submit', function(e){ e.preventDefault(); ask(input.value.trim()); });
   function resetChat(){
@@ -1616,7 +1623,8 @@
     langCode.textContent = v.toUpperCase();
     input.placeholder = t('ph');
     spkTxt.textContent = t('listen');
-    renderQuick(); resetChat(); applyChrome();
+    renderQuick(); applyChrome();
+    if (!RC_current() || !RC_current().msgs.length){ addMsg(t('greet'), 'bot', { persist:false }); }
   }
   langPill.addEventListener('click', function(){
     sheetChoice(t('langT'), [
