@@ -523,6 +523,13 @@
   .d-png{width:100%;margin-top:8px;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,.12);
          background:rgba(255,255,255,.03);color:#C6D6E8;font-size:12.5px;cursor:pointer}
 
+  
+  /* --- secours hors quota --- */
+  .secours{margin:8px 0 4px;padding:10px 12px;border:1px solid rgba(120,200,255,.35);border-radius:14px;background:rgba(20,40,70,.55)}
+  .secours .sc-t{font-size:12px;opacity:.8;margin-bottom:7px;letter-spacing:.3px;text-transform:uppercase}
+  .secours .sc-b{display:block;margin:6px 0 0;padding:9px 12px;border-radius:11px;text-decoration:none;font-weight:600;font-size:14px;text-align:center}
+  .secours .sc-b.tg{background:#2AABEE;color:#04121c}
+  .secours .sc-b.wa{background:#25D366;color:#04240f}
   /* --- catalogue 56 domaines --- */
   #catSheet .sh-body{max-height:58vh;overflow:auto}
   #catSheet .sh-body::-webkit-scrollbar{width:8px}
@@ -1405,6 +1412,18 @@
 
   /* ---------- conversation ---------- */
   var directive = { fr:'', en:'(Reply only in English.) ', sw:'(Jibu kwa Kiswahili pekee.) ', ln:'(Zongisa na Lingala kaka.) ' };
+
+  function rcSecours(){
+    if (document.getElementById('rcSecours')) return;
+    var box = document.createElement('div');
+    box.id = 'rcSecours';
+    box.className = 'secours';
+    box.innerHTML = '<div class="sc-t">Continuer tout de suite</div>'
+      + '<a class="sc-b tg" href="https://t.me/RamsCod_RDC_bot" target="_blank" rel="noopener">Telegram · @RamsCod_RDC_bot</a>'
+      + '<a class="sc-b wa" href="https://wa.me/243814856353" target="_blank" rel="noopener">WhatsApp · +243 814 856 353</a>';
+    log.appendChild(box);
+    log.scrollTop = log.scrollHeight;
+  }
   function noPriceGuard(t){
     if (!t) return t;
     var RE = /(\d[\d\s.,]*\s*(?:\$|€|USD|CDF|FC\b|FCFA|francs?|dollars?))|(?:\$|€)\s*\d/i;
@@ -1428,11 +1447,12 @@
         hideTyping(); busy=false; sendBtn.disabled=false;
         var rep = (d && d.reply) ? noPriceGuard(d.reply) : t('fallback');
         addMsg(rep,'bot'); msgs.push({ role:'assistant', content: rep });
+        if ((d && d.secours) || /satur[eé]/i.test(rep)) rcSecours();
         if (voiceOn) speak(rep);
       })
       .catch(function(){
         hideTyping(); busy=false; sendBtn.disabled=false;
-        addMsg(t('fallback'),'bot');
+        addMsg(t('fallback'),'bot'); rcSecours();
       });
   }
   form.addEventListener('submit', function(e){ e.preventDefault(); ask(input.value.trim()); });
