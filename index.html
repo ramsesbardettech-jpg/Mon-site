@@ -576,7 +576,7 @@
 
 <header>
   <img src="icon-192.png" alt="Logo Rams Cod">
-  <div class="who"><b>Ramsès</b><span id="subtitle">Assistant automatique · Rams Cod Innovation</span></div>
+  <div class="who"><b>Rams Cod Innovation</b><span id="subtitle">Assistant professionnel · 24h/24 · RDC</span></div>
   <button id="inst" class="icobtn" hidden aria-label="Installer l'application" title="Installer">
     <svg viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M8 10l4 4 4-4"/><path d="M5 19h14"/></svg>
   </button>
@@ -639,9 +639,9 @@
       <aside class="side">
         <div class="side-top">
           <img class="side-logo" src="icon-192.png" alt="Rams Cod Innovation" width="44" height="44">
-          <div class="side-name">Ramsès<span>Assistant automatique · Rams Cod Innovation · RDC</span></div>
+          <div class="side-name">Assistant officiel<span>Rams Cod Innovation · RDC</span></div>
         </div>
-        <div class="side-status"><i></i><span>Réponses automatiques · reprise par une personne en journée</span></div>
+        <div class="side-status"><i></i><span>Assistant en ligne · réponse immédiate</span></div>
         <div class="side-founder">
           <div class="sf-photo"><img src="fondateur.jpg" alt="Kibundila Blaise Ramsès" loading="lazy"></div>
           <b>Kibundila Blaise Ramsès</b>
@@ -1359,7 +1359,7 @@
     var hh = '';
     if (opts.ts){ var dd = new Date(opts.ts); var H = dd.getHours(), M = dd.getMinutes(); hh = (H<10?'0':'')+H+':'+(M<10?'0':'')+M; }
     else { hh = stamp(); }
-    meta.textContent = (kind === 'bot' ? 'Ramsès · assistant' : (YOU_LABEL[lang] || 'Vous')) + ' · ' + hh;
+    meta.textContent = (kind === 'bot' ? 'Ramsès' : (YOU_LABEL[lang] || 'Vous')) + ' · ' + hh;
     if (kind === 'bot'){
       var tools = document.createElement('div');
       tools.className = 'tools';
