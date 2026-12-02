@@ -1720,7 +1720,8 @@
     input.placeholder = t('ph');
     spkTxt.textContent = t('listen');
     renderQuick(); applyChrome();
-    if (!RC_current() || !RC_current().msgs.length){ addMsg(t('greet'), 'bot', { persist:false }); }
+    if (!RC_current() || !RC_current().msgs.length){ showWelcome(true); }
+    else { var g = $('welcomeGreet'); if (g) g.textContent = t('greet'); }
   }
   langPill.addEventListener('click', function(){
     sheetChoice(t('langT'), [
@@ -2032,10 +2033,10 @@
   }
 
   var UI = {
-    fr:{ home:'Accueil', chat:'Assistant', serv:'Services', contact:'Contact', sub:'RDC · Assistant 24h/24', close:'Fermer' },
-    en:{ home:'Home', chat:'Assistant', serv:'Services', contact:'Contact', sub:'RDC · Assistant 24/7', close:'Close' },
-    sw:{ home:'Nyumbani', chat:'Msaidizi', serv:'Huduma', contact:'Mawasiliano', sub:'RDC · Msaidizi 24/7', close:'Funga' },
-    ln:{ home:'Ndako', chat:'Mosalisi', serv:'Misala', contact:'Kokutana', sub:'RDC · Mosalisi 24/7', close:'Kanga' }
+    fr:{ home:'Accueil', chat:'Assistant', serv:'Services', contact:'Contact', sub:'IA professionnelle · 24h/24 · RDC', close:'Fermer' },
+    en:{ home:'Home', chat:'Assistant', serv:'Services', contact:'Contact', sub:'Professional AI · 24/7 · DRC', close:'Close' },
+    sw:{ home:'Nyumbani', chat:'Msaidizi', serv:'Huduma', contact:'Mawasiliano', sub:'AI ya kitaalamu · 24/7 · RDC', close:'Funga' },
+    ln:{ home:'Ndako', chat:'Mosalisi', serv:'Misala', contact:'Kokutana', sub:'IA ya mosala · 24/7 · RDC', close:'Kanga' }
   };
   function ui(k){ return (UI[lang] && UI[lang][k]) || UI.fr[k]; }
   function applyChrome(){
