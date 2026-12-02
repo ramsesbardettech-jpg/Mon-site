@@ -427,7 +427,7 @@
        flex:0 0 auto;box-shadow:0 10px 20px -14px rgba(0,0,0,.95)}
   .col{display:flex;flex-direction:column;gap:5px;min-width:0;max-width:84%}
   .line.me .col{align-items:flex-end}
-  .msg{max-width:100%;font-size:14.6px;line-height:1.62}
+  .msg{max-width:100%;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:14.7px;line-height:1.68;letter-spacing:.005em}
   .meta{font-size:10px;color:#7186A3;padding:0 5px;letter-spacing:.02em}
   .tools{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
   .speak:hover{border-color:rgba(63,224,176,.55);color:#CFF3E7}
@@ -526,7 +526,20 @@
   .cat-row:hover{border-color:rgba(63,224,176,.45);background:rgba(23,38,63,.9)}
   .cat-row b{color:#8FD8C6;font-size:11.5px;font-weight:700;min-width:18px;flex:0 0 auto;padding-top:1px}
   .cat-empty{font-size:12.5px;color:var(--muted);padding:10px 2px}
-.msg ul{margin:6px 0 4px 18px;padding:0}.msg li{margin:2px 0}.msg .ttl{font-weight:700;margin:8px 0 3px}.msg b{font-weight:700}</style>
+.msg p{margin:0 0 9px}.msg p:last-child{margin-bottom:0}
+.msg ul,.msg ol{margin:7px 0 9px;padding-left:20px}
+.msg ul{list-style:none}
+.msg ul li{position:relative}
+.msg ul li:before{content:'';position:absolute;left:-12px;top:.62em;width:5px;height:5px;border-radius:50%;background:#3FE0B0;opacity:.85}
+.msg ol{list-style:decimal;padding-left:22px}
+.msg li{margin:4px 0}
+.msg .ttl{font-weight:700;font-size:15px;color:#F3F8FF;margin:12px 0 5px}
+.msg b,.msg strong{font-weight:650;color:#F4F9FF}
+.msg em{font-style:italic;color:#CFE0F2}
+.msg code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.07);padding:1px 5px;border-radius:5px}
+.msg a{color:#8FE3C6;text-decoration:underline;text-underline-offset:2px}
+.msg blockquote{margin:7px 0;padding:2px 0 2px 11px;border-left:2px solid rgba(63,224,176,.45);color:#BFD2E6}
+.msg hr{border:0;border-top:1px solid rgba(255,255,255,.10);margin:11px 0}</style>
 </head>
 <body>
 
@@ -1240,21 +1253,38 @@
     log.appendChild(s);
   }
   function rcEsc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-  function rcInline(s){ return s.replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>"); }
+  function rcInline(s){
+    s = String(s);
+    s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/(^|[\s(\u00ab"])\*([^*\n]+)\*(?=[\s).,;:!?\u00bb"]|$)/g, "$1<em>$2</em>");
+    s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    s = s.replace(/(^|[\s(])((?:https?:\/\/|www\.)[^\s<]+)/g, function(m, pre, u){
+      var href = u.indexOf('http') === 0 ? u : 'https://' + u;
+      return pre + '<a href="' + href + '" target="_blank" rel="noopener">' + u + '</a>';
+    });
+    return s;
+  }
   function rcFmt(t){
     var lines = rcEsc(String(t || "")).split(/\r?\n/);
-    var out = [], inList = false, i, L, m, hh;
+    var out = [], list = "", i, L, m;
+    function closeList(){ if (list){ out.push("</" + list + ">"); list = ""; } }
     for (i = 0; i < lines.length; i++){
       L = lines[i];
-      m = L.match(/^\s*[-*\u2022]\s+(.*)$/);
-      if (m){ if (!inList){ out.push("<ul>"); inList = true; } out.push("<li>" + rcInline(m[1]) + "</li>"); continue; }
-      if (inList){ out.push("</ul>"); inList = false; }
-      hh = L.match(/^\s*#{1,6}\s+(.*)$/);
-      if (hh){ out.push("<div class=\"ttl\">" + rcInline(hh[1]) + "</div>"); continue; }
-      if (!L.trim()){ out.push(""); continue; }
-      out.push("<div>" + rcInline(L) + "</div>");
+      if (!L.trim()){ closeList(); continue; }
+      m = L.match(/^\s*(?:[-*\u2022\u2013])\s+(.*)$/);
+      if (m){ if (list !== "ul"){ closeList(); out.push("<ul>"); list = "ul"; } out.push("<li>" + rcInline(m[1]) + "</li>"); continue; }
+      m = L.match(/^\s*\d+[.)]\s+(.*)$/);
+      if (m){ if (list !== "ol"){ closeList(); out.push("<ol>"); list = "ol"; } out.push("<li>" + rcInline(m[1]) + "</li>"); continue; }
+      closeList();
+      m = L.match(/^\s*#{1,6}\s+(.*)$/);
+      if (m){ out.push('<div class="ttl">' + rcInline(m[1]) + "</div>"); continue; }
+      m = L.match(/^\s*>\s?(.*)$/);
+      if (m){ out.push("<blockquote>" + rcInline(m[1]) + "</blockquote>"); continue; }
+      if (/^\s*(?:-{3,}|_{3,}|\*{3,})\s*$/.test(L)){ out.push("<hr>"); continue; }
+      out.push("<p>" + rcInline(L) + "</p>");
     }
-    if (inList) out.push("</ul>");
+    closeList();
     return out.join("");
   }
   function addMsg(text, kind, opts){
