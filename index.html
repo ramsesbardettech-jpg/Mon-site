@@ -524,6 +524,12 @@
          background:rgba(255,255,255,.03);color:#C6D6E8;font-size:12.5px;cursor:pointer}
 
   
+
+  /* --- liens directs --- */
+  .liens{display:flex;gap:6px;justify-content:center;padding:7px 10px 3px;flex-wrap:wrap}
+  .liens a{font-size:11.5px;font-weight:600;text-decoration:none;padding:5px 10px;border-radius:999px;border:1px solid rgba(120,200,255,.28);color:#9FD8FF;background:rgba(16,32,56,.6)}
+  .liens a.tg{color:#7FD4FF;border-color:rgba(42,171,238,.45)}
+  .liens a.wa{color:#8CF0B4;border-color:rgba(37,211,102,.45)}
   /* --- secours hors quota --- */
   .secours{margin:8px 0 4px;padding:10px 12px;border:1px solid rgba(120,200,255,.35);border-radius:14px;background:rgba(20,40,70,.55)}
   .secours .sc-t{font-size:12px;opacity:.8;margin-bottom:7px;letter-spacing:.3px;text-transform:uppercase}
@@ -735,6 +741,11 @@
           <span id="findCount"></span>
           <button id="findNext" aria-label="Suivant">↓</button>
           <button id="findClose" aria-label="Fermer">×</button>
+        </div>
+        <div class="liens">
+          <a href="https://ramsesbardettech-jpg.github.io/Mon-site/" target="_blank" rel="noopener">Site</a>
+          <a class="tg" href="https://t.me/RamsCod_RDC_bot" target="_blank" rel="noopener">Telegram</a>
+          <a class="wa" href="https://wa.me/243814856353" target="_blank" rel="noopener">WhatsApp</a>
         </div>
         <form id="f">
           <button type="button" id="btnDiag" aria-label="Diagnostic assisté" title="Diagnostic assisté"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg></button>
