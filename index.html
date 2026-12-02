@@ -714,25 +714,6 @@
           <div class="sh-head"><b>Mes conversations</b><button class="sh-x" data-close="histSheet" aria-label="Fermer">×</button></div>
           <div class="sh-body" id="histList"></div>
         </div>
-        <div class="sheet" id="devSheet" hidden>
-          <div class="sh-head"><b>Demander un devis</b><button class="sh-x" data-close="devSheet" aria-label="Fermer">×</button></div>
-          <div class="sh-body">
-            <label class="lab" for="devSvc">Service concerné</label>
-            <select class="inp" id="devSvc">
-              <option>IT Services</option>
-              <option>Digital Solutions</option>
-              <option>Creative Studio</option>
-              <option>AI &amp; Innovation</option>
-              <option>Formation &amp; Conseil</option>
-            </select>
-            <label class="lab" for="devTxt">Votre besoin</label>
-            <textarea class="inp" id="devTxt" rows="3" placeholder="Décrivez le projet, le lieu et le délai souhaité."></textarea>
-            <p class="err" id="devErr"></p>
-            <button class="sh-act" id="devWa">Envoyer par WhatsApp</button>
-            <button class="sh-act" id="devMail">Envoyer par e-mail</button>
-            <p class="sh-note">Message préparé sur votre appareil. Aucun prix n'est communiqué avant l'analyse du besoin.</p>
-          </div>
-        </div>
         <div class="sheet" id="expSheet" hidden>
           <div class="sh-head"><b>Exporter la conversation</b><button class="sh-x" data-close="expSheet" aria-label="Fermer">×</button></div>
           <div class="sh-body">
@@ -1637,23 +1618,16 @@
   });
   $('btnFind').addEventListener('click', function(){ $('findBar').hidden = false; $('findQ').focus(); });
   (function(){
-    var b = $('devisBtn'), sh = $('devSheet');
-    if (!b || !sh) return;
-    b.addEventListener('click', function(){ var e = $('devErr'); if (e) e.textContent = ''; sh.hidden = false; });
-    function txt(){
-      var svc = $('devSvc').value, need = ($('devTxt').value || '').trim();
-      if (need.length < 5){ var e = $('devErr'); if (e) e.textContent = 'Décrivez le besoin en une phrase.'; $('devTxt').focus(); return ''; }
-      return 'Bonjour Rams Cod Innovation, je souhaite un devis.\nService : ' + svc + '\nBesoin : ' + need;
-    }
-    $('devWa').addEventListener('click', function(){
-      var m = txt(); if (!m) return;
-      window.open('https://wa.me/243814856353?text=' + encodeURIComponent(m), '_blank');
-    });
-    $('devMail').addEventListener('click', function(){
-      var m = txt(); if (!m) return;
-      window.location.href = 'mailto:ramsesbardettech@gmail.com?subject=' + encodeURIComponent('Demande de devis · Rams Cod Innovation') + '&body=' + encodeURIComponent(m);
+    var b = $('devisBtn'); if (!b) return;
+    b.addEventListener('click', function(){
+      go('contact');
+      setTimeout(function(){
+        var n = $('dn');
+        if (n){ try { n.scrollIntoView({ behavior:'smooth', block:'center' }); } catch(e){} try { n.focus({ preventScroll:true }); } catch(e){} }
+      }, 320);
     });
   })();
+
   Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function(b){
     b.addEventListener('click', function(){ $(b.getAttribute('data-close')).hidden = true; });
   });
@@ -2224,7 +2198,7 @@
   /* ---------- fermeture au clavier ---------- */
   document.addEventListener('keydown', function(e){
     if (e.key !== 'Escape' && e.keyCode !== 27) return;
-    ['histSheet','expSheet','devSheet','diagSheet','catSheet','findBar','sheet','dlg'].forEach(function(id){
+    ['histSheet','expSheet','diagSheet','catSheet','findBar','sheet','dlg'].forEach(function(id){
       var el = $(id); if (el && !el.hidden) el.hidden = true;
     });
   });
