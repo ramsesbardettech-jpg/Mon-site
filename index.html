@@ -549,8 +549,8 @@
 .tools{opacity:0;transition:opacity .16s ease}
 .line:hover .tools,.line:focus-within .tools{opacity:1}
 @media (hover:none){.tools{opacity:1}}
-#welcome{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;max-width:640px;margin:0 auto;padding:34px 18px 12px}
-#welcome[hidden]{display:none}
+#welcome{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;max-width:640px;margin:auto auto;padding:22px 18px}
+.side{overflow-y:auto;overflow-x:hidden}
 #welcome img{width:58px;height:58px;border-radius:18px;border:1px solid rgba(255,255,255,.14);object-fit:contain;background:#0B1020}
 #welcome b{font-size:19px;letter-spacing:-.2px;color:#F3F8FF}
 #welcome span{font-size:13.5px;color:#9FB4D0;line-height:1.55;max-width:520px}
@@ -704,11 +704,6 @@
           </button>
         </div>
         <div id="cstatus"><i></i><span id="cstatusTxt">En ligne</span></div>
-        <div id="welcome" hidden>
-          <img src="icon-192.png" alt="Rams Cod Innovation">
-          <b>Rams Cod Innovation</b>
-          <span id="welcomeGreet"></span>
-        </div>
         <div id="log"></div>
         <div id="quick"></div>
         <div class="sheet" id="histSheet" hidden>
@@ -1330,7 +1325,7 @@
   }
   function addMsg(text, kind, opts){
     opts = opts || {};
-    if ($('welcome') && !$('welcome').hidden) showWelcome(false);
+    if ($('welcome')) showWelcome(false);
     ensureDay();
     var line = document.createElement('div');
     line.className = 'line ' + kind;
@@ -2193,10 +2188,19 @@
   function statusOn(){ var s = STATUS[lang] || STATUS.fr; setStatus(s.on + ' · ' + (LANGNAME[lang] || 'Français')); }
   function statusBusy(){ var s = STATUS[lang] || STATUS.fr; setStatus(s.ty); }
   function showWelcome(on){
-    var w = $('welcome'); if (!w) return;
-    w.hidden = !on;
-    log.hidden = !!on;
-    if (on){ var g = $('welcomeGreet'); if (g) g.textContent = t('greet'); }
+    if (on){
+      log.hidden = false;
+      log.innerHTML = '';
+      var w = document.createElement('div'); w.id = 'welcome';
+      var im = document.createElement('img'); im.src = 'icon-192.png'; im.alt = 'Rams Cod Innovation';
+      var ti = document.createElement('b'); ti.textContent = 'Rams Cod Innovation';
+      var tx = document.createElement('span'); tx.id = 'welcomeGreet'; tx.textContent = t('greet');
+      w.appendChild(im); w.appendChild(ti); w.appendChild(tx);
+      log.appendChild(w);
+    } else {
+      var e = $('welcome'); if (e && e.parentNode) e.parentNode.removeChild(e);
+      log.hidden = false;
+    }
   }
   function fitInput(){ try { input.style.height = 'auto'; input.style.height = Math.min(150, Math.max(38, input.scrollHeight)) + 'px'; } catch(e){} }
   function sideConv(){
