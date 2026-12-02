@@ -907,6 +907,7 @@
   <button id="close">J'ai compris</button>
 </div></div>
 
+<script src="rams-cod-engine.js"></script>
 <script>
 (function(){
   var CID = (function(){ try { var v = localStorage.getItem("rc_cid"); if (!v){ var a = new Uint8Array(16); (window.crypto || window.msCrypto).getRandomValues(a); var s = ""; for (var i=0;i<a.length;i++){ s += ("0" + a[i].toString(16)).slice(-2); } v = "c" + s; localStorage.setItem("rc_cid", v); } return v; } catch(e){ return ""; } })();
@@ -1565,7 +1566,7 @@
     if (handleGuard(text)) return;
     quick.hidden = true;
     addMsg(text, 'me');
-    var lmsg = langueMsg(text);
+    var lmsg = (window.RamsCodEngine && window.RamsCodEngine.langue) ? window.RamsCodEngine.langue.detecter(text) : langueMsg(text);
     var payload = (lmsg ? (directive[lmsg] || '') + (RC_LOCK[lmsg] || '') : (directive[lang] || '')) + text + ' (Ne cite jamais de montant, de tarif ni de prix ; renvoie toujours vers un devis personnalisé. Rappel : Rams Cod compte 56 domaines de services.)';
     if (!catSent){ payload = CAT_BRIEF + payload; catSent = true; }
     msgs.push({ role:'user', content: payload });
