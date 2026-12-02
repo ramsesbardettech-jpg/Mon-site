@@ -556,6 +556,8 @@
 #welcome span{font-size:13.5px;color:#9FB4D0;line-height:1.55;max-width:520px}
 #quick{max-width:780px;margin:0 auto;width:100%;flex:0 0 auto}
 .liens{flex:0 0 auto}
+.liens button{font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid rgba(63,224,176,.45);color:#8CF0B4;background:rgba(16,32,56,.6);cursor:pointer;font-family:inherit}
+.liens button:hover{background:rgba(63,224,176,.16)}
 .line.me,.line.bot{background:none;border:0;box-shadow:none;border-radius:0}
 #q{resize:none;overflow-y:auto;max-height:150px;line-height:1.5;font-family:inherit}
 .side-conv{margin-top:14px}
@@ -712,6 +714,25 @@
           <div class="sh-head"><b>Mes conversations</b><button class="sh-x" data-close="histSheet" aria-label="Fermer">×</button></div>
           <div class="sh-body" id="histList"></div>
         </div>
+        <div class="sheet" id="devSheet" hidden>
+          <div class="sh-head"><b>Demander un devis</b><button class="sh-x" data-close="devSheet" aria-label="Fermer">×</button></div>
+          <div class="sh-body">
+            <label class="lab" for="devSvc">Service concerné</label>
+            <select class="inp" id="devSvc">
+              <option>IT Services</option>
+              <option>Digital Solutions</option>
+              <option>Creative Studio</option>
+              <option>AI &amp; Innovation</option>
+              <option>Formation &amp; Conseil</option>
+            </select>
+            <label class="lab" for="devTxt">Votre besoin</label>
+            <textarea class="inp" id="devTxt" rows="3" placeholder="Décrivez le projet, le lieu et le délai souhaité."></textarea>
+            <p class="err" id="devErr"></p>
+            <button class="sh-act" id="devWa">Envoyer par WhatsApp</button>
+            <button class="sh-act" id="devMail">Envoyer par e-mail</button>
+            <p class="sh-note">Message préparé sur votre appareil. Aucun prix n'est communiqué avant l'analyse du besoin.</p>
+          </div>
+        </div>
         <div class="sheet" id="expSheet" hidden>
           <div class="sh-head"><b>Exporter la conversation</b><button class="sh-x" data-close="expSheet" aria-label="Fermer">×</button></div>
           <div class="sh-body">
@@ -770,6 +791,7 @@
           <a href="https://ramsesbardettech-jpg.github.io/Mon-site/" target="_blank" rel="noopener">Site</a>
           <a class="tg" href="https://t.me/RamsCod_RDC_bot" target="_blank" rel="noopener">Telegram</a>
           <a class="wa" href="https://wa.me/243814856353" target="_blank" rel="noopener">WhatsApp</a>
+          <button type="button" class="devis" id="devisBtn">Devis</button>
         </div>
         <form id="f">
           <button type="button" id="btnDiag" aria-label="Diagnostic assisté" title="Diagnostic assisté"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg></button>
@@ -1614,6 +1636,24 @@
     $('expSheet').hidden = false;
   });
   $('btnFind').addEventListener('click', function(){ $('findBar').hidden = false; $('findQ').focus(); });
+  (function(){
+    var b = $('devisBtn'), sh = $('devSheet');
+    if (!b || !sh) return;
+    b.addEventListener('click', function(){ var e = $('devErr'); if (e) e.textContent = ''; sh.hidden = false; });
+    function txt(){
+      var svc = $('devSvc').value, need = ($('devTxt').value || '').trim();
+      if (need.length < 5){ var e = $('devErr'); if (e) e.textContent = 'Décrivez le besoin en une phrase.'; $('devTxt').focus(); return ''; }
+      return 'Bonjour Rams Cod Innovation, je souhaite un devis.\nService : ' + svc + '\nBesoin : ' + need;
+    }
+    $('devWa').addEventListener('click', function(){
+      var m = txt(); if (!m) return;
+      window.open('https://wa.me/243814856353?text=' + encodeURIComponent(m), '_blank');
+    });
+    $('devMail').addEventListener('click', function(){
+      var m = txt(); if (!m) return;
+      window.location.href = 'mailto:ramsesbardettech@gmail.com?subject=' + encodeURIComponent('Demande de devis · Rams Cod Innovation') + '&body=' + encodeURIComponent(m);
+    });
+  })();
   Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function(b){
     b.addEventListener('click', function(){ $(b.getAttribute('data-close')).hidden = true; });
   });
@@ -2184,7 +2224,7 @@
   /* ---------- fermeture au clavier ---------- */
   document.addEventListener('keydown', function(e){
     if (e.key !== 'Escape' && e.keyCode !== 27) return;
-    ['histSheet','expSheet','diagSheet','catSheet','findBar','sheet','dlg'].forEach(function(id){
+    ['histSheet','expSheet','devSheet','diagSheet','catSheet','findBar','sheet','dlg'].forEach(function(id){
       var el = $(id); if (el && !el.hidden) el.hidden = true;
     });
   });
