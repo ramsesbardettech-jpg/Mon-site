@@ -269,16 +269,29 @@
   var handoff = {
     decider: function (etat, analyse) {
       var f = (etat && etat.faits) || {};
-      var motifs = [];
+      var motifs = [], texte = String((f.probleme || '') + ' ' + ((etat && etat.dernierMessage) || ''));
       if (analyse && analyse.urgence === 'haute') motifs.push('urgence');
       if (analyse && analyse.intention === 'reclamation') motifs.push('insatisfaction');
       if (analyse && analyse.domaine === 'btp') motifs.push('validation_ingenieur');
       if (f.appareil && /\b(disque|données|donnees|récupération|recuperation)\b/i.test(f.probleme || '')) motifs.push('risque_donnees');
-      var canal = analyse && analyse.intention === 'reclamation' ? 'support' : 'commercial';
+      if (/\b(remboursement|rembourser|annulation|annuler|litige|juridique|avocat|poursuite)\b/i.test(texte)) motifs.push('juridique_ou_financier');
+      if (/\b(pirat|compromis|intrusion|fuite|vol de donn|ransomware|rançongiciel)/i.test(texte)) motifs.push('securite');
+      if (/\b(humain|personne réelle|personne reelle|un agent|quelqu'un|quelqu un|parler à|parler a)\b/i.test(texte)) motifs.push('demande_humaine');
+      if (etat && etat.incertitudes >= 2) motifs.push('incertitude_repetee');
+      var canal = ((analyse && analyse.intention === 'reclamation') || motifs.indexOf('juridique_ou_financier') > -1) ? 'support' : 'commercial';
       return { transferer: motifs.length > 0, motifs: motifs, canal: canal, contact: canal === 'support' ? CATALOGUE.contacts.support : CATALOGUE.contacts.devis };
-    }
+    },
+    resume: function (etat, analyse) {
+      var f = (etat && etat.faits) || {};
+      var but = f.besoin || f.probleme || (analyse ? analyse.intention : 'demande');
+      var fait = [];
+      if (f.appareil) fait.push('appareil : ' + f.appareil);
+      if (etat && etat.verifications && etat.verifications.length) fait.push('vérifié : ' + etat.verifications.join(', '));
+      if (etat && etat.reponses) fait.push('déjà répondu : ' + etat.reponses);
+      return 'Objectif : ' + String(but).slice(0, 160) + '\nDéjà fait : ' + (fait.join(' ; ') || 'aucune vérification menée');
+    },
+    incertitude: function (etat) { etat = etat || {}; etat.incertitudes = (etat.incertitudes || 0) + 1; return etat; }
   };
-
 
   /* ---------- 13. parcours.engine (quatre voies) ---------- */
   var parcours = {
@@ -323,6 +336,7 @@
   /* ---------- façade ---------- */
   function traiter(message, etat) {
     etat = conversation.memoire(etat || {}, message);
+    etat.dernierMessage = message;
     var l = langue.detecter(message) || 'fr';
     var analyse = raisonnement.analyser(message, etat);
     var route = orchestrateur.router(analyse);
@@ -336,6 +350,7 @@
     fiche.consigneVoie = parcours.consigne(fiche.voie);
     fiche.contact = parcours.contact(fiche.voie);
     fiche.handoff = handoff.decider(etat, analyse);
+    fiche.resumeInterne = handoff.resume(etat, analyse);
     fiche.verrou = langue.verrou(l);
     return fiche;
   }
