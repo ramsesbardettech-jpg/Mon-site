@@ -574,7 +574,7 @@
 
 <header>
   <img src="icon-192.png" alt="Logo Rams Cod">
-  <div class="who"><b>Rams Cod Innovation</b><span id="subtitle">RDC · Assistant 24h/24</span></div>
+  <div class="who"><b>Rams Cod Innovation</b><span id="subtitle">IA professionnelle · 24h/24 · RDC</span></div>
   <button id="inst" class="icobtn" hidden aria-label="Installer l'application" title="Installer">
     <svg viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M8 10l4 4 4-4"/><path d="M5 19h14"/></svg>
   </button>
@@ -1058,7 +1058,7 @@
 
   var L = {
     fr: {
-      greet: 'Bienvenue chez Rams Cod Innovation. Je suis l’assistant de l’entreprise, disponible à toute heure. Décrivez-moi votre besoin — dépannage, site web, réseaux, formation ou projet — et je vous oriente immédiatement vers la bonne solution.',
+      greet: 'RAMS COD INNOVATION AI, votre partenaire intelligent. Cinq pôles : IT Services, Digital Solutions, Creative Studio, AI & Innovation, Formation & Conseil. Dites-moi votre besoin et je vous oriente vers la bonne solution.',
       ph: 'Écrivez, ou appuyez sur le micro',
       listen: 'Lecture', langT: 'Langue de conversation', voiceT: 'Choisir la voix',
       vFemale: 'Voix féminine', vMale: 'Voix masculine', vPrev: 'Écouter un exemple',
@@ -1078,7 +1078,7 @@
       ]
     },
     en: {
-      greet: 'Welcome to Rams Cod Innovation. I am the company assistant, available at any hour. Tell me what you need — repairs, a website, networking, training or a project — and I will point you straight to the right solution.',
+      greet: 'RAMS COD INNOVATION AI, your intelligent partner. Five pillars: IT Services, Digital Solutions, Creative Studio, AI & Innovation, Training and Consulting. Tell me what you need and I will point you to the right solution.',
       ph: 'Type, or tap the microphone',
       listen: 'Voice', langT: 'Conversation language', voiceT: 'Choose a voice',
       vFemale: 'Female voice', vMale: 'Male voice', vPrev: 'Play a sample',
@@ -1346,7 +1346,7 @@
     var hh = '';
     if (opts.ts){ var dd = new Date(opts.ts); var H = dd.getHours(), M = dd.getMinutes(); hh = (H<10?'0':'')+H+':'+(M<10?'0':'')+M; }
     else { hh = stamp(); }
-    meta.textContent = (kind === 'bot' ? 'Rams Cod' : (YOU_LABEL[lang] || 'Vous')) + ' · ' + hh;
+    meta.textContent = (kind === 'bot' ? 'RAMS COD INNOVATION AI' : (YOU_LABEL[lang] || 'Vous')) + ' · ' + hh;
     if (kind === 'bot'){
       var tools = document.createElement('div');
       tools.className = 'tools';
@@ -1492,7 +1492,12 @@
   }
 
   /* ---------- conversation ---------- */
-  var directive = { fr:'', en:'(Reply only in English.) ', sw:'(Jibu kwa Kiswahili pekee.) ', ln:'(Zongisa na Lingala kaka.) ' };
+  var directive = {
+    fr: '(Tu es l’IA officielle de RAMS COD INNOVATION, « votre partenaire intelligent ». Cinq pôles : IT Services, Digital Solutions, Creative Studio, AI & Innovation, Formation & Conseil. Jamais de prix : renvoie au devis et au commercial +243 814 856 353, support +243 993 598 248.) ',
+    en: '(You are the official AI of RAMS COD INNOVATION. Five pillars: IT Services, Digital Solutions, Creative Studio, AI & Innovation, Training and Consulting. Never quote a price: refer to a quote and to +243 814 856 353. Reply only in English.) ',
+    sw: '(Wewe ni AI rasmi ya RAMS COD INNOVATION. Nguzo tano: IT Services, Digital Solutions, Creative Studio, AI & Innovation, Mafunzo na Ushauri. Bila bei. Jibu kwa Kiswahili pekee.) ',
+    ln: '(Yo nde AI ya RAMS COD INNOVATION. Makambo matano: IT Services, Digital Solutions, Creative Studio, AI & Innovation, Formasio mpe Toli. Ntalo te. Zongisa na Lingala kaka.) '
+  };
 
   /* la reponse suit la langue du message du visiteur, pas celle de l'interface */
   var RC_MOTS = {
