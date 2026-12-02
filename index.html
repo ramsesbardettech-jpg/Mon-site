@@ -539,7 +539,34 @@
 .msg code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.07);padding:1px 5px;border-radius:5px}
 .msg a{color:#8FE3C6;text-decoration:underline;text-underline-offset:2px}
 .msg blockquote{margin:7px 0;padding:2px 0 2px 11px;border-left:2px solid rgba(63,224,176,.45);color:#BFD2E6}
-.msg hr{border:0;border-top:1px solid rgba(255,255,255,.10);margin:11px 0}</style>
+.msg hr{border:0;border-top:1px solid rgba(255,255,255,.10);margin:11px 0}#cstatus{display:flex;align-items:center;gap:7px;padding:7px 16px;font-size:11.5px;color:#8FA6C4;border-bottom:1px solid rgba(255,255,255,.05)}
+#cstatus i{width:7px;height:7px;border-radius:50%;background:#3FE0B0;box-shadow:0 0 0 3px rgba(63,224,176,.16)}
+#log{display:flex;flex-direction:column}
+.line{max-width:780px;margin:0 auto;width:100%}
+.line.bot .msg{background:transparent;border:0;box-shadow:none;padding:0;border-radius:0}
+.line.bot .col{max-width:100%}
+.line.me .col{max-width:76%}
+.tools{opacity:0;transition:opacity .16s ease}
+.line:hover .tools,.line:focus-within .tools{opacity:1}
+@media (hover:none){.tools{opacity:1}}
+#welcome{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;max-width:640px;margin:0 auto;padding:34px 18px 12px}
+#welcome[hidden]{display:none}
+#welcome img{width:58px;height:58px;border-radius:18px;border:1px solid rgba(255,255,255,.14);object-fit:contain;background:#0B1020}
+#welcome b{font-size:19px;letter-spacing:-.2px;color:#F3F8FF}
+#welcome span{font-size:13.5px;color:#9FB4D0;line-height:1.55;max-width:520px}
+#quick{max-width:780px;margin:0 auto;width:100%}
+#q{resize:none;overflow-y:auto;max-height:150px;line-height:1.5;font-family:inherit}
+.side-conv{margin-top:14px}
+#sideConv{display:flex;flex-direction:column;gap:5px;margin:7px 0 9px}
+.sc-row{display:flex;flex-direction:column;gap:2px;text-align:left;width:100%;padding:8px 10px;border-radius:11px;border:1px solid rgba(255,255,255,.07);background:rgba(19,31,55,.5);color:#DDE8F6;cursor:pointer;font-family:inherit}
+.sc-row:hover{border-color:rgba(63,224,176,.4);background:rgba(23,38,63,.85)}
+.sc-row.on{border-color:rgba(63,224,176,.55);background:rgba(23,38,63,.95)}
+.sc-row b{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-row span{font-size:10.5px;color:#7F94B2}
+.sc-empty{font-size:11.5px;color:#7F94B2;padding:4px 2px}
+.side-new{width:100%;padding:9px 12px;border-radius:11px;border:1px solid rgba(63,224,176,.35);background:rgba(63,224,176,.10);color:#B9F3E1;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.side-new:hover{background:rgba(63,224,176,.18)}
+</style>
 </head>
 <body>
 
@@ -632,6 +659,11 @@
           <button class="btn primary" data-go="contact">Demander un devis</button>
           <a class="btn" href="https://wa.me/243814856353" target="_blank" rel="noopener">WhatsApp</a>
         </div>
+        <div class="side-conv">
+          <div class="side-kicker">Conversations récentes</div>
+          <div id="sideConv"></div>
+          <button type="button" class="side-new" id="sideNew">Nouvelle conversation</button>
+        </div>
         <div class="side-foot">Innovate · Build · Transform</div>
       </aside>
       <div class="chatwrap">
@@ -670,6 +702,12 @@
           <button class="pill" id="reset" aria-label="Recommencer">
             <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg>
           </button>
+        </div>
+        <div id="cstatus"><i></i><span id="cstatusTxt">En ligne</span></div>
+        <div id="welcome" hidden>
+          <img src="icon-192.png" alt="Rams Cod Innovation">
+          <b>Rams Cod Innovation</b>
+          <span id="welcomeGreet"></span>
         </div>
         <div id="log"></div>
         <div id="quick"></div>
@@ -739,7 +777,7 @@
         <form id="f">
           <button type="button" id="btnDiag" aria-label="Diagnostic assisté" title="Diagnostic assisté"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg></button>
           <button type="button" id="mic" aria-label="Parler à l'assistant"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button>
-          <input id="q" placeholder="Écrivez votre message" autocomplete="off" enterkeyhint="send">
+          <textarea id="q" rows="1" placeholder="Écrivez votre message" autocomplete="off" enterkeyhint="send"></textarea>
           <button id="send" aria-label="Envoyer"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.4-6.2L4 12z"/></svg></button>
         </form>
       </div>
@@ -1163,6 +1201,7 @@
     if (t.msgs.length > 200) t.msgs = t.msgs.slice(-200);
     RC_save();
     if (!$('histSheet').hidden) RC_list();
+    sideConv();
   }
   function RC_open(id){
     RC.cur = id; RC_save();
@@ -1177,6 +1216,8 @@
     }
     RC.restoring = false;
     quick.hidden = t.msgs.length > 0;
+    sideConv();
+    showWelcome(t.msgs.length === 0);
     $('histSheet').hidden = true;
   }
   function RC_list(){
@@ -1289,6 +1330,7 @@
   }
   function addMsg(text, kind, opts){
     opts = opts || {};
+    if ($('welcome') && !$('welcome').hidden) showWelcome(false);
     ensureDay();
     var line = document.createElement('div');
     line.className = 'line ' + kind;
@@ -1338,8 +1380,9 @@
     log.scrollTop = log.scrollHeight;
     return d;
   }
-  function hideTyping(){ if (typingEl && typingEl.parentNode) typingEl.parentNode.removeChild(typingEl); typingEl = null; }
+  function hideTyping(){ if (typingEl && typingEl.parentNode) typingEl.parentNode.removeChild(typingEl); typingEl = null; statusOn(); }
   function showTyping(){
+    statusBusy();
     typingEl = document.createElement('div');
     typingEl.className = 'line bot';
     typingEl.innerHTML = '<img class="ava" src="avatar.png" alt=""><div class="col"><div class="typing"><i></i><i></i><i></i></div></div>';
@@ -1498,7 +1541,7 @@
     var payload = (lmsg ? (directive[lmsg] || '') : (directive[lang] || '')) + text + ' (Ne cite jamais de montant, de tarif ni de prix ; renvoie toujours vers un devis personnalisé. Rappel : Rams Cod compte 56 domaines de services.)';
     if (!catSent){ payload = CAT_BRIEF + payload; catSent = true; }
     msgs.push({ role:'user', content: payload });
-    input.value=''; busy = true; sendBtn.disabled = true;
+    input.value=''; fitInput(); busy = true; sendBtn.disabled = true;
     showTyping();
     var hist = msgs.length > 13 ? msgs.slice(-13) : msgs;
     var stop = function(){ hideTyping(); busy = false; sendBtn.disabled = false; };
@@ -1526,7 +1569,8 @@
   function resetChat(){
     msgs = []; log.innerHTML = ''; quick.hidden = false; stopSpeak(); catSent = false;
     RC_new();
-    addMsg(t('greet'), 'bot', { persist:false });
+    sideConv();
+    showWelcome(true);
   }
   $('reset').addEventListener('click', resetChat);
 
@@ -1670,6 +1714,7 @@
   function useLang(v){
     lang = v; localStorage.setItem('rc_lang', v);
     langCode.textContent = v.toUpperCase();
+    statusOn();
     input.placeholder = t('ph');
     spkTxt.textContent = t('listen');
     renderQuick(); applyChrome();
@@ -2141,6 +2186,39 @@
     });
   });
 
+  /* ---------- interface de conversation ---------- */
+  var STATUS = { fr:{on:'En ligne', ty:'En train d\u2019écrire…'}, en:{on:'Online', ty:'Typing…'}, sw:{on:'Mtandaoni', ty:'Inaandika…'}, ln:{on:'Na nzela', ty:'Azali kokoma…'} };
+  var LANGNAME = { fr:'Français', en:'English', sw:'Kiswahili', ln:'Lingala' };
+  function setStatus(txt){ var el = $('cstatusTxt'); if (el) el.textContent = txt; }
+  function statusOn(){ var s = STATUS[lang] || STATUS.fr; setStatus(s.on + ' · ' + (LANGNAME[lang] || 'Français')); }
+  function statusBusy(){ var s = STATUS[lang] || STATUS.fr; setStatus(s.ty); }
+  function showWelcome(on){
+    var w = $('welcome'); if (!w) return;
+    w.hidden = !on;
+    log.hidden = !!on;
+    if (on){ var g = $('welcomeGreet'); if (g) g.textContent = t('greet'); }
+  }
+  function fitInput(){ try { input.style.height = 'auto'; input.style.height = Math.min(150, Math.max(38, input.scrollHeight)) + 'px'; } catch(e){} }
+  function sideConv(){
+    var box = $('sideConv'); if (!box) return;
+    box.innerHTML = '';
+    if (!RC.threads.length){ box.innerHTML = '<div class="sc-empty">Aucune conversation pour le moment.</div>'; return; }
+    RC.threads.slice(0,4).forEach(function(th){
+      var b = document.createElement('button'); b.type = 'button';
+      b.className = 'sc-row' + (th.id === RC.cur ? ' on' : '');
+      var ttl = document.createElement('b'); ttl.textContent = th.title || 'Nouvelle conversation';
+      var sp = document.createElement('span'); sp.textContent = new Date(th.at).toLocaleDateString('fr-FR');
+      b.appendChild(ttl); b.appendChild(sp);
+      b.addEventListener('click', function(){ RC_open(th.id); });
+      box.appendChild(b);
+    });
+  }
+  input.addEventListener('input', fitInput);
+  input.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); ask(input.value.trim()); }
+  });
+  (function(){ var sn = $('sideNew'); if (sn) sn.addEventListener('click', function(){ resetChat(); }); })();
+
   /* ---------- démarrage ---------- */
   if (L[lang] === undefined) lang = 'fr';
   langCode.textContent = lang.toUpperCase();
@@ -2156,7 +2234,9 @@
   if (!RC.threads.length || !RC_current()) RC_new();
   var t0 = RC_current();
   if (t0 && t0.msgs && t0.msgs.length){ RC_open(t0.id); }
-  else { addMsg(t('greet'), 'bot', { persist:false }); }
+  else { showWelcome(true); }
+  sideConv();
+  statusOn();
   var initial = (location.hash || '').replace('#','');
   go(initial === 'assistant' || initial === 'services' || initial === 'contact' ? initial : 'accueil');
 })();
