@@ -279,6 +279,47 @@
     }
   };
 
+
+  /* ---------- 13. parcours.engine (quatre voies) ---------- */
+  var parcours = {
+    accueil: function (lang) {
+      var t = {
+        fr: "Bonjour ! Je peux vous aider sur une question, un problème technique ou une demande de devis. Que puis-je faire pour vous ?",
+        en: "Hello! I can help with a question, a technical problem or a quote request. What can I do for you?",
+        sw: "Habari! Naweza kusaidia kwa swali, tatizo la kiufundi au ombi la nukuu. Nikusaidie nini?",
+        ln: "Mbote! Nakoki kosunga yo na motuna, mokakatano ya teknik to esengeli ya devis. Nakosalela yo nini?"
+      };
+      return t[lang] || t.fr;
+    },
+    classer: function (message, etat) {
+      var m = String(message || ''), faits = (etat && etat.faits) || {};
+      // voie 4 : frustration, demande d'humain, appareil d'un tiers, deux échecs
+      if (/\b(humain|quelqu'un|quelqu un|personne réelle|personne reelle|responsable|parler à|parler a|un agent)\b/i.test(m)) return 4;
+      if (/\b(arnaque|inadmissible|rembours|plainte|réclamation|reclamation|toujours pas|aucune réponse|aucune reponse|je suis déçu|je suis decu|scandale)\b/i.test(m)) return 4;
+      if (securite.verifier(m).motifs.indexOf('tiers') > -1) return 4;
+      if (etat && etat.echecs >= 2) return 4;
+      // voie 3 : devis, facture, contrat, abonnement
+      if (/\b(devis|facture|contrat|abonnement|tarif|prix|combien|coût|cout|budget|paiement)\b/i.test(m)) return 3;
+      // voie 2 : incident technique
+      if (/\b(panne|lent|ne démarre|ne demarre|bloqu|erreur|virus|écran bleu|ecran bleu|ne fonctionne|ne marche plus|cassé|casse|does not work|not working|broken|printer|imprimante|wifi|réseau|reseau)\b/i.test(m)) return 2;
+      return 1;
+    },
+    consigne: function (voie) {
+      var t = {
+        1: "Réponds uniquement avec les informations confirmées du catalogue et des consignes. Si l'information manque, dis-le franchement et propose un contact humain.",
+        2: "Demande ce que le client tentait de faire, ce qui s'est produit à la place, et le message d'erreur exact. Propose une seule étape à la fois, puis attends le résultat.",
+        3: "Ne donne jamais de montant : prépare une demande de devis et oriente vers WhatsApp 0814856353. Ne divulgue aucune donnée de compte.",
+        4: "Annonce que tu transmets à un collègue, recueille le nom, le contact et un résumé en une phrase, puis donne le canal adapté, sans promettre de délai."
+      };
+      return t[voie] || t[1];
+    },
+    contact: function (voie) {
+      return voie === 3 ? { canal: 'WhatsApp commercial', numero: CATALOGUE.contacts.devis, url: 'https://wa.me/' + CATALOGUE.contacts.devisIntl }
+        : { canal: 'WhatsApp support', numero: CATALOGUE.contacts.support, url: 'https://wa.me/' + CATALOGUE.contacts.support };
+    },
+    echec: function (etat) { etat = etat || {}; etat.echecs = (etat.echecs || 0) + 1; return etat; }
+  };
+
   /* ---------- façade ---------- */
   function traiter(message, etat) {
     etat = conversation.memoire(etat || {}, message);
@@ -291,6 +332,9 @@
     else if (analyse.intention === 'services') fiche.reponse = connaissance.piliers().join(' · ');
     else if (analyse.intention === 'diagnostic') fiche.plan = diagnostic.plan(analyse.domaine, etat);
     else if (analyse.intention === 'devis') fiche.qualification = commercial.qualifier(etat);
+    fiche.voie = parcours.classer(message, etat);
+    fiche.consigneVoie = parcours.consigne(fiche.voie);
+    fiche.contact = parcours.contact(fiche.voie);
     fiche.handoff = handoff.decider(etat, analyse);
     fiche.verrou = langue.verrou(l);
     return fiche;
@@ -298,7 +342,7 @@
 
   var API = { identite: identite, langue: langue, conversation: conversation, raisonnement: raisonnement,
     diagnostic: diagnostic, commercial: commercial, administratif: administratif, orchestrateur: orchestrateur,
-    connaissance: connaissance, securite: securite, qualite: qualite, handoff: handoff, traiter: traiter, CATALOGUE: CATALOGUE };
+    connaissance: connaissance, securite: securite, qualite: qualite, handoff: handoff, parcours: parcours, traiter: traiter, CATALOGUE: CATALOGUE };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.RamsCodEngine = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
