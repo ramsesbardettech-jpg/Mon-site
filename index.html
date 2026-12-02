@@ -1424,6 +1424,24 @@
   /* ---------- conversation ---------- */
   var directive = { fr:'', en:'(Reply only in English.) ', sw:'(Jibu kwa Kiswahili pekee.) ', ln:'(Zongisa na Lingala kaka.) ' };
 
+  /* la reponse suit la langue du message du visiteur, pas celle de l'interface */
+  var RC_MOTS = {
+    sw: ['habari','mnafanya','kazi','gani','asante','karibu','nataka','tunahitaji','huduma','tafadhali','naweza','je','sana','ndiyo','hapana','shida','msaada'],
+    ln: ['mbote','bosalaka','misala','matondo','nalingi','nasepeli','bino','mpe','soki','kotisa','sango','eloko','nini','yo','nakoki','malamu','kosala','bolamu'],
+    en: ['hello','hi','the','what','your','you','please','thanks','thank','services','offer','need','project','website','price','how','can','help','team','training','repair','network','good'],
+    fr: ['bonjour','salut','merci','prix','combien','service','services','devis','besoin','projet','votre','vous','avec','est','que','qui','comment','formation','travaux','depannage','ordinateur','bonsoir','coucou','svp','s\'il','pour']
+  };
+  function langueMsg(txt){
+    var t = ' ' + String(txt || '').toLowerCase().replace(/[^a-zàâäéèêëîïôöùûüç'\s]/g,' ') + ' ';
+    var best = '', score = 0;
+    for (var k in RC_MOTS){
+      var n = 0;
+      for (var i=0;i<RC_MOTS[k].length;i++){ if (t.indexOf(' ' + RC_MOTS[k][i] + ' ') > -1) n++; }
+      if (n > score){ score = n; best = k; }
+    }
+    return score > 0 ? best : '';
+  }
+
   function rcSecours(){
     if (document.getElementById('rcSecours')) return;
     var box = document.createElement('div');
@@ -1446,7 +1464,8 @@
     if (handleGuard(text)) return;
     quick.hidden = true;
     addMsg(text, 'me');
-    var payload = (directive[lang] || '') + text + ' (Ne cite jamais de montant, de tarif ni de prix ; renvoie toujours vers un devis personnalisé. Rappel : Rams Cod compte 56 domaines de services.)';
+    var lmsg = langueMsg(text);
+    var payload = (lmsg ? (directive[lmsg] || '') : (directive[lang] || '')) + text + ' (Ne cite jamais de montant, de tarif ni de prix ; renvoie toujours vers un devis personnalisé. Rappel : Rams Cod compte 56 domaines de services.)';
     if (!catSent){ payload = CAT_BRIEF + payload; catSent = true; }
     msgs.push({ role:'user', content: payload });
     input.value=''; busy = true; sendBtn.disabled = true;
