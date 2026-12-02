@@ -1504,20 +1504,34 @@
 
   /* la reponse suit la langue du message du visiteur, pas celle de l'interface */
   var RC_MOTS = {
-    sw: ['habari','mnafanya','kazi','gani','asante','karibu','nataka','tunahitaji','huduma','tafadhali','naweza','je','sana','ndiyo','hapana','shida','msaada'],
-    ln: ['mbote','bosalaka','misala','matondo','nalingi','nasepeli','bino','mpe','soki','kotisa','sango','eloko','nini','yo','nakoki','malamu','kosala','bolamu'],
-    en: ['hello','hi','the','what','your','you','please','thanks','thank','services','offer','need','project','website','price','how','can','help','team','training','repair','network','good'],
-    fr: ['bonjour','salut','merci','prix','combien','service','services','devis','besoin','projet','votre','vous','avec','est','que','qui','comment','formation','travaux','depannage','ordinateur','bonsoir','coucou','svp','s\'il','pour']
+    sw: ['habari','mnafanya','kazi','gani','asante','karibu','nataka','tunahitaji','huduma','tafadhali','naweza','je','sana','ndiyo','hapana','shida','msaada','kompyuta','mtandao','vipi','nini','bei','pole','sasa','nisaidie','kifaa','taarifa','sijui','kwaheri'],
+    ln: ['mbote','bosalaka','misala','matondo','nalingi','nasepeli','bino','mpe','soki','kotisa','sango','eloko','nini','yo','nakoki','malamu','kosala','bolamu','lisalisi','ndenge','esengeli','atala','boni','ntalo','kosomba','malembe','ezali','ozali','nakozonga','liboso','sikoyo','yebisa'],
+    en: ['hello','hi','the','what','your','you','please','thanks','thank','services','offer','need','project','website','price','how','can','help','team','training','repair','network','good','computer','slow','issue','problem','fix','support','quote'],
+    fr: ['bonjour','salut','merci','prix','combien','service','services','devis','besoin','projet','votre','vous','avec','est','que','qui','comment','formation','travaux','depannage','ordinateur','bonsoir','coucou','svp','s\'il','pour','mon','ma','mes','le','la','les','un','une','des','je','nous','probleme','lent','panne','aide','contrat']
   };
+  /* demande explicite de langue : priorite absolue */
+  var RC_EXPL = [
+    [/\b(en\s*anglais|in\s*english|speak\s+english|english\s+please|parle\s+anglais)\b/i, 'en'],
+    [/\b(en\s*swahili|kwa\s*kiswahili|in\s*swahili|parle\s+swahili)\b/i, 'sw'],
+    [/\b(en\s*lingala|na\s*lingala|kwa\s*lingala|parle\s+lingala)\b/i, 'ln'],
+    [/\b(en\s*fran[cç]ais|in\s*french|parle\s+fran[cç]ais)\b/i, 'fr']
+  ];
+  var RC_LOCK = { fr:'(Réponds uniquement en français.)', en:'(Reply only in English.)', sw:'(Jibu kwa Kiswahili pekee.)', ln:'(Zongisa na Lingala kaka.)' };
+  var lastLang = '';
   function langueMsg(txt){
-    var t = ' ' + String(txt || '').toLowerCase().replace(/[^a-zàâäéèêëîïôöùûüç'\s]/g,' ') + ' ';
+    var brut = String(txt || '').toLowerCase();
+    for (var e=0;e<RC_EXPL.length;e++){
+      if (RC_EXPL[e][0].test(brut)){ lastLang = RC_EXPL[e][1]; return lastLang; }
+    }
+    var t = ' ' + brut.replace(/[^a-zàâäéèêëîïôöùûüç'\s]/g,' ') + ' ';
     var best = '', score = 0;
     for (var k in RC_MOTS){
       var n = 0;
       for (var i=0;i<RC_MOTS[k].length;i++){ if (t.indexOf(' ' + RC_MOTS[k][i] + ' ') > -1) n++; }
       if (n > score){ score = n; best = k; }
     }
-    return score > 0 ? best : '';
+    if (score >= 1){ lastLang = best; return best; }
+    return lastLang || '';
   }
 
   function rcSecours(){
@@ -1543,7 +1557,7 @@
     quick.hidden = true;
     addMsg(text, 'me');
     var lmsg = langueMsg(text);
-    var payload = (lmsg ? (directive[lmsg] || '') : (directive[lang] || '')) + text + ' (Ne cite jamais de montant, de tarif ni de prix ; renvoie toujours vers un devis personnalisé. Rappel : Rams Cod compte 56 domaines de services.)';
+    var payload = (lmsg ? (directive[lmsg] || '') + (RC_LOCK[lmsg] || '') : (directive[lang] || '')) + text + ' (Ne cite jamais de montant, de tarif ni de prix ; renvoie toujours vers un devis personnalisé. Rappel : Rams Cod compte 56 domaines de services.)';
     if (!catSent){ payload = CAT_BRIEF + payload; catSent = true; }
     msgs.push({ role:'user', content: payload });
     input.value=''; fitInput(); busy = true; sendBtn.disabled = true;
