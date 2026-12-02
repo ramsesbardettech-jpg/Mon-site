@@ -607,7 +607,7 @@
         <ul class="side-points">
           <li>Quatre langues : français, anglais, swahili, lingala</li>
           <li>Voix féminine ou masculine, au choix</li>
-          <li>Aucune conversation conservée</li>
+          <li>Conversations conservées sur votre appareil, effaçables à tout moment</li>
         </ul>
         <div class="side-two">
           <div class="side-kicker">Notre engagement</div>
@@ -2102,6 +2102,14 @@
     $('diagSheet').hidden = true;
     ask(t);
   }
+
+  /* ---------- fermeture au clavier ---------- */
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape' && e.keyCode !== 27) return;
+    ['histSheet','expSheet','diagSheet','catSheet','findBar','sheet','dlg'].forEach(function(id){
+      var el = $(id); if (el && !el.hidden) el.hidden = true;
+    });
+  });
 
   /* ---------- démarrage ---------- */
   if (L[lang] === undefined) lang = 'fr';
