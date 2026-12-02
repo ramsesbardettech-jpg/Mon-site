@@ -960,7 +960,9 @@
     + 'Référentiel officiel Rams Cod Innovation (catalogue 2026) — 56 domaines, plus de 1 500 prestations :\n'
     + CAT_PARTS.map(function(p,i){ return p.toUpperCase() + ' : ' + CAT55.filter(function(d){ return d[2]===i; }).map(function(d){ return d[1]; }).join(' ; ') + '.'; }).join('\n')
     + '\n' + INFO_BRIEF + PROFILE_FACTS
-    + 'Appuie-toi sur ce référentiel pour nommer le bon domaine et la bonne prestation. Ne cite jamais de prix : renvoie vers un devis personnalisé.\n\n';
+    + 'Appuie-toi sur ce référentiel pour nommer le bon domaine et la bonne prestation. Ne cite jamais de prix : renvoie vers un devis personnalisé.\n'
+    + 'Licences et logiciels tiers : ne te présente jamais comme revendeur agréé, partenaire officiel ou distributeur exclusif d\'un éditeur, et ne garantis ni la disponibilité, ni le prix, ni le délai d\'obtention. Renvoie toute demande de licence vers le devis et les contacts WhatsApp.\n'
+    + '\n';
 
   function catRender(q){
     var box = $('catList'); if (!box) return;
