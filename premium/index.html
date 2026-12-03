@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f6f8fc">
-  <meta name="description" content="Rams Cod AI Premium Glass — assistant officiel de Rams Cod Innovation, Bunia, Ituri, RDC.">
+  <meta name="description" content="Rams Cod Innovation — Assistant Premium Glass, Bunia, Ituri, RDC.">
+  <link rel="canonical" href="https://ramsesbardettech-jpg.github.io/Mon-site/">
   <link rel="icon" type="image/png" href="https://ramsesbardettech-jpg.github.io/Mon-site/icon-192.png">
   <link rel="manifest" href="https://ramsesbardettech-jpg.github.io/Mon-site/manifest.json">
   <link rel="apple-touch-icon" href="https://ramsesbardettech-jpg.github.io/Mon-site/icon-192.png">
@@ -12,7 +13,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="RamsCod">
   <link rel="preconnect" href="https://ramscod.ramsesbardettech.workers.dev" crossorigin>
-  <title>Rams Cod AI — Premium Glass</title>
+  <title>Rams Cod Innovation — Assistant Premium Glass</title>
   
   
   
@@ -325,6 +326,7 @@ svg{display:block;flex:none}
   .topbar .top-actions .btn svg{width:17px;height:17px}
 }
 
+  @media (max-width:640px){.composer textarea{font-size:16px}.search-head input{font-size:16px}.topbar .top-actions .btn{width:40px;height:40px}}
 </style>
 </head>
 <body>
@@ -374,7 +376,7 @@ svg{display:block;flex:none}
 
     <aside class="sidebar glass" id="sidebar" aria-label="Conversations et projets">
       <div class="sidebar-head">
-        <div class="brand-text"><strong>Rams Cod AI</strong><span>Premium Glass</span></div>
+        <div class="brand-text"><strong>Rams Cod Innovation</strong><span>Premium Glass</span></div>
         <button class="icon-btn" type="button" data-action="close-sidebar" aria-label="Fermer le panneau"><svg class="icon"><use href="#i-close"></use></svg></button>
       </div>
       <button class="new-chat" type="button" data-action="new-chat"><svg class="icon"><use href="#i-plus"></use></svg>Nouvelle conversation</button>
@@ -532,7 +534,7 @@ function uid(prefix = "id") {
 
 
 const fr = {
-  brand: "Rams Cod AI", tagline: "Premium Glass", newChat: "Nouvelle conversation", search: "Rechercher", space: "Espace",
+  brand: "Rams Cod Innovation", tagline: "Premium Glass", newChat: "Nouvelle conversation", search: "Rechercher", space: "Espace",
   projects: "Projets", projectNew: "+ Nouveau", history: "Historique", noProjects: "Aucun projet local.", noDocuments: "Aucun document local.",
   noConversations: "Vos conversations apparaîtront ici.", assistant: "Assistant officiel", localOnly: "Local · non synchronisé",
   documents: "Documents", docLocal: "Aperçu local", welcomeEyebrow: "Rams Cod Innovation · Bunia, Ituri, RDC",
@@ -554,7 +556,7 @@ const fr = {
   voiceUnsupported: "La dictée vocale n'est pas disponible dans ce navigateur.", memoryDeleted: "Souvenirs effacés.",
   memoryDenied: "Mémoire refusée pour cette session.", memoryAllowed: "Mémoire autorisée.", newProject: "Nouveau projet local",
   projectCreated: "Projet local créé.", translatePrompt: "Traduis le message suivant en français, sans commentaire :",
-  you: "Vous", assistantName: "Rams Cod AI", sendHint: "Entrée pour envoyer · Maj+Entrée pour une ligne", notAvailable: "Non disponible dans cette version."
+  you: "Vous", assistantName: "Rams Cod Innovation", sendHint: "Entrée pour envoyer · Maj+Entrée pour une ligne", notAvailable: "Non disponible dans cette version."
 };
 
 const en = {
@@ -577,7 +579,7 @@ const en = {
   attachmentsLocal: "Local preview: file sending needs the R2/D1 backend, not deployed.", voiceUnsupported: "Voice dictation is not available in this browser.",
   memoryDeleted: "Memories erased.", memoryDenied: "Memory denied for this session.", memoryAllowed: "Memory allowed.",
   newProject: "New local project", projectCreated: "Local project created.", translatePrompt: "Translate the following message into English, without comment:",
-  you: "You", assistantName: "Rams Cod AI", sendHint: "Enter to send · Shift+Enter for a new line", notAvailable: "Not available in this version."
+  you: "You", assistantName: "Rams Cod Innovation", sendHint: "Enter to send · Shift+Enter for a new line", notAvailable: "Not available in this version."
 };
 
 const sw = {
@@ -600,7 +602,7 @@ const sw = {
   attachmentsLocal: "Onyesho la ndani: kutuma faili kunahitaji backend R2/D1, haijasambazwa.", voiceUnsupported: "Uandishi wa sauti haupatikani kwenye kivinjari hiki.",
   memoryDeleted: "Kumbukumbu zimefutwa.", memoryDenied: "Kumbukumbu imekataliwa.", memoryAllowed: "Kumbukumbu imeruhusiwa.",
   newProject: "Mradi mpya wa ndani", projectCreated: "Mradi wa ndani umeundwa.", translatePrompt: "Tafsiri ujumbe ufuatao kwa Kiswahili, bila maoni:",
-  you: "Wewe", assistantName: "Rams Cod AI", sendHint: "Enter kutuma · Shift+Enter mstari mpya", notAvailable: "Haipatikani katika toleo hili."
+  you: "Wewe", assistantName: "Rams Cod Innovation", sendHint: "Enter kutuma · Shift+Enter mstari mpya", notAvailable: "Haipatikani katika toleo hili."
 };
 
 const ln = {
@@ -622,7 +624,7 @@ const ln = {
   profile: "Profil", code: "Kode", image: "Foto", doc: "Mokanda", attachmentsLocal: "Komona ya mboka: kotinda ba fichiers esengeli backend R2/D1, ebongisami te.",
   voiceUnsupported: "Kofanda na mongongo ezali te na navigateur oyo.", memoryDeleted: "Bikundeli elimwami.", memoryDenied: "Bikundeli epimami te.",
   memoryAllowed: "Bikundeli epimami.", newProject: "Mosala ya sika ya mboka", projectCreated: "Mosala ya mboka esalami.",
-  translatePrompt: "Bongola nsango oyo na lingala, na makambo te:", you: "Yo", assistantName: "Rams Cod AI",
+  translatePrompt: "Bongola nsango oyo na lingala, na makambo te:", you: "Yo", assistantName: "Rams Cod Innovation",
   sendHint: "Entrée kotinda · Shift+Entrée molongo ya sika", notAvailable: "Ezali te na version oyo."
 };
 
@@ -807,7 +809,7 @@ function showTyping(container) {
   const row = h("article", { class: "msg assistant", id: "typingRow" },
     h("div", { class: "avatar", text: "RC" }),
     h("div", { class: "body" },
-      h("div", { class: "meta" }, h("span", { text: "Rams Cod AI" }), h("span", { text: "·" }), h("span", { text: "…" })),
+      h("div", { class: "meta" }, h("span", { text: "Rams Cod Innovation" }), h("span", { text: "·" }), h("span", { text: "…" })),
       h("div", { class: "bubble" }, h("div", { class: "typing" }, h("i"), h("i"), h("i")))
     )
   );
@@ -830,10 +832,16 @@ function renderWelcome(container, opts) {
     title.appendChild(h("span", { class: "accent", text: accent }));
     title.appendChild(document.createTextNode(text.slice(index + accent.length)));
   } else title.textContent = text;
+  const localPrompts = {
+    fr: ["Quels sont vos services ?", "Je voudrais demander un devis.", "Où êtes-vous situés ?"],
+    en: ["What services do you offer?", "I would like to request a quote.", "Where are you located?"],
+    sw: ["Mnatoa huduma gani?", "Ningependa kupata nukuu ya bei.", "Mko wapi?"],
+    ln: ["Misala nini bozali kosala?", "Nalingi kozua devis.", "Bozali wapi?"]
+  }[opts.lang] || ["Quels sont vos services ?", "Je voudrais demander un devis.", "Où êtes-vous situés ?"];
   const suggestions = [
-    { icon: "spark", title: opts.t("s1", opts.lang), sub: opts.t("s1sub", opts.lang), prompt: "Quels sont vos services ?" },
-    { icon: "doc", title: opts.t("s2", opts.lang), sub: opts.t("s2sub", opts.lang), prompt: "Je voudrais demander un devis." },
-    { icon: "globe", title: opts.t("s3", opts.lang), sub: opts.t("s3sub", opts.lang), prompt: "Où êtes-vous situés ?" }
+    { icon: "spark", title: opts.t("s1", opts.lang), sub: opts.t("s1sub", opts.lang), prompt: localPrompts[0] },
+    { icon: "doc", title: opts.t("s2", opts.lang), sub: opts.t("s2sub", opts.lang), prompt: localPrompts[1] },
+    { icon: "globe", title: opts.t("s3", opts.lang), sub: opts.t("s3sub", opts.lang), prompt: localPrompts[2] }
   ];
   const grid = h("div", { class: "suggestions" });
   for (const item of suggestions) {
@@ -855,8 +863,9 @@ function createComposer(mount, opts) {
   const micBtn = h("button", { class: "tool-btn", type: "button", title: opts.t("voice", opts.lang), "aria-label": opts.t("voice", opts.lang) }, svgIcon("mic"));
   const textarea = h("textarea", { rows: "1", placeholder: opts.t("composer", opts.lang), "aria-label": opts.t("composer", opts.lang), autocomplete: "off" });
   const sendBtn = h("button", { class: "send-btn", type: "button", title: opts.t("send", opts.lang), "aria-label": opts.t("send", opts.lang), disabled: "true" }, svgIcon("send"));
-  const status = h("span", { text: opts.lang === "fr" ? "Prêt" : "Ready" });
-  const foot = h("div", { class: "composer-foot" }, status, h("span", { class: "spacer" }), h("span", {}, h("kbd", { text: "Entrée" }), " envoyer · ", h("kbd", { text: "Maj+Entrée" }), " ligne"));
+  const status = h("span", { text: opts.t("online", opts.lang) });
+  const hint = h("span", { text: opts.t("sendHint", opts.lang) });
+  const foot = h("div", { class: "composer-foot" }, status, h("span", { class: "spacer" }), hint);
   const row = h("div", { class: "composer-row" }, attachBtn, textarea, micBtn, sendBtn);
   const composer = h("div", { class: "composer" }, attachRow, row, foot);
   mount.appendChild(composer);
@@ -904,9 +913,9 @@ function createComposer(mount, opts) {
     getValue() { return textarea.value; },
     setValue(value) { textarea.value = String(value || ""); resize(); syncSend(); },
     clear() { textarea.value = ""; resize(); syncSend(); },
-    setBusy(value) { busy = Boolean(value); status.textContent = busy ? (opts.lang === "fr" ? "Réponse en cours…" : "Working…") : (opts.lang === "fr" ? "Prêt" : "Ready"); syncSend(); },
+    setBusy(value) { busy = Boolean(value); status.textContent = busy ? opts.t("typing", opts.lang) : opts.t("online", opts.lang); syncSend(); },
     setAttachments(list) { attachments = Array.isArray(list) ? list.slice(0, 3) : []; renderAttachments(); },
-    setLang(lang) { opts.lang = lang; textarea.placeholder = opts.t("composer", lang); attachBtn.title = opts.t("attach", lang); attachBtn.setAttribute("aria-label", attachBtn.title); micBtn.title = opts.t("voice", lang); micBtn.setAttribute("aria-label", micBtn.title); },
+    setLang(lang) { opts.lang = lang; textarea.placeholder = opts.t("composer", lang); attachBtn.title = opts.t("attach", lang); attachBtn.setAttribute("aria-label", attachBtn.title); micBtn.title = opts.t("voice", lang); micBtn.setAttribute("aria-label", micBtn.title); status.textContent = busy ? opts.t("typing", lang) : opts.t("online", lang); hint.textContent = opts.t("sendHint", lang); sendBtn.title = busy ? "Arrêter" : opts.t("send", lang); sendBtn.setAttribute("aria-label", sendBtn.title); syncSend(); },
     element: composer
   };
 }
@@ -962,10 +971,10 @@ function renderContext(state, opts) {
   const model = card(opts.t("model", opts.lang), h("span", { class: "mini", text: "Auto" }));
   model.appendChild(h("div", { class: "model-row" },
     h("div", { class: "model-orb", text: "AI" }),
-    h("div", {}, h("strong", { text: opts.t("auto", opts.lang) }), h("span", { text: "Gemini · Groq · OpenRouter" }))
+    h("div", {}, h("strong", { text: opts.t("auto", opts.lang) }), h("span", { text: "Gemini · Groq · Workers AI" }))
   ));
   model.appendChild(h("p", { text: opts.t("modelNote", opts.lang) }));
-  const tags = h("div", { class: "provider-tags" }, h("span", { class: "tag", text: "Gemini" }), h("span", { class: "tag", text: "Groq" }), h("span", { class: "tag", text: "OpenRouter" }));
+  const tags = h("div", { class: "provider-tags" }, h("span", { class: "tag", text: "Gemini" }), h("span", { class: "tag", text: "Groq" }), h("span", { class: "tag", text: "Workers AI" }));
   model.appendChild(tags);
   stack.appendChild(model);
 
@@ -1049,11 +1058,11 @@ function renderSearchResults(state, query) {
   clear(root);
   const found = results(state, query);
   if (!query.trim()) {
-    root.appendChild(h("div", { class: "empty-small", text: "Tapez un mot pour rechercher dans vos conversations." }));
+    root.appendChild(h("div", { class: "empty-small", text: t("searchPlaceholder", state.lang) }));
     return;
   }
   if (!found.length) {
-    root.appendChild(h("div", { class: "empty-small", text: "Aucun résultat." }));
+    root.appendChild(h("div", { class: "empty-small", text: t("noResults", state.lang) }));
     return;
   }
   for (const item of found) {
@@ -1074,6 +1083,7 @@ function openSearch(state, onSelect) {
   if (!overlay || !input) return;
   overlay.hidden = false;
   input.value = "";
+  input.placeholder = t("searchPlaceholder", state.lang);
   renderSearchResults(state, "");
   if (!bound) {
     bound = true;
