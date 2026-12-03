@@ -570,7 +570,13 @@
 .sc-empty{font-size:11.5px;color:#7F94B2;padding:4px 2px}
 .side-new{width:100%;padding:9px 12px;border-radius:11px;border:1px solid rgba(63,224,176,.35);background:rgba(63,224,176,.10);color:#B9F3E1;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
 .side-new:hover{background:rgba(63,224,176,.18)}
+.aud{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;flex-basis:100%}
+  #fab{position:fixed;right:16px;bottom:82px;width:56px;height:56px;border-radius:50%;border:0;background:linear-gradient(135deg,#0878F9,#22D943);box-shadow:0 10px 28px rgba(8,120,249,.38);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:70}
+  #fab svg{width:26px;height:26px;fill:none;stroke:#04121F;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .src{font-size:10.5px;color:#7FA3C8;margin:5px 2px 0;line-height:1.35}
+  @media(min-width:900px){#fab{bottom:22px;right:24px}}
 </style>
+<script src="catalogue_worker.js" defer></script>
 </head>
 <body>
 
@@ -588,20 +594,20 @@
     <div class="hero">
       <div class="eyebrow">Innovate · Build · Transform</div>
       <h1>Votre partenaire technologique, au cœur de l'innovation numérique.</h1>
-      <p>Assistance informatique, réseaux, web, intelligence artificielle et formation. Un assistant répond jour et nuit, et une équipe prend le relais.</p>
+      <p>Assistance informatique, réseaux, web, intelligence artificielle et formation. Un assistant répond jour et nuit, et une équipe prend le relais. Six ans de pratique, 255 personnes formées.</p>
       <div class="cta">
         <button class="btn primary" data-go="assistant">
           <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6.5A8 8 0 1 1 21 12z"/></svg>
           Parler à l'assistant
         </button>
-        <button class="btn ghost" data-go="services">Nos services</button>
+        <button class="btn ghost" data-go="services">Nos services</button><div class="aud"><button class="chip" data-ask="Je suis un particulier et j'ai besoin d'aide informatique.">Particulier</button><button class="chip" data-ask="Je suis une entreprise et je cherche un prestataire numérique.">Entreprise</button><button class="chip" data-ask="Je représente une ONG et je cherche une solution numérique.">ONG</button></div>
       </div>
     </div>
 
     <div class="stats">
       <div class="stat"><b>56</b><span>domaines couverts</span></div>
       <div class="stat"><b>24h/24</b><span>réponse immédiate</span></div>
-      <div class="stat"><b>RDC</b><span>couverture nationale</span></div>
+      <div class="stat"><b>6 ans</b><span>d'expérience</span></div>
     </div>
 
     <div class="sect"><h2>L'assistant</h2><a href="#" data-go="assistant">Ouvrir</a></div>
@@ -611,7 +617,7 @@
         <button class="chip" data-ask="Quels sont vos services ?">Vos services ?</button>
         <button class="chip" data-ask="Je voudrais un devis">Demander un devis</button>
         <button class="chip" data-ask="Où êtes-vous situés ?">Où êtes-vous ?</button>
-      </div>
+      <a class="chip" href="https://wa.me/243814856353?text=Bonjour%2C%20je%20viens%20du%20site%20Rams%20Cod%20Innovation." target="_blank" rel="noopener">Parler à un humain</a></div>
     </div>
 
     <div class="sect"><h2>Ce que nous faisons</h2><a href="#" data-go="services">Tout voir</a></div>
@@ -1384,6 +1390,7 @@
     }
     col.appendChild(d);
     col.appendChild(meta);
+    if (opts.src){ var srcEl=document.createElement('div'); srcEl.className='src'; srcEl.textContent='Source : catalogue Rams Cod 2026 - '+opts.src; col.appendChild(srcEl); }
     line.appendChild(col);
     log.appendChild(line);
     if (opts.persist !== false) RC_push(kind, text);
@@ -1561,13 +1568,38 @@
     if (RE.test(t)) return r('noPrice');
     return t;
   }
+  function rcGround(t){
+    try{
+      if(typeof CATALOGUE==='undefined') return {txt:'',src:''};
+      var norm=function(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();};
+      var stop={des:1,les:1,une:1,pour:1,avec:1,dans:1,vous:1,nous:1,est:1,que:1,qui:1,faites:1,faire:1,avez:1,comment:1,quoi:1,sur:1,vos:1,votre:1,mon:1,mes:1,chez:1,bien:1,je:1,tu:1,il:1,elle:1,un:1,du:1,de:1,la:1,le:1,et:1,en:1,au:1,aux:1,ce:1,cette:1,ces:1,plus:1,peut:1,puis:1,quel:1,quelle:1};
+      var words=norm(t).split(/[^a-z0-9]+/).filter(function(w){return w.length>2 && !stop[w];});
+      if(!words.length) return {txt:'',src:''};
+      var scored=CATALOGUE.map(function(d){
+        var s=0, name=norm(d.nom+' '+(d.sous||''));
+        words.forEach(function(w){ if(name.indexOf(w)>=0) s+=4; });
+        (d.prestations||[]).forEach(function(p){ var pl=norm(p); words.forEach(function(w){ if(pl.indexOf(w)>=0) s+=1; }); });
+        return {d:d,s:s};
+      }).filter(function(x){return x.s>0;}).sort(function(a,b){return b.s-a.s;}).slice(0,2);
+      if(!scored.length) return {txt:'',src:''};
+      var out='EXTRAITS DU CATALOGUE OFFICIEL RAMS COD (source verifiee ; ne rien inventer au-dela) :\n';
+      scored.forEach(function(x){
+        var ps=(x.d.prestations||[]).filter(function(p){var pl=norm(p);return words.some(function(w){return pl.indexOf(w)>=0;});});
+        if(ps.length<4) ps=(x.d.prestations||[]).slice(0,6);
+        ps=ps.slice(0,8);
+        out+='DOMAINE '+x.d.n+' - '+x.d.nom+' ('+(x.d.sous||'')+')\n'+ps.map(function(p){return '- '+p;}).join('\n')+'\n';
+      });
+      return {txt:out.slice(0,1900),src:scored.map(function(x){return 'domaine '+x.d.n+' - '+x.d.nom;}).join(' ; ')};
+    }catch(e){ return {txt:'',src:''}; }
+  }
   function ask(text){
     if (!text || busy) return;
     if (handleGuard(text)) return;
     quick.hidden = true;
     addMsg(text, 'me');
     var lmsg = (window.RamsCodEngine && window.RamsCodEngine.langue) ? window.RamsCodEngine.langue.detecter(text) : langueMsg(text);
-    var payload = (lmsg ? (directive[lmsg] || '') + (RC_LOCK[lmsg] || '') : (directive[lang] || '')) + text + ' (Ne cite jamais de montant, de tarif ni de prix ; renvoie toujours vers un devis personnalisé. Tu es l'assistant officiel de Rams Cod Innovation, assisté par Ramsès ; siège : Bunia, Ituri, RDC ; ne cite jamais Kindu ni une autre ville. Rappel : Rams Cod compte 56 domaines de services.)';
+    var payload = (lmsg ? (directive[lmsg] || '') + (RC_LOCK[lmsg] || '') : (directive[lang] || '')) + text + ' (Ne cite jamais de montant, de tarif ni de prix ; renvoie toujours vers un devis personnalisé. Tu es l\'assistant officiel de Rams Cod Innovation, assisté par Ramsès ; siège : Bunia, Ituri, RDC ; ne cite jamais Kindu ni une autre ville. Rappel : Rams Cod compte 56 domaines de services.)';
+    var gnd = rcGround(text); if (gnd.txt) payload = gnd.txt + '\n' + payload;
     if (!catSent){ payload = CAT_BRIEF + payload; catSent = true; }
     msgs.push({ role:'user', content: payload });
     input.value=''; fitInput(); busy = true; sendBtn.disabled = true;
@@ -1582,7 +1614,7 @@
         .then(function(d){
           clearTimeout(to); stop();
           var rep = (d && d.reply) ? noPriceGuard(d.reply) : t('fallback');
-          addMsg(rep,'bot'); msgs.push({ role:'assistant', content: rep });
+          addMsg(rep,'bot',{src:gnd.src}); msgs.push({ role:'assistant', content: rep });
           if ((d && d.secours) || /satur[eé]/i.test(rep)) rcSecours();
           if (voiceOn) speak(rep);
         })
@@ -2300,5 +2332,7 @@
   go(initial === 'assistant' || initial === 'services' || initial === 'contact' ? initial : 'accueil');
 })();
 </script>
+<button id="fab" type="button" aria-label="Ouvrir l'assistant" title="Parler à l'assistant"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6.5A8 8 0 1 1 21 12z"/></svg></button>
+<script>(function(){var f=document.getElementById("fab");if(!f)return;f.addEventListener("click",function(){var b=document.querySelector("[data-go=\"assistant\"]");if(b)b.click();});setInterval(function(){var a=document.getElementById("v-assistant");f.style.display=(a&&a.classList.contains("on"))?"none":"flex";},700);})();</script>
 </body>
 </html>
