@@ -298,6 +298,19 @@ svg{display:block;flex:none}
   .msg-actions{opacity:1}
 }
 
+@media (max-width:640px){
+  .topbar{gap:8px}
+  .topbar .crumb{flex:1;min-width:0}
+  .topbar .crumb .title{font-size:13px;max-width:calc(100vw - 158px)}
+  .topbar .top-actions{gap:5px}
+  .topbar .top-actions .pill.blue,
+  .topbar .top-actions [data-action="open-search"],
+  .topbar .top-actions .context-toggle{display:none}
+  .topbar .top-actions .btn{width:36px;height:34px;padding:0;border-radius:10px;display:grid;place-items:center}
+  .topbar .top-actions .btn span{display:none}
+  .topbar .top-actions .btn svg{width:17px;height:17px}
+}
+
 </style>
 </head>
 <body>
