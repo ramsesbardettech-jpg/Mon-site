@@ -367,10 +367,10 @@ svg{display:block;flex:none}
     <aside class="rail glass-soft" aria-label="Navigation principale" data-i18n-aria-label="navMain">
       <div class="brand-mark" aria-label="Rams Cod Innovation">RC</div>
       <nav class="rail-nav">
-        <button class="rail-btn active" type="button" data-action="focus-chat" aria-label="Conversation" data-i18n-aria-label="conversation" title="Conversation"><svg class="icon"><use href="#i-chat"></use></svg></button>
-        <button class="rail-btn" type="button" data-action="open-projects" aria-label="Projets" data-i18n-aria-label="projects" title="Projets"><svg class="icon"><use href="#i-folder"></use></svg></button>
-        <button class="rail-btn" type="button" data-action="open-documents" aria-label="Documents" data-i18n-aria-label="documents" title="Documents"><svg class="icon"><use href="#i-doc"></use></svg></button>
-        <button class="rail-btn" type="button" data-action="open-settings" aria-label="Réglages" data-i18n-aria-label="settings" title="Réglages"><svg class="icon"><use href="#i-settings"></use></svg></button>
+        <button class="rail-btn active" type="button" data-action="focus-chat" aria-label="Conversation" data-i18n-aria-label="conversation" title="Conversation" data-i18n-title="conversation"><svg class="icon"><use href="#i-chat"></use></svg></button>
+        <button class="rail-btn" type="button" data-action="open-projects" aria-label="Projets" data-i18n-aria-label="projects" title="Projets" data-i18n-title="projects"><svg class="icon"><use href="#i-folder"></use></svg></button>
+        <button class="rail-btn" type="button" data-action="open-documents" aria-label="Documents" data-i18n-aria-label="documents" title="Documents" data-i18n-title="documents"><svg class="icon"><use href="#i-doc"></use></svg></button>
+        <button class="rail-btn" type="button" data-action="open-settings" aria-label="Réglages" data-i18n-aria-label="settings" title="Réglages" data-i18n-title="settings"><svg class="icon"><use href="#i-settings"></use></svg></button>
       </nav>
       <div class="rail-spacer"></div>
       <div class="avatar" title="Rams Cod Innovation" aria-label="Profil" data-i18n-aria-label="profile">RC</div>
@@ -1197,6 +1197,7 @@ function applyStaticText(lang) {
   document.querySelectorAll("[data-i18n]").forEach((el) => { const key = el.getAttribute("data-i18n"); const value = t(key, lang); if (value && value !== key) el.textContent = value; });
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.getAttribute("data-i18n-placeholder"), lang); });
   document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => { el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria-label"), lang)); });
+  document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.setAttribute("title", t(el.getAttribute("data-i18n-title"), lang)); });
 }
 function render() {
   const s = store.get();
