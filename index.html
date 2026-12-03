@@ -379,27 +379,27 @@ svg{display:block;flex:none}
         <div class="brand-text"><strong>Rams Cod Innovation</strong><span>Premium Glass</span></div>
         <button class="icon-btn" type="button" data-action="close-sidebar" aria-label="Fermer le panneau"><svg class="icon"><use href="#i-close"></use></svg></button>
       </div>
-      <button class="new-chat" type="button" data-action="new-chat"><svg class="icon"><use href="#i-plus"></use></svg>Nouvelle conversation</button>
-      <button class="search-trigger" type="button" data-action="open-search"><svg class="icon"><use href="#i-search"></use></svg>Rechercher<kbd>Ctrl K</kbd></button>
+      <button class="new-chat" type="button" data-action="new-chat"><svg class="icon"><use href="#i-plus"></use></svg><span data-i18n="newChat">Nouvelle conversation</span></button>
+      <button class="search-trigger" type="button" data-action="open-search"><svg class="icon"><use href="#i-search"></use></svg><span data-i18n="search">Rechercher</span><kbd>Ctrl K</kbd></button>
 
       <div class="side-section">
-        <div class="side-label">Espace</div>
-        <button class="conv-item" type="button" data-action="focus-chat"><span class="dot"></span><span class="txt"><strong>Conversation</strong><small>Assistant officiel</small></span></button>
-        <button class="conv-item" type="button" data-action="open-projects"><span class="dot"></span><span class="txt"><strong>Projets</strong><small>Local · non synchronisé</small></span></button>
-        <button class="conv-item" type="button" data-action="open-documents"><span class="dot"></span><span class="txt"><strong>Documents</strong><small>Aperçu local</small></span></button>
+        <div class="side-label" data-i18n="space">Espace</div>
+        <button class="conv-item" type="button" data-action="focus-chat"><span class="dot"></span><span class="txt"><strong data-i18n="conversation">Conversation</strong><small data-i18n="assistant">Assistant officiel</small></span></button>
+        <button class="conv-item" type="button" data-action="open-projects"><span class="dot"></span><span class="txt"><strong data-i18n="projects">Projets</strong><small data-i18n="localOnly">Local · non synchronisé</small></span></button>
+        <button class="conv-item" type="button" data-action="open-documents"><span class="dot"></span><span class="txt"><strong data-i18n="documents">Documents</strong><small data-i18n="docLocal">Aperçu local</small></span></button>
       </div>
 
       <div class="side-section" style="min-height:0">
-        <div class="side-label">Projets <button type="button" data-action="new-project">+ Nouveau</button></div>
+        <div class="side-label"><span data-i18n="projects">Projets</span><button type="button" data-action="new-project">+ <span data-i18n="newShort">Nouveau</span></button></div>
         <div id="projectList" class="conv-list" style="max-height:110px"><div class="empty-small">Aucun projet local.</div></div>
       </div>
 
       <div class="side-section" style="flex:1;min-height:0">
-        <div class="side-label">Historique <span id="convCount" class="mini">0</span></div>
+        <div class="side-label"><span data-i18n="history">Historique</span><span id="convCount" class="mini">0</span></div>
         <div id="convList" class="conv-list"><div class="empty-small">Vos conversations apparaîtront ici.</div></div>
       </div>
 
-      <button class="install-app" type="button" data-action="install" hidden>Installer l’application</button>
+      <button class="install-app" type="button" data-action="install" hidden><span data-i18n="installApp">Installer l’application</span></button>
 
       <div class="side-footer">
         <div class="avatar">RC</div>
@@ -414,10 +414,10 @@ svg{display:block;flex:none}
         <div class="crumb"><div><div class="title" id="crumbTitle">Nouvelle conversation</div><div class="sub" id="crumbSub">Rams Cod Innovation · Bunia, Ituri, RDC</div></div></div>
         <div class="top-actions">
           <span class="status-pill"><span class="status-dot"></span><span id="netLabel">En ligne</span></span>
-          <span class="pill blue" id="modelChip"><svg class="icon" style="width:14px;height:14px"><use href="#i-spark"></use></svg>Auto · serveur</span>
+          <span class="pill blue" id="modelChip"><svg class="icon" style="width:14px;height:14px"><use href="#i-spark"></use></svg><span data-i18n="auto">Auto · serveur</span></span>
           <button class="icon-btn" type="button" data-action="open-search" aria-label="Rechercher"><svg class="icon"><use href="#i-search"></use></svg></button>
           <button class="icon-btn context-toggle" type="button" data-action="toggle-context" aria-label="Panneau contexte" style="display:none"><svg class="icon"><use href="#i-spark"></use></svg></button>
-          <button class="btn btn-primary btn-sm" type="button" data-action="new-chat" aria-label="Nouvelle conversation"><svg class="icon" style="width:15px;height:15px"><use href="#i-plus"></use></svg><span>Nouveau</span></button>
+          <button class="btn btn-primary btn-sm" type="button" data-action="new-chat" aria-label="Nouvelle conversation"><svg class="icon" style="width:15px;height:15px"><use href="#i-plus"></use></svg><span data-i18n="newShort">Nouveau</span></button>
         </div>
       </header>
 
@@ -427,8 +427,8 @@ svg{display:block;flex:none}
 
       <div class="composer-dock">
         <div id="consent" class="consent" hidden>
-          <div class="txt"><strong>Mémoriser vos échanges ?</strong>6 souvenirs maximum, 90 jours, effaçables. Aucun mot de passe, aucun paiement.</div>
-          <div class="actions"><button class="btn btn-primary btn-sm" type="button" data-action="memory-allow">Autoriser</button><button class="btn btn-ghost btn-sm" type="button" data-action="memory-deny">Non merci</button></div>
+          <div class="txt"><strong data-i18n="memoryAsk">Mémoriser vos échanges ?</strong><span data-i18n="memoryDetail">6 souvenirs maximum, 90 jours, effaçables. Aucun mot de passe, aucun paiement.</span></div>
+          <div class="actions"><button class="btn btn-primary btn-sm" type="button" data-action="memory-allow"><span data-i18n="allow">Autoriser</span></button><button class="btn btn-ghost btn-sm" type="button" data-action="memory-deny"><span data-i18n="deny">Non merci</span></button></div>
         </div>
         <div id="composerMount"></div>
       </div>
@@ -438,16 +438,16 @@ svg{display:block;flex:none}
   </div>
 
   <nav class="mobile-nav glass" aria-label="Navigation mobile">
-    <button type="button" class="active" data-action="focus-chat"><svg class="icon"><use href="#i-chat"></use></svg><span>Chat</span></button>
-    <button type="button" data-action="open-projects"><svg class="icon"><use href="#i-folder"></use></svg><span>Projets</span></button>
-    <button type="button" data-action="new-chat"><svg class="icon"><use href="#i-plus"></use></svg><span>Nouveau</span></button>
-    <button type="button" data-action="open-documents"><svg class="icon"><use href="#i-doc"></use></svg><span>Docs</span></button>
-    <button type="button" data-action="toggle-sidebar"><svg class="icon"><use href="#i-menu"></use></svg><span>Menu</span></button>
+    <button type="button" class="active" data-action="focus-chat"><svg class="icon"><use href="#i-chat"></use></svg><span data-i18n="chatShort">Chat</span></button>
+    <button type="button" data-action="open-projects"><svg class="icon"><use href="#i-folder"></use></svg><span data-i18n="projects">Projets</span></button>
+    <button type="button" data-action="new-chat"><svg class="icon"><use href="#i-plus"></use></svg><span data-i18n="newShort">Nouveau</span></button>
+    <button type="button" data-action="open-documents"><svg class="icon"><use href="#i-doc"></use></svg><span data-i18n="documents">Docs</span></button>
+    <button type="button" data-action="toggle-sidebar"><svg class="icon"><use href="#i-menu"></use></svg><span data-i18n="menu">Menu</span></button>
   </nav>
 
   <div class="overlay" id="searchOverlay" hidden>
     <div class="search-panel glass">
-      <div class="search-head"><svg class="icon"><use href="#i-search"></use></svg><input id="searchInput" type="search" placeholder="Rechercher dans vos conversations…" autocomplete="off" aria-label="Rechercher"><button class="icon-btn" type="button" data-action="close-search" aria-label="Fermer"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+      <div class="search-head"><svg class="icon"><use href="#i-search"></use></svg><input id="searchInput" type="search" placeholder="Rechercher dans vos conversations…" data-i18n-placeholder="searchPlaceholder" autocomplete="off" aria-label="Rechercher" data-i18n-aria-label="search"><button class="icon-btn" type="button" data-action="close-search" aria-label="Fermer" data-i18n-aria-label="close"><svg class="icon"><use href="#i-close"></use></svg></button></div>
       <div id="searchResults" class="search-results scroll"></div>
     </div>
   </div>
@@ -536,7 +536,7 @@ function uid(prefix = "id") {
 const fr = {
   brand: "Rams Cod Innovation", tagline: "Premium Glass", newChat: "Nouvelle conversation", search: "Rechercher", space: "Espace",
   projects: "Projets", projectNew: "+ Nouveau", history: "Historique", noProjects: "Aucun projet local.", noDocuments: "Aucun document local.",
-  noConversations: "Vos conversations apparaîtront ici.", assistant: "Assistant officiel", localOnly: "Local · non synchronisé",
+  noConversations: "Vos conversations apparaîtront ici.", assistant: "Assistant officiel", conversation: "Conversation", chatShort: "Chat", newShort: "Nouveau", installApp: "Installer l’application", localOnly: "Local · non synchronisé",
   documents: "Documents", docLocal: "Aperçu local", welcomeEyebrow: "Rams Cod Innovation · Bunia, Ituri, RDC",
   welcomeTitle: "Votre partenaire technologique, au cœur de l'innovation numérique.", welcomeAccent: "l'innovation numérique",
   welcomeSub: "Assistance informatique, réseaux, web, intelligence artificielle et formation. Un assistant qui répond, une équipe qui prend le relais.",
@@ -561,7 +561,7 @@ const fr = {
 
 const en = {
   ...fr, newChat: "New conversation", search: "Search", space: "Workspace", projects: "Projects", projectNew: "+ New", history: "History",
-  noProjects: "No local project yet.", noDocuments: "No local document yet.", noConversations: "Your conversations will appear here.", assistant: "Official assistant",
+  noProjects: "No local project yet.", noDocuments: "No local document yet.", noConversations: "Your conversations will appear here.", assistant: "Official assistant", conversation: "Conversation", chatShort: "Chat", newShort: "New", installApp: "Install app",
   localOnly: "Local · not synced", documents: "Documents", docLocal: "Local preview", welcomeEyebrow: "Rams Cod Innovation · Bunia, Ituri, DRC",
   welcomeTitle: "Your technology partner, at the heart of digital innovation.", welcomeAccent: "digital innovation",
   welcomeSub: "IT support, networks, web, artificial intelligence and training. An assistant that answers, a team that takes over.",
@@ -584,7 +584,7 @@ const en = {
 
 const sw = {
   ...fr, newChat: "Mazungumzo mapya", search: "Tafuta", space: "Nafasi", projects: "Miradi", projectNew: "+ Mpya", history: "Historia",
-  noProjects: "Hakuna mradi wa ndani.", noDocuments: "Hakuna hati ya ndani.", noConversations: "Mazungumzo yako yataonekana hapa.", assistant: "Msaidizi rasmi",
+  noProjects: "Hakuna mradi wa ndani.", noDocuments: "Hakuna hati ya ndani.", noConversations: "Mazungumzo yako yataonekana hapa.", assistant: "Msaidizi rasmi", conversation: "Mazungumzo", chatShort: "Gumzo", newShort: "Mpya", installApp: "Sakinisha programu",
   localOnly: "Ndani · haijasawazishwa", documents: "Nyaraka", docLocal: "Onyesho la ndani", welcomeEyebrow: "Rams Cod Innovation · Bunia, Ituri, DRC",
   welcomeTitle: "Mshirika wako wa teknolojia, katikati ya ubunifu wa kidijitali.", welcomeAccent: "ubunifu wa kidijitali",
   welcomeSub: "Msaada wa IT, mitandao, wavuti, akili bandia na mafunzo. Msaidizi anayejibu, timu inayochukua nafasi.",
@@ -607,7 +607,7 @@ const sw = {
 
 const ln = {
   ...fr, newChat: "Masolo ya sika", search: "Luka", space: "Esika", projects: "Misala", projectNew: "+ ya sika", history: "Historique",
-  noProjects: "Misala ya mboka ezali te.", noDocuments: "Mokanda ya mboka ezali te.", noConversations: "Masolo na yo ekobimisama awa.", assistant: "Mosungi ya mboka",
+  noProjects: "Misala ya mboka ezali te.", noDocuments: "Mokanda ya mboka ezali te.", noConversations: "Masolo na yo ekobimisama awa.", assistant: "Mosungi ya mboka", conversation: "Masolo", chatShort: "Masolo", newShort: "Ya sika", installApp: "Kokɔmɔna aplikasi",
   localOnly: "Ya mboka · ebongisami te", documents: "Mikanda", docLocal: "Komona ya mboka", welcomeEyebrow: "Rams Cod Innovation · Bunia, Ituri, RDC",
   welcomeTitle: "Mondeko na yo ya teknoloji, na kati ya mbongwana ya nzela ya nzimbe.", welcomeAccent: "mbongwana ya nzela ya nzimbe",
   welcomeSub: "Lisalisi ya ordinatɛrɛ, mizala, wɛbɛ, mayele ya mokili mpe malako. Mosungi oyo azongisaka, ekipi oyo ekamataka.",
@@ -1163,10 +1163,16 @@ function ensureConversation(text) {
   return conv;
 }
 
+function applyStaticText(lang) {
+  document.querySelectorAll("[data-i18n]").forEach((el) => { const key = el.getAttribute("data-i18n"); const value = t(key, lang); if (value && value !== key) el.textContent = value; });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.getAttribute("data-i18n-placeholder"), lang); });
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => { el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria-label"), lang)); });
+}
 function render() {
   const s = store.get();
   const conv = activeConversation(s);
   document.documentElement.lang = s.lang;
+  applyStaticText(s.lang);
   if ($("#crumbTitle")) $("#crumbTitle").textContent = conv ? conv.title : t("newChat", s.lang);
   if ($("#crumbSub")) $("#crumbSub").textContent = "Rams Cod Innovation · Bunia, Ituri, RDC";
   if ($("#netLabel")) $("#netLabel").textContent = navigator.onLine ? t("online", s.lang) : t("offline", s.lang);
