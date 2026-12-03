@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f6f8fc">
   <meta name="description" content="Rams Cod AI Premium Glass — assistant officiel de Rams Cod Innovation, Bunia, Ituri, RDC.">
+  <link rel="icon" type="image/png" href="https://ramsesbardettech-jpg.github.io/Mon-site/icon-192.png">
+  <link rel="manifest" href="https://ramsesbardettech-jpg.github.io/Mon-site/manifest.json">
+  <link rel="apple-touch-icon" href="https://ramsesbardettech-jpg.github.io/Mon-site/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="RamsCod">
+  <link rel="preconnect" href="https://ramscod.ramsesbardettech.workers.dev" crossorigin>
   <title>Rams Cod AI — Premium Glass</title>
   
   
@@ -244,6 +251,10 @@ svg{display:block;flex:none}
 .skeleton{height:60px;border-radius:12px;background:linear-gradient(90deg,rgba(255,255,255,.4),rgba(255,255,255,.8),rgba(255,255,255,.4));background-size:200% 100%;animation:shimmer 1.4s infinite}
 @keyframes shimmer{to{background-position:-200% 0}}
 
+.install-app{width:100%;margin:10px 0 2px;padding:9px 12px;border-radius:12px;border:1px solid rgba(30,107,255,.18);background:rgba(30,107,255,.07);color:var(--blue);font-size:11.5px;font-weight:650;text-align:center}
+.install-app:hover{background:rgba(30,107,255,.12)}
+@media (max-width:640px){.install-app{font-size:11px;padding:8px 10px}}
+
 @media (max-width:1280px){
   .app{grid-template-columns:var(--rail) var(--sidebar) minmax(0,1fr)}
   .context{display:none}
@@ -382,6 +393,8 @@ svg{display:block;flex:none}
         <div class="side-label">Historique <span id="convCount" class="mini">0</span></div>
         <div id="convList" class="conv-list"><div class="empty-small">Vos conversations apparaîtront ici.</div></div>
       </div>
+
+      <button class="install-app" type="button" data-action="install" hidden>Installer l’application</button>
 
       <div class="side-footer">
         <div class="avatar">RC</div>
@@ -1103,6 +1116,7 @@ saveJSON("cid", initial.cid);
 const store = createStore(initial);
 let composer = null;
 let controller = null;
+let installPrompt = null;
 
 function persist() {
   const s = store.get();
@@ -1272,6 +1286,20 @@ function newProject() {
   showToast(t("projectCreated", s.lang), "success");
 }
 
+async function installApp() {
+  const btn = $('[data-action="install"]');
+  if (installPrompt) {
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+    if (btn) btn.hidden = true;
+    return;
+  }
+  const ua = navigator.userAgent || "";
+  const ios = /iPad|iPhone|iPod/.test(ua);
+  showToast(ios ? "Sur iPhone : Partager, puis « Sur l’écran d’accueil »." : "Sur Android : menu du navigateur, puis « Installer l’application ».", "info", 6000);
+}
+
 function setLang(lang) {
   if (!LANGUAGES.some((l) => l.code === lang)) return;
   store.set({ lang });
@@ -1379,6 +1407,7 @@ const actions = {
   "new-project": newProject,
   "memory-allow": () => setMemory(true),
   "memory-deny": () => setMemory(false),
+  "install": installApp,
   "toggle-context": () => { const ctx = $("#context"); if (ctx) ctx.scrollIntoView({ behavior: "smooth" }); }
 };
 
@@ -1396,6 +1425,17 @@ function bind() {
   });
   window.addEventListener("online", render);
   window.addEventListener("offline", render);
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    installPrompt = event;
+    const btn = $('[data-action="install"]');
+    if (btn) btn.hidden = false;
+  });
+  window.addEventListener("appinstalled", () => {
+    installPrompt = null;
+    const btn = $('[data-action="install"]');
+    if (btn) btn.hidden = true;
+  });
   const input = $("#fileInput");
   if (input) input.addEventListener("change", handleFiles);
 }
@@ -1410,6 +1450,12 @@ function init() {
     onRemove: removeAttachment
   });
   bind();
+  const inst = $('[data-action="install"]');
+  const ua = navigator.userAgent || "";
+  if (inst && (/iPad|iPhone|iPod/.test(ua)) && !navigator.standalone) inst.hidden = false;
+  if ("serviceWorker" in navigator && !location.pathname.includes("/premium/")) {
+    window.addEventListener("load", () => navigator.serviceWorker.register(new URL("sw.js", location.href).href).catch(() => {}));
+  }
   render();
   if (!activeConversation(store.get())) setTimeout(() => composer.focus(), 80);
   else setTimeout(() => { const messages = $("#messages"); if (messages) messages.scrollTop = messages.scrollHeight; }, 80);
