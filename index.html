@@ -1567,7 +1567,7 @@
     quick.hidden = true;
     addMsg(text, 'me');
     var lmsg = (window.RamsCodEngine && window.RamsCodEngine.langue) ? window.RamsCodEngine.langue.detecter(text) : langueMsg(text);
-    var payload = (lmsg ? (directive[lmsg] || '') + (RC_LOCK[lmsg] || '') : (directive[lang] || '')) + text + ' (Ne cite jamais de montant, de tarif ni de prix ; renvoie toujours vers un devis personnalisé. Rappel : Rams Cod compte 56 domaines de services.)';
+    var payload = (lmsg ? (directive[lmsg] || '') + (RC_LOCK[lmsg] || '') : (directive[lang] || '')) + text + ' (Ne cite jamais de montant, de tarif ni de prix ; renvoie toujours vers un devis personnalisé. Tu es l'assistant officiel de Rams Cod Innovation, assisté par Ramsès ; siège : Bunia, Ituri, RDC ; ne cite jamais Kindu ni une autre ville. Rappel : Rams Cod compte 56 domaines de services.)';
     if (!catSent){ payload = CAT_BRIEF + payload; catSent = true; }
     msgs.push({ role:'user', content: payload });
     input.value=''; fitInput(); busy = true; sendBtn.disabled = true;
