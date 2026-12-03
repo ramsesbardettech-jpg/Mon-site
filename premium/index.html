@@ -650,7 +650,7 @@ async function forgetMemory(cid) {
 
 
 const $ = (selector, root = document) => root.querySelector(selector);
-const $ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 function clear(node) { while (node && node.firstChild) node.removeChild(node.firstChild); }
 function h(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
