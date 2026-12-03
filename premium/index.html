@@ -621,7 +621,7 @@ function buildChatPayload({ messages, cid, memoire }) {
     .map((m) => ({ role: m.role, content: String(m.content).slice(0, 6000) }));
   return { messages: clean, cid: String(cid || ""), memoire: Boolean(memoire) };
 }
-export async function sendChat({ messages, cid, memoire, signal }) {
+async function sendChat({ messages, cid, memoire, signal }) {
   const payload = buildChatPayload({ messages, cid, memoire });
   let response;
   try {
@@ -637,7 +637,7 @@ export async function sendChat({ messages, cid, memoire, signal }) {
   if (!data.reply) throw new ApiError("Réponse vide du serveur", response.status, "empty");
   return { reply: String(data.reply), engine: data.moteur || "auto" };
 }
-export async function forgetMemory(cid) {
+async function forgetMemory(cid) {
   let response;
   try {
     response = await fetch(API_BASE, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "oubli", cid: String(cid || "") }) });
@@ -694,7 +694,7 @@ function relativeLabel(ts, lang = "fr", today = "Aujourd'hui", yesterday = "Hier
   if (date.toDateString() === y.toDateString()) return yesterday;
   return date.toLocaleDateString(lang === "en" ? "en-GB" : "fr-FR", { day: "2-digit", month: "short" });
 }
-export async function copyText(text) {
+async function copyText(text) {
   try { await navigator.clipboard.writeText(String(text || "")); return true; } catch { return false; }
 }
 
