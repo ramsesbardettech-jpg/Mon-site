@@ -574,7 +574,7 @@
   #fab{position:fixed;right:16px;bottom:82px;width:56px;height:56px;border-radius:50%;border:0;background:linear-gradient(135deg,#0878F9,#22D943);box-shadow:0 10px 28px rgba(8,120,249,.38);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:70}
   #fab svg{width:26px;height:26px;fill:none;stroke:#04121F;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .src{font-size:10.5px;color:#7FA3C8;margin:5px 2px 0;line-height:1.35}
-  @media(min-width:900px){#fab{bottom:22px;right:24px}}
+  @media(min-width:900px){#fab{bottom:96px;right:24px}}
 </style>
 <script src="catalogue_worker.js" defer></script>
 </head>
@@ -1598,7 +1598,7 @@
     quick.hidden = true;
     addMsg(text, 'me');
     var lmsg = (window.RamsCodEngine && window.RamsCodEngine.langue) ? window.RamsCodEngine.langue.detecter(text) : langueMsg(text);
-    var payload = (lmsg ? (directive[lmsg] || '') + (RC_LOCK[lmsg] || '') : (directive[lang] || '')) + text + ' (Ne cite jamais de montant, de tarif ni de prix ; renvoie toujours vers un devis personnalisé. Tu es l\'assistant officiel de Rams Cod Innovation, assisté par Ramsès ; siège : Bunia, Ituri, RDC ; ne cite jamais Kindu ni une autre ville. Rappel : Rams Cod compte 56 domaines de services.)';
+    var payload = (lmsg ? (directive[lmsg] || '') + (RC_LOCK[lmsg] || '') : (directive[lang] || '')) + text + ' (Ne cite jamais de montant, de tarif ni de prix ; renvoie toujours vers un devis personnalisé. Tu es l\'assistant officiel de Rams Cod Innovation, assisté par Ramsès ; siège : Bunia, Ituri, RDC ; ne cite jamais Kindu ni une autre ville. Si la question porte sur un logiciel précis, réponds d\'abord clairement oui ou non, puis renvoie au devis pour la licence. Rappel : Rams Cod compte 56 domaines de services.)';
     var gnd = rcGround(text); if (gnd.txt) payload = gnd.txt + '\n' + payload;
     if (!catSent){ payload = CAT_BRIEF + payload; catSent = true; }
     msgs.push({ role:'user', content: payload });
