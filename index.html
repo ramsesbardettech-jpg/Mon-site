@@ -364,22 +364,22 @@ svg{display:block;flex:none}
   </svg>
 
   <div class="app" id="app">
-    <aside class="rail glass-soft" aria-label="Navigation principale">
+    <aside class="rail glass-soft" aria-label="Navigation principale" data-i18n-aria-label="navMain">
       <div class="brand-mark" aria-label="Rams Cod Innovation">RC</div>
       <nav class="rail-nav">
-        <button class="rail-btn active" type="button" data-action="focus-chat" aria-label="Conversation" title="Conversation"><svg class="icon"><use href="#i-chat"></use></svg></button>
-        <button class="rail-btn" type="button" data-action="open-projects" aria-label="Projets" title="Projets"><svg class="icon"><use href="#i-folder"></use></svg></button>
-        <button class="rail-btn" type="button" data-action="open-documents" aria-label="Documents" title="Documents"><svg class="icon"><use href="#i-doc"></use></svg></button>
-        <button class="rail-btn" type="button" data-action="open-settings" aria-label="Réglages" title="Réglages"><svg class="icon"><use href="#i-settings"></use></svg></button>
+        <button class="rail-btn active" type="button" data-action="focus-chat" aria-label="Conversation" data-i18n-aria-label="conversation" title="Conversation"><svg class="icon"><use href="#i-chat"></use></svg></button>
+        <button class="rail-btn" type="button" data-action="open-projects" aria-label="Projets" data-i18n-aria-label="projects" title="Projets"><svg class="icon"><use href="#i-folder"></use></svg></button>
+        <button class="rail-btn" type="button" data-action="open-documents" aria-label="Documents" data-i18n-aria-label="documents" title="Documents"><svg class="icon"><use href="#i-doc"></use></svg></button>
+        <button class="rail-btn" type="button" data-action="open-settings" aria-label="Réglages" data-i18n-aria-label="settings" title="Réglages"><svg class="icon"><use href="#i-settings"></use></svg></button>
       </nav>
       <div class="rail-spacer"></div>
-      <div class="avatar" title="Rams Cod Innovation" aria-label="Profil">RC</div>
+      <div class="avatar" title="Rams Cod Innovation" aria-label="Profil" data-i18n-aria-label="profile">RC</div>
     </aside>
 
-    <aside class="sidebar glass" id="sidebar" aria-label="Conversations et projets">
+    <aside class="sidebar glass" id="sidebar" aria-label="Conversations et projets" data-i18n-aria-label="conversationsProjects">
       <div class="sidebar-head">
         <div class="brand-text"><strong>Rams Cod Innovation</strong><span>Premium Glass</span></div>
-        <button class="icon-btn" type="button" data-action="close-sidebar" aria-label="Fermer le panneau"><svg class="icon"><use href="#i-close"></use></svg></button>
+        <button class="icon-btn" type="button" data-action="close-sidebar" aria-label="Fermer le panneau" data-i18n-aria-label="closePanel"><svg class="icon"><use href="#i-close"></use></svg></button>
       </div>
       <button class="new-chat" type="button" data-action="new-chat"><svg class="icon"><use href="#i-plus"></use></svg><span data-i18n="newChat">Nouvelle conversation</span></button>
       <button class="search-trigger" type="button" data-action="open-search"><svg class="icon"><use href="#i-search"></use></svg><span data-i18n="search">Rechercher</span><kbd>Ctrl K</kbd></button>
@@ -406,24 +406,24 @@ svg{display:block;flex:none}
       <div class="side-footer">
         <div class="avatar">RC</div>
         <div class="who"><strong>Rams Cod Innovation</strong><span>Bunia · Ituri · RDC</span></div>
-        <button class="icon-btn" type="button" data-action="open-settings" aria-label="Réglages"><svg class="icon"><use href="#i-settings"></use></svg></button>
+        <button class="icon-btn" type="button" data-action="open-settings" aria-label="Réglages" data-i18n-aria-label="settings"><svg class="icon"><use href="#i-settings"></use></svg></button>
       </div>
     </aside>
 
     <main class="main">
       <header class="topbar glass">
-        <button class="icon-btn menu-btn" type="button" data-action="toggle-sidebar" aria-label="Ouvrir le menu"><svg class="icon"><use href="#i-menu"></use></svg></button>
+        <button class="icon-btn menu-btn" type="button" data-action="toggle-sidebar" aria-label="Ouvrir le menu" data-i18n-aria-label="openMenu"><svg class="icon"><use href="#i-menu"></use></svg></button>
         <div class="crumb"><div><div class="title" id="crumbTitle">Nouvelle conversation</div><div class="sub" id="crumbSub">Rams Cod Innovation · Bunia, Ituri, RDC</div></div></div>
         <div class="top-actions">
           <span class="status-pill"><span class="status-dot"></span><span id="netLabel">En ligne</span></span>
           <span class="pill blue" id="modelChip"><svg class="icon" style="width:14px;height:14px"><use href="#i-spark"></use></svg><span data-i18n="auto">Auto · serveur</span></span>
-          <button class="icon-btn" type="button" data-action="open-search" aria-label="Rechercher"><svg class="icon"><use href="#i-search"></use></svg></button>
-          <button class="icon-btn context-toggle" type="button" data-action="toggle-context" aria-label="Panneau contexte"><svg class="icon"><use href="#i-spark"></use></svg></button>
-          <button class="btn btn-primary btn-sm" type="button" data-action="new-chat" aria-label="Nouvelle conversation"><svg class="icon" style="width:15px;height:15px"><use href="#i-plus"></use></svg><span data-i18n="newShort">Nouveau</span></button>
+          <button class="icon-btn" type="button" data-action="open-search" aria-label="Rechercher" data-i18n-aria-label="search" data-i18n-aria-label="search"><svg class="icon"><use href="#i-search"></use></svg></button>
+          <button class="icon-btn context-toggle" type="button" data-action="toggle-context" aria-label="Panneau contexte" data-i18n-aria-label="contextPanel"><svg class="icon"><use href="#i-spark"></use></svg></button>
+          <button class="btn btn-primary btn-sm" type="button" data-action="new-chat" aria-label="Nouvelle conversation" data-i18n-aria-label="newChat"><svg class="icon" style="width:15px;height:15px"><use href="#i-plus"></use></svg><span data-i18n="newShort">Nouveau</span></button>
         </div>
       </header>
 
-      <section class="chat glass" aria-label="Conversation">
+      <section class="chat glass" aria-label="Conversation" data-i18n-aria-label="conversation">
         <div id="messages" class="messages scroll" aria-live="polite"></div>
       </section>
 
@@ -436,10 +436,10 @@ svg{display:block;flex:none}
       </div>
     </main>
 
-    <aside class="context glass" id="context" aria-label="Contexte et réglages"></aside>
+    <aside class="context glass" id="context" aria-label="Contexte et réglages" data-i18n-aria-label="contextSettings"></aside>
   </div>
 
-  <nav class="mobile-nav glass" aria-label="Navigation mobile">
+  <nav class="mobile-nav glass" aria-label="Navigation mobile" data-i18n-aria-label="mobileNav">
     <button type="button" class="active" data-action="focus-chat"><svg class="icon"><use href="#i-chat"></use></svg><span data-i18n="chatShort">Chat</span></button>
     <button type="button" data-action="open-projects"><svg class="icon"><use href="#i-folder"></use></svg><span data-i18n="projects">Projets</span></button>
     <button type="button" data-action="new-chat"><svg class="icon"><use href="#i-plus"></use></svg><span data-i18n="newShort">Nouveau</span></button>
@@ -449,7 +449,7 @@ svg{display:block;flex:none}
 
   <div class="overlay" id="searchOverlay" hidden>
     <div class="search-panel glass">
-      <div class="search-head"><svg class="icon"><use href="#i-search"></use></svg><input id="searchInput" type="search" placeholder="Rechercher dans vos conversations…" data-i18n-placeholder="searchPlaceholder" autocomplete="off" aria-label="Rechercher" data-i18n-aria-label="search"><button class="icon-btn" type="button" data-action="close-search" aria-label="Fermer" data-i18n-aria-label="close"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+      <div class="search-head"><svg class="icon"><use href="#i-search"></use></svg><input id="searchInput" type="search" placeholder="Rechercher dans vos conversations…" data-i18n-placeholder="searchPlaceholder" autocomplete="off" aria-label="Rechercher" data-i18n-aria-label="search" data-i18n-aria-label="search" data-i18n-aria-label="search" data-i18n-aria-label="search"><button class="icon-btn" type="button" data-action="close-search" aria-label="Fermer" data-i18n-aria-label="close" data-i18n-aria-label="close"><svg class="icon"><use href="#i-close"></use></svg></button></div>
       <div id="searchResults" class="search-results scroll"></div>
     </div>
   </div>
@@ -536,6 +536,13 @@ function uid(prefix = "id") {
 
 
 const fr = {
+  navMain: "Navigation principale",
+  conversationsProjects: "Conversations et projets",
+  closePanel: "Fermer le panneau",
+  openMenu: "Ouvrir le menu",
+  contextPanel: "Panneau contexte",
+  contextSettings: "Contexte et réglages",
+  mobileNav: "Navigation mobile",
   brand: "Rams Cod Innovation", tagline: "Premium Glass", newChat: "Nouvelle conversation", search: "Rechercher", space: "Espace",
   projects: "Projets", projectNew: "+ Nouveau", history: "Historique", noProjects: "Aucun projet local.", noDocuments: "Aucun document local.",
   noConversations: "Vos conversations apparaîtront ici.", assistant: "Assistant officiel", conversation: "Conversation", chatShort: "Chat", newShort: "Nouveau", installApp: "Installer l’application", localOnly: "Local · non synchronisé",
@@ -562,6 +569,13 @@ const fr = {
 };
 
 const en = {
+  navMain: "Main navigation",
+  conversationsProjects: "Conversations and projects",
+  closePanel: "Close panel",
+  openMenu: "Open menu",
+  contextPanel: "Context panel",
+  contextSettings: "Context and settings",
+  mobileNav: "Mobile navigation",
   ...fr, newChat: "New conversation", search: "Search", space: "Workspace", projects: "Projects", projectNew: "+ New", history: "History",
   noProjects: "No local project yet.", noDocuments: "No local document yet.", noConversations: "Your conversations will appear here.", assistant: "Official assistant", conversation: "Conversation", chatShort: "Chat", newShort: "New", installApp: "Install app",
   localOnly: "Local · not synced", documents: "Documents", docLocal: "Local preview", welcomeEyebrow: "Rams Cod Innovation · Bunia, Ituri, DRC",
@@ -585,6 +599,13 @@ const en = {
 };
 
 const sw = {
+  navMain: "Urambazaji mkuu",
+  conversationsProjects: "Mazungumzo na miradi",
+  closePanel: "Funga paneli",
+  openMenu: "Fungua menyu",
+  contextPanel: "Paneli ya muktadha",
+  contextSettings: "Muktadha na mipangilio",
+  mobileNav: "Urambazaji wa simu",
   ...fr, newChat: "Mazungumzo mapya", search: "Tafuta", space: "Nafasi", projects: "Miradi", projectNew: "+ Mpya", history: "Historia",
   noProjects: "Hakuna mradi wa ndani.", noDocuments: "Hakuna hati ya ndani.", noConversations: "Mazungumzo yako yataonekana hapa.", assistant: "Msaidizi rasmi", conversation: "Mazungumzo", chatShort: "Gumzo", newShort: "Mpya", installApp: "Sakinisha programu",
   localOnly: "Ndani · haijasawazishwa", documents: "Nyaraka", docLocal: "Onyesho la ndani", welcomeEyebrow: "Rams Cod Innovation · Bunia, Ituri, DRC",
@@ -608,6 +629,13 @@ const sw = {
 };
 
 const ln = {
+  navMain: "Bokambi monene",
+  conversationsProjects: "Masolo mpe misala",
+  closePanel: "Kanga panel",
+  openMenu: "Fungola menu",
+  contextPanel: "Panel ya contexte",
+  contextSettings: "Contexte mpe mbongisa",
+  mobileNav: "Bokambi ya telefone",
   ...fr, newChat: "Masolo ya sika", search: "Luka", space: "Esika", projects: "Misala", projectNew: "+ ya sika", history: "Historique",
   noProjects: "Misala ya mboka ezali te.", noDocuments: "Mokanda ya mboka ezali te.", noConversations: "Masolo na yo ekobimisama awa.", assistant: "Mosungi ya mboka", conversation: "Masolo", chatShort: "Masolo", newShort: "Ya sika", installApp: "Kofungola aplikasi",
   localOnly: "Ya mboka · ebongisami te", documents: "Mikanda", docLocal: "Komona ya mboka", welcomeEyebrow: "Rams Cod Innovation · Bunia, Ituri, RDC",
