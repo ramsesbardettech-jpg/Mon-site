@@ -926,16 +926,16 @@
     try { if (localStorage.getItem("rc_mem") !== null) return; } catch(e){ return; }
     var bar = document.createElement("div");
     bar.id = "memBar"; document.body.classList.add("rc-consent-open");
-    bar.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:9999;background:#0B1020;color:#E8EEF9;border:1px solid #1E2A44;border-radius:14px;padding:12px 14px;font:14px/1.35 system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.35)";
+    bar.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:9999;background:#0B1020;color:#E8EEF9;border:1px solid #1E2A44;border-radius:14px;padding:9px 12px;font:12.5px/1.3 system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.35)";
     var tx = document.createElement("div");
-    tx.style.marginBottom = "8px";
-    tx.textContent = "Pour vous retrouver lors de votre prochaine visite, cet assistant peut garder un bref résumé de vos échanges sur cet appareil. Aucun mot de passe, aucun paiement. Vous pouvez refuser.";
+    tx.style.marginBottom = "6px";
+    tx.textContent = "Mémoriser vos échanges sur cet appareil ? Aucun mot de passe, aucun paiement.";
     var ok = document.createElement("button");
     ok.type = "button"; ok.textContent = "Autoriser";
-    ok.style.cssText = "margin-right:8px;padding:8px 14px;border-radius:10px;border:0;background:#1E6BFF;color:#fff;font-weight:600";
+    ok.style.cssText = "margin-right:8px;padding:7px 12px;border-radius:10px;border:0;background:#1E6BFF;color:#fff;font-weight:600";
     var no = document.createElement("button");
     no.type = "button"; no.textContent = "Non merci";
-    no.style.cssText = "padding:8px 14px;border-radius:10px;border:1px solid #33415C;background:transparent;color:#C7D2E5";
+    no.style.cssText = "padding:7px 12px;border-radius:10px;border:1px solid #33415C;background:transparent;color:#C7D2E5";
     function close(v){ try { localStorage.setItem("rc_mem", v); } catch(e){} MEMO = (v === "1"); if (bar.parentNode) bar.parentNode.removeChild(bar); document.body.classList.remove("rc-consent-open"); }
     ok.addEventListener("click", function(){ close("1"); });
     no.addEventListener("click", function(){ close("0"); });
