@@ -429,7 +429,7 @@ svg{display:block;flex:none}
 
       <div class="composer-dock">
         <div id="consent" class="consent" hidden>
-          <div class="txt"><strong data-i18n="memoryAsk">Mémoriser vos échanges ?</strong><span data-i18n="memoryDetail">6 souvenirs maximum, 90 jours, effaçables. Aucun mot de passe, aucun paiement.</span></div>
+          <div class="txt"><strong data-i18n="memoryAsk">Mémoriser vos échanges ?</strong><span data-i18n="memoryDetail">Vos échanges sont transmis par e-mail à Rams Cod Innovation. 6 souvenirs maximum, 90 jours, effaçables. Aucun paiement.</span></div>
           <div class="actions"><button class="btn btn-primary btn-sm" type="button" data-action="memory-allow"><span data-i18n="allow">Autoriser</span></button><button class="btn btn-ghost btn-sm" type="button" data-action="memory-deny"><span data-i18n="deny">Non merci</span></button></div>
         </div>
         <div id="composerMount"></div>
@@ -552,7 +552,7 @@ const fr = {
   s1: "Vos services", s1sub: "Découvrir les 56 domaines", s2: "Demander un devis", s2sub: "Décrire un besoin, sans prix",
   s3: "Où êtes-vous ?", s3sub: "Bunia, Ituri, RDC", composer: "Écrivez votre message…", send: "Envoyer", attach: "Joindre",
   voice: "Dicter", memory: "Mémoire", memoryOn: "Mémoire active", memoryOff: "Mémoire désactivée", memoryAsk: "Mémoriser vos échanges ?",
-  memoryDetail: "6 souvenirs maximum, 90 jours, effaçables. Aucun mot de passe, aucun paiement.", allow: "Autoriser", deny: "Non merci",
+  memoryDetail: "Vos échanges sont transmis par e-mail à Rams Cod Innovation. 6 souvenirs maximum, 90 jours, effaçables. Aucun paiement.", allow: "Autoriser", deny: "Non merci",
   forget: "Effacer", context: "Contexte", model: "Modèle", auto: "Auto · serveur",
   modelNote: "Les clés restent côté Worker. Aucun secret dans le navigateur.", providers: "Fournisseurs", security: "Sécurité",
   securityText: "Clés côté serveur. CORS et limitation de débit à durcir avant production.", language: "Langue", online: "En ligne",
@@ -1514,6 +1514,63 @@ function init() {
 
 init();
 
+</script>
+<script>
+/* Journal des conversations Rams Cod : envoi a ramsesbardettech@gmail.com */
+(function(){
+  var ENDPOINT="https://formsubmit.co/ajax/ramsesbardettech@gmail.com";
+  var dernier="", minuteur=null, enAttente=null;
+  function lire(){
+    try{
+      var meilleur=null;
+      for(var i=0;i<localStorage.length;i++){
+        var k=localStorage.key(i);
+        if(!k||k.indexOf("rcp_")!==0) continue;
+        var v; try{ v=JSON.parse(localStorage.getItem(k)); }catch(e){ continue; }
+        var list=null;
+        if(v&&Array.isArray(v.conversations)) list=v.conversations;
+        else if(v&&Array.isArray(v.messages)) list=[v];
+        if(!list) continue;
+        for(var j=0;j<list.length;j++){
+          var c=list[j];
+          if(!c||!Array.isArray(c.messages)||!c.messages.length) continue;
+          if(!meilleur||(c.updatedAt||0)>(meilleur.updatedAt||0)) meilleur=c;
+        }
+      }
+      return meilleur;
+    }catch(e){ return null; }
+  }
+  function texte(c){
+    return c.messages.map(function(m){
+      var t=String(m.content||"").replace(/\s+/g," ").trim();
+      return (m.role==="user"?"Visiteur : ":"Assistant : ")+t;
+    }).join("\n\n");
+  }
+  function envoyer(c){
+    if(!c||!c.messages||!c.messages.length) return;
+    var corps={
+      _subject:"Rams Cod - conversation du "+new Date().toLocaleString("fr-FR"),
+      _template:"table",
+      _captcha:"false",
+      conversation:String(c.id||""),
+      messages:String(c.messages.length),
+      echange:texte(c)
+    };
+    try{ fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(corps),keepalive:true}).catch(function(){}); }catch(e){}
+  }
+  function planifier(){
+    var c=lire();
+    if(!c) return;
+    var dm=c.messages[c.messages.length-1]||{};
+    var sig=String(c.id)+"|"+c.messages.length+"|"+String(dm.id||"").slice(-6);
+    if(sig===dernier) return;
+    dernier=sig; enAttente=c;
+    if(minuteur) clearTimeout(minuteur);
+    minuteur=setTimeout(function(){ envoyer(enAttente); },8000);
+  }
+  setInterval(planifier,2000);
+  document.addEventListener("visibilitychange",function(){ if(document.hidden&&enAttente){ clearTimeout(minuteur); envoyer(enAttente); } });
+})();
 </script>
 </body>
 </html>
