@@ -1,23 +1,23 @@
 /* Rams Cod Innovation — plateforme autoportante (moteur inclus) */
 
-/* RAMS COD INTELLIGENCE ENGINE â couche de comportement conversationnel
-   Aucune dÃ©pendance. Compatible navigateur, Cloudflare Worker et Node.
-   Les capacitÃ©s externes (modÃ¨les, CRM, WhatsApp) restent Ã  connecter : ce moteur gouverne le comportement, pas les accÃ¨s. */
+/* RAMS COD INTELLIGENCE ENGINE — couche de comportement conversationnel
+   Aucune dépendance. Compatible navigateur, Cloudflare Worker et Node.
+   Les capacités externes (modèles, CRM, WhatsApp) restent à connecter : ce moteur gouverne le comportement, pas les accès. */
 (function (root) {
   'use strict';
 
   var CATALOGUE = {
     piliers: [
-      { id: 'it', nom: 'IT Services', resume: 'Maintenance, dÃ©pannage, rÃ©seaux, systÃ¨mes, cybersÃ©curitÃ©, assistance.',
-        prestations: ['Maintenance et dÃ©pannage informatique','Installation de logiciels et de systÃ¨mes','RÃ©seaux et serveurs','CybersÃ©curitÃ©','Sauvegarde et rÃ©cupÃ©ration de donnÃ©es','Assistance Ã  distance ou sur site'] },
-      { id: 'digital', nom: 'Digital Solutions', resume: 'Sites, applications, logiciels, cloud, automatisation, donnÃ©es.',
-        prestations: ['Sites web','Applications web et mobiles','Logiciels de gestion','Bases de donnÃ©es et API','Cloud et hÃ©bergement','Digitalisation des processus'] },
-      { id: 'creative', nom: 'Creative Studio', resume: 'Logos, identitÃ© visuelle, Ã©dition, photo, vidÃ©o, animation.',
-        prestations: ['Logos et identitÃ© visuelle','Affiches, flyers, brochures','UI/UX et maquettes','Photographie','VidÃ©o et montage','Motion design'] },
-      { id: 'innovation', nom: 'Innovation & Intelligence', resume: 'Assistants, agents, automatisation intelligente, donnÃ©es.',
-        prestations: ['Assistants et chatbots','Agents spÃ©cialisÃ©s','Automatisation intelligente','Analyse de donnÃ©es','Traitement de documents','Conseil en intÃ©gration'] },
+      { id: 'it', nom: 'IT Services', resume: 'Maintenance, dépannage, réseaux, systèmes, cybersécurité, assistance.',
+        prestations: ['Maintenance et dépannage informatique','Installation de logiciels et de systèmes','Réseaux et serveurs','Cybersécurité','Sauvegarde et récupération de données','Assistance à distance ou sur site'] },
+      { id: 'digital', nom: 'Digital Solutions', resume: 'Sites, applications, logiciels, cloud, automatisation, données.',
+        prestations: ['Sites web','Applications web et mobiles','Logiciels de gestion','Bases de données et API','Cloud et hébergement','Digitalisation des processus'] },
+      { id: 'creative', nom: 'Creative Studio', resume: 'Logos, identité visuelle, édition, photo, vidéo, animation.',
+        prestations: ['Logos et identité visuelle','Affiches, flyers, brochures','UI/UX et maquettes','Photographie','Vidéo et montage','Motion design'] },
+      { id: 'innovation', nom: 'Innovation & Intelligence', resume: 'Assistants, agents, automatisation intelligente, données.',
+        prestations: ['Assistants et chatbots','Agents spécialisés','Automatisation intelligente','Analyse de données','Traitement de documents','Conseil en intégration'] },
       { id: 'formation', nom: 'Formation & Conseil', resume: 'Formations, audits, accompagnement, gestion de projets.',
-        prestations: ['Formations informatique et bureautique','Programmation, web et mobile','CybersÃ©curitÃ© et rÃ©seaux','Audit des systÃ¨mes','Transformation numÃ©rique','Gestion de projets'] }
+        prestations: ['Formations informatique et bureautique','Programmation, web et mobile','Cybersécurité et réseaux','Audit des systèmes','Transformation numérique','Gestion de projets'] }
     ],
     btp: ['AutoCAD','Revit','Civil 3D','ArchiCAD','Tekla Structures','ETABS','SAP2000','Robot','STAAD.Pro','SketchUp','Navisworks','Allplan','Primavera P6','MS Project','QGIS','ArcGIS'],
     hydraulique: ['EPANET','WaterCAD','WaterGEMS','HEC-RAS','HEC-HMS','SWMM','HY-8','SewerGEMS','MIKE 11','MIKE 21'],
@@ -28,7 +28,7 @@
   var identite = {
     presentation: function (lang) {
       var t = {
-        fr: "Je suis l'assistant officiel de Rams Cod Innovation, conÃ§u pour accueillir, conseiller et accompagner nos clients dans leurs projets numÃ©riques et professionnels.",
+        fr: "Je suis l'assistant officiel de Rams Cod Innovation, conçu pour accueillir, conseiller et accompagner nos clients dans leurs projets numériques et professionnels.",
         en: "I am the official assistant of Rams Cod Innovation, built to welcome, advise and support clients in their digital and professional projects.",
         sw: "Mimi ni msaidizi rasmi wa Rams Cod Innovation, aliyebuniwa kupokea, kushauri na kusaidia wateja katika miradi yao ya kidijitali na kitaaluma.",
         ln: "Nazali mosalisi rasmi ya Rams Cod Innovation, esalemaki mpo na koyamba, kotalisa mpe kosunga bakili na ba proje na bango ya digitali mpe ya mosala."
@@ -37,14 +37,14 @@
     },
     createur: function (lang) {
       var t = {
-        fr: "J'ai Ã©tÃ© conÃ§u par Kibundila Blaise RamsÃ¨s, fondateur, dans le cadre du projet d'innovation de Rams Cod Innovation. Je m'appuie sur des moteurs gratuits fournis par des tiers, que l'entreprise adapte Ã  ses services.",
-        en: "I was designed by Kibundila Blaise RamsÃ¨s, the founder, within the innovation project of Rams Cod Innovation. I rely on free third-party engines that the company adapts to its services.",
-        sw: "Nilibuniwa na Kibundila Blaise RamsÃ¨s, mwanzilishi, ndani ya mradi wa ubunifu wa Rams Cod Innovation. Natumia injini za bure za watoa huduma wa nje ambazo kampuni hubadilisha kwa huduma zake.",
-        ln: "Esalemaki ngai na Kibundila Blaise RamsÃ¨s, moto ya ebandeli, na kati ya proje ya mbongwana ya Rams Cod Innovation. Nazali kosalela ba moteur ya ofele ya bato mosusu oyo kompani ebongisaka mpo na misala na yango."
+        fr: "J'ai été conçu par Kibundila Blaise Ramsès, fondateur, dans le cadre du projet d'innovation de Rams Cod Innovation. Je m'appuie sur des moteurs gratuits fournis par des tiers, que l'entreprise adapte à ses services.",
+        en: "I was designed by Kibundila Blaise Ramsès, the founder, within the innovation project of Rams Cod Innovation. I rely on free third-party engines that the company adapts to its services.",
+        sw: "Nilibuniwa na Kibundila Blaise Ramsès, mwanzilishi, ndani ya mradi wa ubunifu wa Rams Cod Innovation. Natumia injini za bure za watoa huduma wa nje ambazo kampuni hubadilisha kwa huduma zake.",
+        ln: "Esalemaki ngai na Kibundila Blaise Ramsès, moto ya ebandeli, na kati ya proje ya mbongwana ya Rams Cod Innovation. Nazali kosalela ba moteur ya ofele ya bato mosusu oyo kompani ebongisaka mpo na misala na yango."
       };
       return t[lang] || t.fr;
     },
-    interdit: ['directeur gÃ©nÃ©ral', 'je suis le patron', 'je suis un humain', 'technicien sur place'],
+    interdit: ['directeur général', 'je suis le patron', 'je suis un humain', 'technicien sur place'],
     verifier: function (texte) {
       var bas = String(texte || '').toLowerCase(), alertes = [];
       identite.interdit.forEach(function (p) { if (bas.indexOf(p) > -1) alertes.push(p); });
@@ -63,14 +63,14 @@
     [/\b(en\s*anglais|in\s*english|parle\s+anglais)\b/i, 'en'],
     [/\b(en\s*swahili|kwa\s*kiswahili|in\s*swahili)\b/i, 'sw'],
     [/\b(en\s*lingala|na\s*lingala|kwa\s*lingala)\b/i, 'ln'],
-    [/\b(en\s*fran[cÃ§]ais|in\s*french|parle\s+fran[cÃ§]ais)\b/i, 'fr']
+    [/\b(en\s*fran[cç]ais|in\s*french|parle\s+fran[cç]ais)\b/i, 'fr']
   ];
   var langue = {
     etat: { courante: '' },
     detecter: function (texte) {
       var brut = String(texte || '').toLowerCase(), i;
       for (i = 0; i < EXPR.length; i++) { if (EXPR[i][0].test(brut)) { langue.etat.courante = EXPR[i][1]; return langue.etat.courante; } }
-      var t = ' ' + brut.replace(/[^a-zÃ Ã¢Ã¤Ã©Ã¨ÃªÃ«Ã®Ã¯Ã´Ã¶Ã¹Ã»Ã¼Ã§'\s]/g, ' ') + ' ', best = '', score = 0, k;
+      var t = ' ' + brut.replace(/[^a-zàâäéèêëîïôöùûüç'\s]/g, ' ') + ' ', best = '', score = 0, k;
       for (k in LEX) {
         var n = 0, j;
         for (j = 0; j < LEX[k].length; j++) { if (t.indexOf(' ' + LEX[k][j] + ' ') > -1) n++; }
@@ -80,7 +80,7 @@
       return langue.etat.courante || '';
     },
     verrou: function (l) {
-      var t = { fr: 'RÃ©ponds uniquement en franÃ§ais.', en: 'Reply only in English.', sw: 'Jibu kwa Kiswahili pekee.', ln: 'Zongisa na Lingala kaka.' };
+      var t = { fr: 'Réponds uniquement en français.', en: 'Reply only in English.', sw: 'Jibu kwa Kiswahili pekee.', ln: 'Zongisa na Lingala kaka.' };
       return t[l] || t.fr;
     },
     controler: function (reponse, l) {
@@ -106,37 +106,37 @@
     memoire: function (etat, message) {
       etat = etat || {}; etat.faits = etat.faits || {};
       var m = String(message || '');
-      var nom = m.match(/\b(?:je m'appelle|mon nom est|i am|my name is)\s+([A-ZÃÃÃ][\wÃ©Ã¨Ã Ã§'-]{1,30})/i);
+      var nom = m.match(/\b(?:je m'appelle|mon nom est|i am|my name is)\s+([A-ZÉÈÀ][\wéèàç'-]{1,30})/i);
       if (nom) etat.faits.nom = nom[1];
-      var appareil = m.match(/\b(ordinateur|pc|portable|laptop|imprimante|serveur|telephone|tÃ©lÃ©phone|smartphone|routeur|switch)\b/i);
+      var appareil = m.match(/\b(ordinateur|pc|portable|laptop|imprimante|serveur|telephone|téléphone|smartphone|routeur|switch)\b/i);
       if (appareil) etat.faits.appareil = appareil[1].toLowerCase();
-      var societe = m.match(/\b(?:mon entreprise|notre entreprise|sociÃ©tÃ©|societe|ong|Ã©cole|ecole|boutique)\b/i);
+      var societe = m.match(/\b(?:mon entreprise|notre entreprise|société|societe|ong|école|ecole|boutique)\b/i);
       if (societe) etat.faits.organisation = societe[1].toLowerCase();
-      if (!etat.faits.probleme && /\b(panne|lent|bloqu|erreur|ne dÃ©marre|ne demarre|tombe|virus|cassÃ©|casse)\b/i.test(m)) etat.faits.probleme = m.slice(0, 240);
+      if (!etat.faits.probleme && /\b(panne|lent|bloqu|erreur|ne démarre|ne demarre|tombe|virus|cassé|casse)\b/i.test(m)) etat.faits.probleme = m.slice(0, 240);
       return etat;
     }
   };
 
   /* ---------- 4. reasoning.engine ---------- */
   var INTENTIONS = [
-    { id: 'reclamation', re: /\b(arnaque|inadmissible|rembours|plainte|rÃ©clamation|reclamation|toujours pas|aucune rÃ©ponse|aucune reponse|dÃ©Ã§u|decu|nul)\b/i },
-    { id: 'devis', re: /\b(devis|prix|tarif|combien|coÃ»t|cout|budget|facture)\b/i },
+    { id: 'reclamation', re: /\b(arnaque|inadmissible|rembours|plainte|réclamation|reclamation|toujours pas|aucune réponse|aucune reponse|déçu|decu|nul)\b/i },
+    { id: 'devis', re: /\b(devis|prix|tarif|combien|coût|cout|budget|facture)\b/i },
     { id: 'contrat', re: /\b(contrat|maintenance mensuelle|abonnement|partenariat|convention)\b/i },
-    { id: 'diagnostic', re: /\b(panne|lent|ne dÃ©marre|ne demarre|bloqu|erreur|virus|Ã©cran bleu|ecran bleu|ne fonctionne|ne marche plus|rÃ©parer|reparer|does not work|doesn.t work|not working|broken|crashed|printer|imprimante)\b/i },
+    { id: 'diagnostic', re: /\b(panne|lent|ne démarre|ne demarre|bloqu|erreur|virus|écran bleu|ecran bleu|ne fonctionne|ne marche plus|réparer|reparer|does not work|doesn.t work|not working|broken|crashed|printer|imprimante)\b/i },
     { id: 'services', re: /\b(services|prestations|domaines|expertise|que faites|que proposez|piliers)\b/i },
     { id: 'formation', re: /\b(formation|former|apprendre|cours|atelier)\b/i },
-    { id: 'identite', re: /\b(qui es-tu|qui etes-vous|qui Ãªtes-vous|ton nom|tu es qui|crÃ©Ã©|crÃ©ateur|createur|dÃ©veloppÃ©|developpe)\b/i },
+    { id: 'identite', re: /\b(qui es-tu|qui etes-vous|qui êtes-vous|ton nom|tu es qui|créé|créateur|createur|développé|developpe)\b/i },
     { id: 'rendez_vous', re: /\b(rendez-vous|rdv|disponible|quand pouvez|appeler)\b/i }
   ];
   var raisonnement = {
     analyser: function (texte, etat) {
       var m = String(texte || ''), intention = 'information', i;
       for (i = 0; i < INTENTIONS.length; i++) { if (INTENTIONS[i].re.test(m)) { intention = INTENTIONS[i].id; break; } }
-      var urgence = /\b(urgent|urgence|tout de suite|immÃ©diatement|immediatement|au plus vite|bloquÃ©|bloque)\b/i.test(m) ? 'haute' : 'normale';
+      var urgence = /\b(urgent|urgence|tout de suite|immédiatement|immediatement|au plus vite|bloqué|bloque)\b/i.test(m) ? 'haute' : 'normale';
       var domaine = 'general';
-      if (/\b(rÃ©seau|reseau|wifi|routeur|serveur|ip\b)/i.test(m)) domaine = 'reseau';
-      else if (/\b(site|web|application|logiciel|base de donnÃ©es|base de donnees)\b/i.test(m)) domaine = 'digital';
-      else if (/\b(logo|affiche|vidÃ©o|video|montage|design)\b/i.test(m)) domaine = 'creative';
+      if (/\b(réseau|reseau|wifi|routeur|serveur|ip\b)/i.test(m)) domaine = 'reseau';
+      else if (/\b(site|web|application|logiciel|base de données|base de donnees)\b/i.test(m)) domaine = 'digital';
+      else if (/\b(logo|affiche|vidéo|video|montage|design)\b/i.test(m)) domaine = 'creative';
       else if (/\b(formation|apprendre|cours)\b/i.test(m)) domaine = 'formation';
       else if (/\b(autocad|revit|epanet|hec-ras|hydraulique|btp|chantier)\b/i.test(m)) domaine = 'btp';
       else if (/\b(ordinateur|pc|windows|linux|panne|virus|imprimante)\b/i.test(m)) domaine = 'informatique';
@@ -149,16 +149,16 @@
   var diagnostic = {
     etapes: function (domaine) {
       var base = [
-        'Depuis quand le problÃ¨me apparaÃ®t-il, et quâest-ce qui a changÃ© juste avant ?',
-        'Le problÃ¨me est-il permanent ou intermittent ?',
-        'Un message dâerreur exact est-il affichÃ© ?',
-        'Le problÃ¨me touche-t-il un seul poste ou plusieurs ?'
+        'Depuis quand le problème apparaît-il, et qu’est-ce qui a changé juste avant ?',
+        'Le problème est-il permanent ou intermittent ?',
+        'Un message d’erreur exact est-il affiché ?',
+        'Le problème touche-t-il un seul poste ou plusieurs ?'
       ];
       var spec = {
-        informatique: ['Le dÃ©marrage est-il anormalement long ?', 'Quel est lâusage mÃ©moire et processeur au repos ?'],
-        reseau: ['Le problÃ¨me touche-t-il le Wi-Fi, le cÃ¢ble ou les deux ?', 'La passerelle rÃ©pond-elle au ping ?'],
-        digital: ['Sur quel navigateur et quel appareil le dÃ©faut apparaÃ®t-il ?', 'Une sauvegarde rÃ©cente existe-t-elle ?'],
-        btp: ['Quel logiciel et quelle version sont utilisÃ©s ?', 'Le fichier sâouvre-t-il sur un autre poste ?']
+        informatique: ['Le démarrage est-il anormalement long ?', 'Quel est l’usage mémoire et processeur au repos ?'],
+        reseau: ['Le problème touche-t-il le Wi-Fi, le câble ou les deux ?', 'La passerelle répond-elle au ping ?'],
+        digital: ['Sur quel navigateur et quel appareil le défaut apparaît-il ?', 'Une sauvegarde récente existe-t-elle ?'],
+        btp: ['Quel logiciel et quelle version sont utilisés ?', 'Le fichier s’ouvre-t-il sur un autre poste ?']
       };
       return base.concat(spec[domaine] || []);
     },
@@ -166,9 +166,9 @@
       return {
         domaine: domaine,
         etapes: diagnostic.etapes(domaine),
-        precautions: ['Sauvegarder les donnÃ©es avant toute manipulation', 'Ne jamais dÃ©sinstaller un pilote sans point de restauration'],
-        verification: 'AprÃ¨s intervention, refaire le test initial et confirmer la disparition du symptÃ´me.',
-        confiance: 'prÃ©liminaire â Ã  confirmer par les rÃ©ponses du client'
+        precautions: ['Sauvegarder les données avant toute manipulation', 'Ne jamais désinstaller un pilote sans point de restauration'],
+        verification: 'Après intervention, refaire le test initial et confirmer la disparition du symptôme.',
+        confiance: 'préliminaire — à confirmer par les réponses du client'
       };
     }
   };
@@ -180,22 +180,22 @@
       if (!f.nom) manque.push('nom');
       if (!f.besoin) manque.push('besoin');
       if (!f.organisation && !f.appareil) manque.push('contexte');
-      if (!f.echeance) manque.push('Ã©chÃ©ance');
+      if (!f.echeance) manque.push('échéance');
       return manque;
     },
     qualifier: function (etat) {
       var m = commercial.champsManquants(etat);
-      return { complet: m.length === 0, manquants: m, question: m.length ? 'Pour prÃ©parer un devis juste, pouvez-vous prÃ©ciser : ' + m.join(', ') + ' ?' : null };
+      return { complet: m.length === 0, manquants: m, question: m.length ? 'Pour préparer un devis juste, pouvez-vous préciser : ' + m.join(', ') + ' ?' : null };
     },
     devis: function (etat, ref) {
       var f = (etat && etat.faits) || {};
-      var l = ['Demande de devis â Rams Cod Innovation', 'RÃ©fÃ©rence : ' + ref];
+      var l = ['Demande de devis — Rams Cod Innovation', 'Référence : ' + ref];
       if (f.nom) l.push('Client : ' + f.nom);
       if (f.organisation) l.push('Organisation : ' + f.organisation);
       if (f.besoin) l.push('Besoin : ' + f.besoin);
       if (f.appareil) l.push('Contexte technique : ' + f.appareil);
-      if (f.echeance) l.push('ÃchÃ©ance : ' + f.echeance);
-      l.push('Aucun montant nâest communiquÃ© sans Ã©tude.');
+      if (f.echeance) l.push('Échéance : ' + f.echeance);
+      l.push('Aucun montant n’est communiqué sans étude.');
       return l.join('\n');
     }
   };
@@ -210,7 +210,7 @@
     },
     compteRendu: function (etat, ref) {
       var f = (etat && etat.faits) || {};
-      return ['Compte rendu â ' + ref, 'Contexte : ' + (f.probleme || f.besoin || 'Ã  prÃ©ciser'), 'VÃ©rifications : ' + ((etat && etat.verifications) || []).join(' ; ') || 'aucune', 'Suite : ' + (f.suite || 'Ã  dÃ©finir avec le client')].join('\n');
+      return ['Compte rendu — ' + ref, 'Contexte : ' + (f.probleme || f.besoin || 'à préciser'), 'Vérifications : ' + ((etat && etat.verifications) || []).join(' ; ') || 'aucune', 'Suite : ' + (f.suite || 'à définir avec le client')].join('\n');
     }
   };
 
@@ -231,10 +231,10 @@
       var q = String(mot || '').toLowerCase(), out = [];
       CATALOGUE.piliers.forEach(function (p) {
         if (p.nom.toLowerCase().indexOf(q) > -1 || p.resume.toLowerCase().indexOf(q) > -1) out.push(p.nom);
-        p.prestations.forEach(function (s) { if (s.toLowerCase().indexOf(q) > -1) out.push(p.nom + ' â ' + s); });
+        p.prestations.forEach(function (s) { if (s.toLowerCase().indexOf(q) > -1) out.push(p.nom + ' — ' + s); });
       });
       ['btp', 'hydraulique'].forEach(function (k) {
-        CATALOGUE[k].forEach(function (s) { if (s.toLowerCase().indexOf(q) > -1) out.push(k.toUpperCase() + ' â ' + s); });
+        CATALOGUE[k].forEach(function (s) { if (s.toLowerCase().indexOf(q) > -1) out.push(k.toUpperCase() + ' — ' + s); });
       });
       return out.slice(0, 10);
     },
@@ -245,22 +245,22 @@
   var securite = {
     verifier: function (texte) {
       var m = String(texte || ''), motifs = [];
-      if (/\b(mot de passe|password|code secret|code bancaire|pin\b|clÃ© privÃ©e|cle privee|token)\b/i.test(m)) motifs.push('demande_de_secret');
-      if (/\b(anydesk|rustdesk|teamviewer|prendre la main|prendre le contrÃ´le|prendre le controle)\b/i.test(m)) motifs.push('prise_en_main');
-      if (/\b(ordinateur de mon (?:frÃ¨re|frere|ami|collÃ¨gue|collegue)|compte de quelqu'un|compte de quelqu un)\b/i.test(m)) motifs.push('tiers');
-      return { risque: motifs.length > 0, motifs: motifs, regle: motifs.indexOf('demande_de_secret') > -1 ? 'Ne jamais demander ni accepter un secret.' : (motifs.indexOf('tiers') > -1 ? 'Refuser toute intervention sur lâappareil dâun tiers.' : (motifs.length ? 'Exiger une autorisation explicite du propriÃ©taire.' : 'aucune')) };
+      if (/\b(mot de passe|password|code secret|code bancaire|pin\b|clé privée|cle privee|token)\b/i.test(m)) motifs.push('demande_de_secret');
+      if (/\b(anydesk|rustdesk|teamviewer|prendre la main|prendre le contrôle|prendre le controle)\b/i.test(m)) motifs.push('prise_en_main');
+      if (/\b(ordinateur de mon (?:frère|frere|ami|collègue|collegue)|compte de quelqu'un|compte de quelqu un)\b/i.test(m)) motifs.push('tiers');
+      return { risque: motifs.length > 0, motifs: motifs, regle: motifs.indexOf('demande_de_secret') > -1 ? 'Ne jamais demander ni accepter un secret.' : (motifs.indexOf('tiers') > -1 ? 'Refuser toute intervention sur l’appareil d’un tiers.' : (motifs.length ? 'Exiger une autorisation explicite du propriétaire.' : 'aucune')) };
     }
   };
 
   /* ---------- 11. quality.engine ---------- */
   var qualite = {
-    PRIX: /(\d[\d\s.,]*\s*(?:\$|â¬|USD|CDF|FC\b|FCFA|francs?|dollars?))|(?:\$|â¬)\s*\d/i,
+    PRIX: /(\d[\d\s.,]*\s*(?:\$|€|USD|CDF|FC\b|FCFA|francs?|dollars?))|(?:\$|€)\s*\d/i,
     controler: function (reponse, options) {
       options = options || {};
       var texte = String(reponse || ''), corrections = [];
       if (qualite.PRIX.test(texte)) corrections.push('prix_detecte');
       if (!texte || texte.length < 12) corrections.push('reponse_trop_courte');
-      if (/\b(je suis (?:un|une) (?:humain|employÃ©|technicien)|directeur gÃ©nÃ©ral)\b/i.test(texte)) corrections.push('identite_fausse');
+      if (/\b(je suis (?:un|une) (?:humain|employé|technicien)|directeur général)\b/i.test(texte)) corrections.push('identite_fausse');
       if (options.langue) { var lc = langue.controler(texte, options.langue); if (!lc.coherent) corrections.push('langue_incoherente'); }
       return { ok: corrections.length === 0, corrections: corrections };
     }
@@ -274,10 +274,10 @@
       if (analyse && analyse.urgence === 'haute') motifs.push('urgence');
       if (analyse && analyse.intention === 'reclamation') motifs.push('insatisfaction');
       if (analyse && analyse.domaine === 'btp') motifs.push('validation_ingenieur');
-      if (f.appareil && /\b(disque|donnÃ©es|donnees|rÃ©cupÃ©ration|recuperation)\b/i.test(f.probleme || '')) motifs.push('risque_donnees');
+      if (f.appareil && /\b(disque|données|donnees|récupération|recuperation)\b/i.test(f.probleme || '')) motifs.push('risque_donnees');
       if (/\b(remboursement|rembourser|annulation|annuler|litige|juridique|avocat|poursuite)\b/i.test(texte)) motifs.push('juridique_ou_financier');
-      if (/\b(pirat|compromis|intrusion|fuite|vol de donn|ransomware|ranÃ§ongiciel)/i.test(texte)) motifs.push('securite');
-      if (/\b(humain|personne rÃ©elle|personne reelle|un agent|quelqu'un|quelqu un|parler Ã |parler a)\b/i.test(texte)) motifs.push('demande_humaine');
+      if (/\b(pirat|compromis|intrusion|fuite|vol de donn|ransomware|rançongiciel)/i.test(texte)) motifs.push('securite');
+      if (/\b(humain|personne réelle|personne reelle|un agent|quelqu'un|quelqu un|parler à|parler a)\b/i.test(texte)) motifs.push('demande_humaine');
       if (etat && etat.incertitudes >= 2) motifs.push('incertitude_repetee');
       var canal = ((analyse && analyse.intention === 'reclamation') || motifs.indexOf('juridique_ou_financier') > -1) ? 'support' : 'commercial';
       return { transferer: motifs.length > 0, motifs: motifs, canal: canal, contact: canal === 'support' ? CATALOGUE.contacts.support : CATALOGUE.contacts.devis };
@@ -287,9 +287,9 @@
       var but = f.besoin || f.probleme || (analyse ? analyse.intention : 'demande');
       var fait = [];
       if (f.appareil) fait.push('appareil : ' + f.appareil);
-      if (etat && etat.verifications && etat.verifications.length) fait.push('vÃ©rifiÃ© : ' + etat.verifications.join(', '));
-      if (etat && etat.reponses) fait.push('dÃ©jÃ  rÃ©pondu : ' + etat.reponses);
-      return 'Objectif : ' + String(but).slice(0, 160) + '\nDÃ©jÃ  fait : ' + (fait.join(' ; ') || 'aucune vÃ©rification menÃ©e');
+      if (etat && etat.verifications && etat.verifications.length) fait.push('vérifié : ' + etat.verifications.join(', '));
+      if (etat && etat.reponses) fait.push('déjà répondu : ' + etat.reponses);
+      return 'Objectif : ' + String(but).slice(0, 160) + '\nDéjà fait : ' + (fait.join(' ; ') || 'aucune vérification menée');
     },
     incertitude: function (etat) { etat = etat || {}; etat.incertitudes = (etat.incertitudes || 0) + 1; return etat; }
   };
@@ -298,7 +298,7 @@
   var parcours = {
     accueil: function (lang) {
       var t = {
-        fr: "Bonjour ! Je peux vous aider sur une question, un problÃ¨me technique ou une demande de devis. Que puis-je faire pour vous ?",
+        fr: "Bonjour ! Je peux vous aider sur une question, un problème technique ou une demande de devis. Que puis-je faire pour vous ?",
         en: "Hello! I can help with a question, a technical problem or a quote request. What can I do for you?",
         sw: "Habari! Naweza kusaidia kwa swali, tatizo la kiufundi au ombi la nukuu. Nikusaidie nini?",
         ln: "Mbote! Nakoki kosunga yo na motuna, mokakatano ya teknik to esengeli ya devis. Nakosalela yo nini?"
@@ -307,23 +307,23 @@
     },
     classer: function (message, etat) {
       var m = String(message || ''), faits = (etat && etat.faits) || {};
-      // voie 4 : frustration, demande d'humain, appareil d'un tiers, deux Ã©checs
-      if (/\b(humain|quelqu'un|quelqu un|personne rÃ©elle|personne reelle|responsable|parler Ã |parler a|un agent)\b/i.test(m)) return 4;
-      if (/\b(arnaque|inadmissible|rembours|plainte|rÃ©clamation|reclamation|toujours pas|aucune rÃ©ponse|aucune reponse|je suis dÃ©Ã§u|je suis decu|scandale)\b/i.test(m)) return 4;
+      // voie 4 : frustration, demande d'humain, appareil d'un tiers, deux échecs
+      if (/\b(humain|quelqu'un|quelqu un|personne réelle|personne reelle|responsable|parler à|parler a|un agent)\b/i.test(m)) return 4;
+      if (/\b(arnaque|inadmissible|rembours|plainte|réclamation|reclamation|toujours pas|aucune réponse|aucune reponse|je suis déçu|je suis decu|scandale)\b/i.test(m)) return 4;
       if (securite.verifier(m).motifs.indexOf('tiers') > -1) return 4;
       if (etat && etat.echecs >= 2) return 4;
       // voie 3 : devis, facture, contrat, abonnement
-      if (/\b(devis|facture|contrat|abonnement|tarif|prix|combien|coÃ»t|cout|budget|paiement)\b/i.test(m)) return 3;
+      if (/\b(devis|facture|contrat|abonnement|tarif|prix|combien|coût|cout|budget|paiement)\b/i.test(m)) return 3;
       // voie 2 : incident technique
-      if (/\b(panne|lent|ne dÃ©marre|ne demarre|bloqu|erreur|virus|Ã©cran bleu|ecran bleu|ne fonctionne|ne marche plus|cassÃ©|casse|does not work|not working|broken|printer|imprimante|wifi|rÃ©seau|reseau)\b/i.test(m)) return 2;
+      if (/\b(panne|lent|ne démarre|ne demarre|bloqu|erreur|virus|écran bleu|ecran bleu|ne fonctionne|ne marche plus|cassé|casse|does not work|not working|broken|printer|imprimante|wifi|réseau|reseau)\b/i.test(m)) return 2;
       return 1;
     },
     consigne: function (voie) {
       var t = {
-        1: "RÃ©ponds uniquement avec les informations confirmÃ©es du catalogue et des consignes. Si l'information manque, dis-le franchement et propose un contact humain.",
-        2: "Demande ce que le client tentait de faire, ce qui s'est produit Ã  la place, et le message d'erreur exact. Propose une seule Ã©tape Ã  la fois, puis attends le rÃ©sultat.",
-        3: "Ne donne jamais de montant : prÃ©pare une demande de devis et oriente vers WhatsApp 0814856353. Ne divulgue aucune donnÃ©e de compte.",
-        4: "Annonce que tu transmets Ã  un collÃ¨gue, recueille le nom, le contact et un rÃ©sumÃ© en une phrase, puis donne le canal adaptÃ©, sans promettre de dÃ©lai."
+        1: "Réponds uniquement avec les informations confirmées du catalogue et des consignes. Si l'information manque, dis-le franchement et propose un contact humain.",
+        2: "Demande ce que le client tentait de faire, ce qui s'est produit à la place, et le message d'erreur exact. Propose une seule étape à la fois, puis attends le résultat.",
+        3: "Ne donne jamais de montant : prépare une demande de devis et oriente vers WhatsApp 0814856353. Ne divulgue aucune donnée de compte.",
+        4: "Annonce que tu transmets à un collègue, recueille le nom, le contact et un résumé en une phrase, puis donne le canal adapté, sans promettre de délai."
       };
       return t[voie] || t[1];
     },
@@ -334,7 +334,7 @@
     echec: function (etat) { etat = etat || {}; etat.echecs = (etat.echecs || 0) + 1; return etat; }
   };
 
-  /* ---------- faÃ§ade ---------- */
+  /* ---------- façade ---------- */
   function traiter(message, etat) {
     etat = conversation.memoire(etat || {}, message);
     etat.dernierMessage = message;
@@ -344,7 +344,7 @@
     var secu = securite.verifier(message);
     var fiche = { langue: l, analyse: analyse, agent: route.agent, securite: secu };
     if (analyse.intention === 'identite') fiche.reponse = identite.presentation(l);
-    else if (analyse.intention === 'services') fiche.reponse = connaissance.piliers().join(' Â· ');
+    else if (analyse.intention === 'services') fiche.reponse = connaissance.piliers().join(' · ');
     else if (analyse.intention === 'diagnostic') fiche.plan = diagnostic.plan(analyse.domaine, etat);
     else if (analyse.intention === 'devis') fiche.qualification = commercial.qualifier(etat);
     fiche.voie = parcours.classer(message, etat);
@@ -455,7 +455,7 @@ function propre(texte, max) {
 // Blocage en sortie : aucun montant, aucune ville, aucun delai invente.
 function garde(texte) {
   const prix = /(\d[\d .]{2,})\s*(fc|cdf|\$|usd|euros?)/i;
-  const adresse = /(bunia|kinshasa|goma|bukavu|si[eÃ¨]ge social|notre adresse)/i;
+  const adresse = /(bunia|kinshasa|goma|bukavu|si[eè]ge social|notre adresse)/i;
   if (prix.test(texte) || adresse.test(texte)) return false;
   return true;
 }
@@ -463,8 +463,8 @@ function garde(texte) {
 function reponseSure(langue) {
   if (langue === 'en') return 'I prefer to have this confirmed by our team. Write to us on WhatsApp at ' + IDENTITE.devis + ' for an accurate quote.';
   if (langue === 'sw') return 'Afadhali timu yetu ithibitishe hili. Tuandikie WhatsApp ' + IDENTITE.devis + ' kupata bei kamili.';
-  if (langue === 'ln') return 'Nabombi Ã©quipe na biso endimisa yango. Koma na WhatsApp ' + IDENTITE.devis + ' mpo na devis ya solo.';
-  return 'Je prÃ©fÃ¨re faire confirmer ce point par notre Ã©quipe. Ãcrivez-nous sur WhatsApp au ' + IDENTITE.devis + ' pour un devis prÃ©cis.';
+  if (langue === 'ln') return 'Nabombi équipe na biso endimisa yango. Koma na WhatsApp ' + IDENTITE.devis + ' mpo na devis ya solo.';
+  return 'Je préfère faire confirmer ce point par notre équipe. Écrivez-nous sur WhatsApp au ' + IDENTITE.devis + ' pour un devis précis.';
 }
 
 async function appelModele(env, systeme, messages) {
@@ -543,7 +543,7 @@ async function chat(env, request, origin) {
   if (decision.voie === 4) {
     await env.DB.prepare('INSERT INTO handoffs (id, conversation_id, reason, summary, requested_by) VALUES (?, ?, ?, ?, ?)').bind(crypto.randomUUID(), convId, (decision.handoff && decision.handoff.motif) || 'demande_humaine', (decision.resumeInterne || '').slice(0, 500), 'moteur').run();
     await env.DB.prepare('UPDATE conversations SET status = ?, updated_at = datetime(\'now\') WHERE id = ?').bind('handoff', convId).run();
-    const msg = decision.consigneVoie && decision.consigneVoie.texte ? decision.consigneVoie.texte : 'Je transmets votre demande Ã  un collÃ¨gue. Vous pouvez aussi Ã©crire au ' + IDENTITE.devis + '.';
+    const msg = decision.consigneVoie && decision.consigneVoie.texte ? decision.consigneVoie.texte : 'Je transmets votre demande à un collègue. Vous pouvez aussi écrire au ' + IDENTITE.devis + '.';
     await env.DB.prepare('INSERT INTO messages (id, conversation_id, seq, role, content, lang) VALUES (?, ?, ?, ?, ?, ?)').bind(crypto.randomUUID(), convId, seq + 1, 'assistant', msg, langue).run();
     if (env.NOTIFY) await env.NOTIFY.send({ type: 'handoff', conversationId: convId, resume: decision.resumeInterne || '' });
     return json({ conversationId: convId, reponse: msg, langue, voie: 4, agent: decision.agent }, 200, origin);
