@@ -455,7 +455,7 @@ function propre(texte, max) {
 // Blocage en sortie : aucun montant, aucune ville, aucun delai invente.
 function garde(texte) {
   const prix = /(\d[\d .]{2,})\s*(fc|cdf|\$|usd|euros?)/i;
-  const adresse = /(bunia|kinshasa|goma|bukavu|si[eè]ge social|notre adresse)/i;
+  const adresse = /\b(avenue|av\.|rue|boulevard|quartier|commune|siège social|notre adresse)\b/i;
   if (prix.test(texte) || adresse.test(texte)) return false;
   return true;
 }
