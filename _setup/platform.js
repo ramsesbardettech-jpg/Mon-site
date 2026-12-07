@@ -109,9 +109,9 @@
       var nom = m.match(/\b(?:je m'appelle|mon nom est|i am|my name is)\s+([A-ZÉÈÀ][\wéèàç'-]{1,30})/i);
       if (nom) etat.faits.nom = nom[1];
       var appareil = m.match(/\b(ordinateur|pc|portable|laptop|imprimante|serveur|telephone|téléphone|smartphone|routeur|switch)\b/i);
-      if (appareil) etat.faits.appareil = appareil[1].toLowerCase();
+      if (appareil) etat.faits.appareil = String(appareil[1] || appareil[0]).toLowerCase();
       var societe = m.match(/\b(?:mon entreprise|notre entreprise|société|societe|ong|école|ecole|boutique)\b/i);
-      if (societe) etat.faits.organisation = societe[1].toLowerCase();
+      if (societe) etat.faits.organisation = String(societe[1] || societe[0]).toLowerCase();
       if (!etat.faits.probleme && /\b(panne|lent|bloqu|erreur|ne démarre|ne demarre|tombe|virus|cassé|casse)\b/i.test(m)) etat.faits.probleme = m.slice(0, 240);
       return etat;
     }
