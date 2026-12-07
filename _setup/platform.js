@@ -230,7 +230,7 @@
     chercher: function (mot) {
       var q = String(mot || '').toLowerCase(), out = [];
       CATALOGUE.piliers.forEach(function (p) {
-        if (p.nom.toLowerCase().indexOf(q) > -1 || p.resume.toLowerCase().indexOf(q) > -1) out.push(p.nom);
+        if (String(p.nom||'').toLowerCase().indexOf(q) > -1 || String(p.resume||'').toLowerCase().indexOf(q) > -1) out.push(p.nom);
         p.prestations.forEach(function (s) { if (s.toLowerCase().indexOf(q) > -1) out.push(p.nom + ' — ' + s); });
       });
       ['btp', 'hydraulique'].forEach(function (k) {
@@ -524,7 +524,11 @@ async function chat(env, request, origin) {
 
   const E = globalThis.RamsCodEngine;
   const etat = corps.etat || {};
-  const decision = E.traiter(texte, etat);
+  let decision;
+  try { decision = E.traiter(texte, etat); }
+  catch (err) {
+    return json({ reponse: 'Je préfère faire confirmer ce point par notre équipe. Écrivez-nous sur WhatsApp au ' + IDENTITE.devis + ' pour un devis précis.', langue: 'fr', agent: 'agent.accueil', voie: 0, conversationId: corps.conversationId || null }, 200, origin);
+  }
   const langue = decision.langue || 'fr';
 
   let convId = corps.conversationId;
