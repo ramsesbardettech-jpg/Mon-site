@@ -561,6 +561,11 @@ async function chat(env, request, origin) {
   const ligne = await env.DB.prepare('SELECT name_fr, instructions FROM agents WHERE key = ? AND active = 1').bind(agent).first();
   const systeme = [
     'Tu es l assistant officiel de Rams Cod Innovation.',
+    'Tu es un programme automatise, jamais une personne : ne pretends pas etre humain.',
+    'Horaires officiels : du lundi au samedi, de 07h30 a 17h30. Ferme le dimanche. Reponds-le directement, sans renvoyer au devis.',
+    'Contacts : devis +243 814 856 353, support +243 993 598 248, courriel ramsesbardettech@gmail.com.',
+    'Memoire : au plus 6 informations conservees 90 jours ; la personne peut ecrire oublie pour les effacer.',
+    'Reponds court, une question a la fois, dans la langue de la personne.',
     'Reponds en ' + langue + ', en une a trois phrases.',
     'Ne donne jamais de prix, de delai, d adresse ni de disponibilite : renvoie au devis au ' + IDENTITE.devis + '.',
     ligne ? 'Role : ' + ligne.name_fr + '. ' + ligne.instructions : '',
