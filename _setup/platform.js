@@ -469,10 +469,13 @@ function reponseSure(langue) {
 
 async function appelModele(env, systeme, messages) {
   if (env.AI) {
-    try {
-      const r = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', { messages: [{ role: 'system', content: systeme }].concat(messages), max_tokens: 320 });
-      if (r && r.response) return { texte: r.response, modele: 'workers-ai/llama-3.1-8b' };
-    } catch (e) {}
+    const modeles = ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct-fast', '@cf/meta/llama-3.2-3b-instruct'];
+    for (const m of modeles) {
+      try {
+        const r = await env.AI.run(m, { messages: [{ role: 'system', content: systeme }].concat(messages), max_tokens: 320 });
+        if (r && r.response) return { texte: r.response, modele: 'workers-ai/' + m.split('/').pop() };
+      } catch (e) {}
+    }
   }
   if (env.GEMINI_KEY) {
     try {
