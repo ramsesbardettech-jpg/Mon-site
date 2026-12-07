@@ -21,7 +21,7 @@
     ],
     btp: ['AutoCAD','Revit','Civil 3D','ArchiCAD','Tekla Structures','ETABS','SAP2000','Robot','STAAD.Pro','SketchUp','Navisworks','Allplan','Primavera P6','MS Project','QGIS','ArcGIS'],
     hydraulique: ['EPANET','WaterCAD','WaterGEMS','HEC-RAS','HEC-HMS','SWMM','HY-8','SewerGEMS','MIKE 11','MIKE 21'],
-    contacts: { devis: '0814856353', devisIntl: '243814856353', support: '243993598248', email: 'ramsesbardettech@gmail.com' }
+    contacts: { devis: '+243 814 856 353', devisIntl: '243814856353', support: '243993598248', email: 'ramsesbardettech@gmail.com' }
   };
 
   /* ---------- 1. identite.engine ---------- */
@@ -322,7 +322,7 @@
       var t = {
         1: "Réponds uniquement avec les informations confirmées du catalogue et des consignes. Si l'information manque, dis-le franchement et propose un contact humain.",
         2: "Demande ce que le client tentait de faire, ce qui s'est produit à la place, et le message d'erreur exact. Propose une seule étape à la fois, puis attends le résultat.",
-        3: "Ne donne jamais de montant : prépare une demande de devis et oriente vers WhatsApp 0814856353. Ne divulgue aucune donnée de compte.",
+        3: "Ne donne jamais de montant : prépare une demande de devis et oriente vers WhatsApp +243 814 856 353. Ne divulgue aucune donnée de compte.",
         4: "Annonce que tu transmets à un collègue, recueille le nom, le contact et un résumé en une phrase, puis donne le canal adapté, sans promettre de délai."
       };
       return t[voie] || t[1];
@@ -370,7 +370,7 @@
 
 const IDENTITE = {
   nom: 'Rams Cod Innovation',
-  devis: '0814856353',
+  devis: '+243 814 856 353',
   devisIntl: '243814856353',
   support: '243993598248',
   email: 'ramsesbardettech@gmail.com'
