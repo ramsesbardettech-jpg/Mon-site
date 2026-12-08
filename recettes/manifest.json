@@ -1,0 +1,11 @@
+{
+  "name": "Rams Cod Recettes provinciales",
+  "short_name": "Recettes",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B1B33",
+  "theme_color": "#0878F9",
+  "lang": "fr",
+  "description": "Système de gestion et de collecte des recettes provinciales — prototype Rams Cod Innovation"
+}
