@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RDC Tour — 26 provinces</title>
+<meta name="theme-color" content="#0b1d2a">
+<style>
+:root{
+  --bleu:#0a7fd0; --jaune:#fcd116; --rouge:#ce1126; --nuit:#08161f;
+  --sable:#f4ede0; --texte:#12222e;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--nuit);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+body{display:flex;justify-content:center}
+#app{width:100%;max-width:520px;height:100dvh;position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#123246 0%,#08161f 60%)}
+.screen{position:absolute;inset:0;display:none;flex-direction:column}
+.screen.on{display:flex}
+
+/* ---------- accueil ---------- */
+header.top{padding:calc(14px + env(safe-area-inset-top)) 18px 8px;display:flex;align-items:center;gap:12px}
+.flag{width:34px;height:24px;border-radius:4px;background:linear-gradient(160deg,#0a7fd0 0 100%);position:relative;overflow:hidden;flex:0 0 auto;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.flag:before{content:"";position:absolute;left:-30%;top:46%;width:150%;height:6px;background:var(--jaune);transform:rotate(-33deg)}
+.flag:after{content:"";position:absolute;left:-30%;top:58%;width:150%;height:7px;background:var(--rouge);transform:rotate(-33deg)}
+.titles h1{margin:0;font-size:17px;letter-spacing:.3px}
+.titles p{margin:2px 0 0;font-size:11.5px;opacity:.62}
+.badge{margin-left:auto;text-align:right;font-size:11px;opacity:.75;line-height:1.35}
+.badge b{font-size:19px;display:block;color:var(--jaune)}
+
+#mapWrap{flex:1;min-height:0;position:relative;padding:0 8px}
+svg#map{width:100%;height:100%;display:block}
+#map path{stroke:#08161f;stroke-width:1.4;cursor:pointer;transition:fill .25s,filter .25s}
+#map path.locked{fill:#1b3a4b}
+#map path.done{fill:#2f7d4f}
+#map path:hover,#map path:focus{filter:brightness(1.25)}
+#map path.sel{stroke:var(--jaune);stroke-width:3}
+#map .lbl{font-size:15px;font-weight:700;fill:#fff;paint-order:stroke;stroke:#08161f;stroke-width:3px;pointer-events:none}
+#map .pin{fill:var(--jaune);stroke:#08161f;stroke-width:1.5;pointer-events:none}
+.legend{display:flex;gap:14px;justify-content:center;font-size:11px;opacity:.7;padding:0 0 6px}
+.legend i{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:5px}
+footer.home{padding:6px 18px calc(16px + env(safe-area-inset-bottom));display:flex;gap:10px}
+button{font:inherit;border:0;border-radius:14px;padding:14px 16px;font-weight:650;letter-spacing:.2px;cursor:pointer;background:#17394c;color:#dff0fa;transition:transform .12s,filter .2s}
+button:active{transform:scale(.97)}
+button.primary{background:linear-gradient(180deg,#0f8ad8,#0a6cae);color:#fff;box-shadow:0 8px 20px rgba(10,111,174,.45)}
+button.ghost{background:rgba(255,255,255,.08)}
+button.wide{flex:1}
+
+/* ---------- visite ---------- */
+#pano{position:absolute;inset:0;overflow:hidden;background:#000;touch-action:pan-y}
+#panoImg{position:absolute;top:0;left:0;height:100%;min-width:100%;will-change:transform;user-select:none;-webkit-user-drag:none;transition:none}
+#panoShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,10,16,.75) 0%,rgba(3,10,16,.05) 28%,rgba(3,10,16,.15) 52%,rgba(3,10,16,.92) 100%);pointer-events:none}
+.visitbar{position:relative;padding:calc(12px + env(safe-area-inset-top)) 16px 0;display:flex;align-items:flex-start;gap:10px;z-index:3}
+.visitbar h2{margin:0;font-size:20px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.visitbar .cap{font-size:12px;opacity:.85;margin-top:3px}
+.close{margin-left:auto;background:rgba(8,22,31,.6);padding:10px 13px;border-radius:50%;backdrop-filter:blur(6px);font-size:14px}
+.hint{position:absolute;left:0;right:0;bottom:44%;text-align:center;font-size:12px;opacity:.85;z-index:2;pointer-events:none;transition:opacity .6s}
+.hint span{background:rgba(8,22,31,.55);padding:7px 13px;border-radius:20px;backdrop-filter:blur(4px)}
+
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:16px 18px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(6,18,26,.0),rgba(6,18,26,.86) 22%,#06121a 55%);max-height:72%;overflow:auto;border-top-left-radius:22px;border-top-right-radius:22px}
+.sheet h3{margin:0 0 4px;font-size:16px;color:var(--jaune)}
+.sheet p{margin:0 0 12px;font-size:13.5px;line-height:1.5;color:#dbe9f2}
+.qbox{border-top:1px solid rgba(255,255,255,.12);padding-top:12px}
+.qbox .q{font-size:13.5px;font-weight:650;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;margin-bottom:8px;background:rgba(255,255,255,.09);padding:13px 14px;font-weight:550;font-size:13.5px;border-radius:12px}
+.opt.good{background:#1f7a46}
+.opt.bad{background:#8d2331}
+.opt:disabled{opacity:.55}
+.opt.good:disabled,.opt.bad:disabled{opacity:1}
+.feedback{font-size:13px;margin:2px 0 10px;min-height:18px}
+.stamp{position:absolute;top:26%;left:50%;transform:translate(-50%,-50%) scale(.4) rotate(-14deg);opacity:0;z-index:5;pointer-events:none;border:4px solid #ffd447;color:#ffd447;padding:10px 18px;border-radius:12px;font-weight:800;letter-spacing:2px;font-size:22px;text-shadow:0 0 12px rgba(0,0,0,.6);transition:all .45s cubic-bezier(.2,1.5,.4,1)}
+.stamp.show{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-9deg)}
+
+/* ---------- album ---------- */
+#album{padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));overflow:auto}
+#album h2{margin:0 0 4px;font-size:18px}
+#album .sub{font-size:12px;opacity:.65;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{border-radius:14px;overflow:hidden;background:#12303f;position:relative;min-height:104px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-size:12.5px;font-weight:650}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.card .ov{position:relative;z-index:2;text-shadow:0 1px 6px #000}
+.card .lk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,18,26,.82);z-index:3;font-size:11px;opacity:.9}
+.credits{font-size:10.5px;opacity:.45;margin-top:18px;line-height:1.5}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <section class="screen on" id="home">
+    <header class="top">
+      <div class="flag"></div>
+      <div class="titles">
+        <h1>RDC Tour</h1>
+        <p>Promenade dans les 26 provinces</p>
+      </div>
+      <div class="badge"><b id="tCount">0/26</b>provinces</div>
+    </header>
+    <div id="mapWrap"><svg id="map" viewBox="0 0 1000 988" preserveAspectRatio="xMidYMid meet"><g id="mapG"></g></svg></div>
+    <div class="legend"><span><i style="background:#1b3a4b"></i>À visiter</span><span><i style="background:#2f7d4f"></i>Visitée</span></div>
+    <footer class="home">
+      <button class="ghost" id="btnAlbum">Passeport</button>
+      <button class="primary wide" id="btnGo">Commencer la promenade</button>
+    </footer>
+  </section>
+
+  <section class="screen" id="visit">
+    <div id="pano"><img id="panoImg" alt=""></div>
+    <div id="panoShade"></div>
+    <div class="visitbar">
+      <div><h2 id="vName">—</h2><div class="cap" id="vCap"></div></div>
+      <button class="close" id="btnClose">✕</button>
+    </div>
+    <div class="hint" id="hint"><span>Glissez pour regarder autour de vous</span></div>
+    <div class="stamp" id="stamp">VISITÉ</div>
+    <div class="sheet">
+      <h3 id="sLieu">—</h3>
+      <p id="sTxt">—</p>
+      <div class="qbox" id="qbox"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="album">
+    <h2 id="alTitle">Passeport</h2>
+    <div class="sub" id="alSub">0 province visitée sur 26</div>
+    <div class="grid" id="alGrid"></div>
+    <div class="credits">Photographies : Wikimedia Commons, auteurs et licences indiqués sur chaque fiche. Carte des provinces : geoBoundaries (OpenStreetMap, ODbL).</div>
+    <div style="height:12px"></div>
+    <button class="ghost wide" id="btnBack">Retour à la carte</button>
+    <div style="height:8px"></div>
+  </section>
+
+</div>
+<script src="data.js"></script>
+<script>
+const D = window.RDC;
+const SAVE = 'rdctour_v1';
+let state = {done:{}, seen:{}};
+try{ const s = JSON.parse(localStorage.getItem(SAVE)||'{}'); if(s && s.done) state=s; }catch(e){}
+
+const $ = s=>document.querySelector(s);
+const mapG = $('#mapG');
+const W = D.w, H = D.h;
+
+/* ---------- carte ---------- */
+function drawMap(){
+  mapG.innerHTML = '';
+  D.provinces.forEach(p=>{
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d', p.d);
+    path.dataset.id = p.id;
+    path.setAttribute('class', state.done[p.id] ? 'done' : 'locked');
+    path.setAttribute('tabindex','0');
+    path.setAttribute('role','button');
+    path.setAttribute('aria-label', p.key);
+    path.addEventListener('click', ()=>openVisit(p.id));
+    mapG.appendChild(path);
+    const t = document.createElementNS('http://www.w3.org/2000/svg','text');
+    t.setAttribute('x', p.cx); t.setAttribute('y', p.cy+3);
+    t.setAttribute('text-anchor','middle');
+    t.setAttribute('class','lbl');
+  });
+}
+function refreshMap(){
+  [...mapG.children].forEach(el=>{
+    if(el.tagName!=='path') return;
+    el.setAttribute('class', state.done[el.dataset.id] ? 'done' : 'locked');
+  });
+  const n = Object.keys(state.done).length;
+  $('#tCount').textContent = n + '/26';
+  $('#alSub').textContent = n + ' province' + (n>1?'s':'') + ' visitée' + (n>1?'s':'') + ' sur 26';
+  $('#alTitle').textContent = n===26 ? 'Passeport complet 🎉' : 'Passeport';
+}
+
+/* ---------- visite ---------- */
+let cur = null, tx = 0, maxTx = 0, dragging=false, startX=0, startTx=0;
+
+function openVisit(id){
+  cur = D.provinces.find(p=>p.id===id);
+  $('#vName').textContent = cur.key;
+  $('#vCap').textContent = 'Chef-lieu : ' + cur.cap;
+  $('#sLieu').textContent = cur.lieu;
+  $('#sTxt').textContent = cur.txt + ' ' + cur.faits;
+  const img = $('#panoImg');
+  img.src = cur.img;
+  img.onload = ()=>{ resetPan(); };
+  img.onerror = ()=>{ img.style.display='none'; };
+  img.style.display='';
+  showScreen('visit');
+  $('#hint').style.opacity = 1;
+  setTimeout(()=>{ $('#hint').style.opacity = 0; }, 4200);
+  buildQuiz();
+}
+function resetPan(){
+  const img = $('#panoImg');
+  const wrap = $('#pano');
+  const h = wrap.clientHeight;
+  const w = h * (img.naturalWidth/img.naturalHeight || 1.6);
+  img.style.width = Math.max(w, wrap.clientWidth*1.15)+'px';
+  img.style.height = h+'px';
+  maxTx = Math.max(0, img.offsetWidth - wrap.clientWidth);
+  tx = maxTx/2; applyPan();
+}
+function applyPan(){
+  tx = Math.max(0, Math.min(maxTx, tx));
+  $('#panoImg').style.transform = 'translate3d(' + (-tx) + 'px,0,0)';
+}
+$('#pano').addEventListener('pointerdown', e=>{
+  dragging=true; startX=e.clientX; startTx=tx; $('#pano').setPointerCapture(e.pointerId);
+});
+$('#pano').addEventListener('pointermove', e=>{
+  if(!dragging) return;
+  tx = startTx - (e.clientX - startX); applyPan();
+});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>$('#pano').addEventListener(ev, ()=>{dragging=false;}));
+window.addEventListener('resize', ()=>{ if(cur && $('#visit').classList.contains('on')) resetPan(); });
+
+function buildQuiz(){
+  const box = $('#qbox');
+  if(state.done[cur.id]){
+    box.innerHTML = '<div class="feedback" style="opacity:.85">Province déjà visitée. Votre tampon est dans le passeport.</div>';
+    return;
+  }
+  const others = D.provinces.filter(p=>p.id!==cur.id).map(p=>p.cap);
+  const opts = [cur.cap, others[Math.floor(Math.random()*others.length)], others[Math.floor(Math.random()*others.length)]];
+  const uniq = [...new Set(opts)];
+  while(uniq.length<3){ const c = others[Math.floor(Math.random()*others.length)]; if(!uniq.includes(c)) uniq.push(c); }
+  uniq.sort(()=>Math.random()-.5);
+  box.innerHTML = '<div class="q">Quel est le chef-lieu de la province ?</div>' +
+    uniq.map(c=>'<button class="opt" data-c="'+c.replace(/"/g,'&quot;')+'">'+c+'</button>').join('') +
+    '<div class="feedback"></div>';
+  box.querySelectorAll('.opt').forEach(b=>b.addEventListener('click', ()=>{
+    const ok = b.dataset.c === cur.cap;
+    box.querySelectorAll('.opt').forEach(x=>{
+      x.disabled = true;
+      if(x.dataset.c===cur.cap) x.classList.add('good');
+    });
+    if(!ok) b.classList.add('bad');
+    const fb = box.querySelector('.feedback');
+    if(ok){
+      fb.innerHTML = '<b style="color:#8fe3ae">Bien vu.</b> Tampon ajouté au passeport.';
+      state.done[cur.id] = true; save(); refreshMap(); celebrate();
+    } else {
+      fb.innerHTML = 'Non : le chef-lieu est <b>' + cur.cap + '</b>.';
+      setTimeout(()=>{ state.done[cur.id]=true; save(); refreshMap(); celebrate(); }, 1500);
+    }
+  }));
+}
+function celebrate(){
+  const st = $('#stamp'); st.classList.add('show');
+  setTimeout(()=>st.classList.remove('show'), 1600);
+}
+function save(){ try{ localStorage.setItem(SAVE, JSON.stringify(state)); }catch(e){} }
+
+/* ---------- écrans ---------- */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on', s.id===id));
+  if(id==='album') drawAlbum();
+  if(id==='home') refreshMap();
+}
+$('#btnClose').addEventListener('click', ()=>{ cur=null; showScreen('home'); });
+$('#btnAlbum').addEventListener('click', ()=>showScreen('album'));
+$('#btnBack').addEventListener('click', ()=>showScreen('home'));
+$('#btnGo').addEventListener('click', ()=>{
+  const next = D.provinces.find(p=>!state.done[p.id]) || D.provinces[0];
+  openVisit(next.id);
+});
+
+function drawAlbum(){
+  const g = $('#alGrid'); g.innerHTML='';
+  D.provinces.forEach(p=>{
+    const c = document.createElement('div');
+    c.className='card';
+    c.innerHTML = '<img src="'+p.img+'" alt="" loading="lazy"><div class="ov">'+p.key+'<br><span style="font-weight:500;opacity:.75;font-size:11px">'+p.cap+'</span></div>' + (state.done[p.id]?'':'<div class="lk">🔒 à visiter</div>');
+    c.addEventListener('click', ()=>openVisit(p.id));
+    g.appendChild(c);
+  });
+}
+
+drawMap(); refreshMap();
+</script>
+</body>
+</html>
