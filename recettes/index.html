@@ -121,11 +121,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--bleu);bo
 }
 .modal .panel{background:var(--fond);border-radius:18px;max-width:520px;width:100%;padding:14px;margin:auto}
 @media print{
-  body *{visibility:hidden !important}
-  #sheet, #sheet *{visibility:visible !important}
-  #sheet{position:absolute;left:0;top:0;width:100%;border:0;box-shadow:none;padding:0}
-  .noprint{display:none !important}
+  @page{size:A4;margin:14mm}
   body{background:#fff;padding:0}
+  body.printing .app, body.printing .noprint{display:none !important}
+  body.printing .modal{position:static !important;inset:auto !important;background:#fff !important;
+    padding:0 !important;display:block !important;overflow:visible !important}
+  body.printing .panel{background:#fff !important;padding:0 !important;max-width:none !important;border-radius:0 !important}
+  body.printing #sheet{border:0 !important;box-shadow:none !important;border-radius:0 !important;padding:0 !important;margin:0 !important}
+  body.printing .tabs{display:none !important}
 }
 </style>
 </head>
@@ -411,7 +414,13 @@ function openReceipt(r){
   $("modal").classList.remove("hidden");
 }
 $("btnCloseModal").addEventListener("click", function(){ $("modal").classList.add("hidden"); });
-$("btnPrint").addEventListener("click", function(){ window.print(); });
+function lancerImpression(){
+  document.body.classList.add("printing");
+  try{ window.print(); }catch(e){}
+  setTimeout(function(){ document.body.classList.remove("printing"); }, 1500);
+}
+$("btnPrint").addEventListener("click", lancerImpression);
+window.addEventListener("afterprint", function(){ document.body.classList.remove("printing"); });
 $("modal").addEventListener("click", function(ev){ if(ev.target === $("modal")) $("modal").classList.add("hidden"); });
 
 /* ---------- liste des reçus ---------- */
