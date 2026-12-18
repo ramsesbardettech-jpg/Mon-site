@@ -1,6 +1,6 @@
-/* Rams Cod Innovation — widget de discussion (livrable 6)
-   Autonome, sans dépendance, isolé dans un Shadow DOM.
-   Le serveur décide de la langue, du ton et du transfert humain. */
+/* Rams Cod Innovation â widget de discussion (livrable 6)
+   Autonome, sans dÃ©pendance, isolÃ© dans un Shadow DOM.
+   Le serveur dÃ©cide de la langue, du ton et du transfert humain. */
 (function () {
   if (window.__ramsCodWidget) return;
   window.__ramsCodWidget = true;
@@ -14,15 +14,19 @@
   ];
 
   var TEXTES = {
-    fr: { titre: 'Rams Cod Innovation', sous: 'Assistant officiel', accueil: 'Bonjour et bienvenue chez Rams Cod Innovation. Je suis l\'assistant officiel. Comment puis-je vous aider ?', ph: 'Écrivez votre message…', devis: 'Demander un devis', sugg: ['Vos services ?', 'Créer un site web', 'Un devis, svp', 'Parler à un humain'], erreur: 'La connexion est interrompue. Écrivez-nous au ' + DEV + '.' },
-    en: { titre: 'Rams Cod Innovation', sous: 'Official assistant', accueil: 'Welcome to Rams Cod Innovation. I am the official assistant. How can I help you?', ph: 'Write your message…', devis: 'Request a quote', sugg: ['Your services?', 'Build a website', 'A quote, please', 'Talk to a person'], erreur: 'The connection dropped. Reach us on WhatsApp at ' + DEV + '.' },
-    sw: { titre: 'Rams Cod Innovation', sous: 'Msaidizi rasmi', accueil: 'Karibu Rams Cod Innovation. Mimi ni msaidizi rasmi. Naweza kukusaidiaje?', ph: 'Andika ujumbe wako…', devis: 'Omba bei', sugg: ['Huduma zenu?', 'Kutengeneza tovuti', 'Bei tafadhali', 'Kuzungumza na mtu'], errore: '', erreur: 'Muunganisho umekatika. Tuandikie WhatsApp ' + DEV + '.' },
-    ln: { titre: 'Rams Cod Innovation', sous: 'Mosungi ya mboka', accueil: 'Boyei malamu na Rams Cod Innovation. Nazali mosungi ya mboka. Nakoki kosalisa yo ndenge nini?', ph: 'Koma message na yo…', devis: 'Senga devis', sugg: ['Misala na bino?', 'Kosala site', 'Devis, svp', 'Kolobela na moto'], erreur: 'Connexion ekata. Koma na WhatsApp ' + DEV + '.' }
+    fr: { titre: 'Rams Cod Innovation', sous: 'Assistant officiel', accueil: 'Bonjour et bienvenue chez Rams Cod Innovation. Je suis l\'assistant officiel. Comment puis-je vous aider ?', ph: 'Ãcrivez votre messageâ¦', devis: 'Demander un devis', sugg: ['Vos services ?', 'CrÃ©er un site web', 'Un devis, svp', 'Parler Ã  un humain'], erreur: 'La connexion est interrompue. Ãcrivez-nous au ' + DEV + '.' },
+    en: { titre: 'Rams Cod Innovation', sous: 'Official assistant', accueil: 'Welcome to Rams Cod Innovation. I am the official assistant. How can I help you?', ph: 'Write your messageâ¦', devis: 'Request a quote', sugg: ['Your services?', 'Build a website', 'A quote, please', 'Talk to a person'], erreur: 'The connection dropped. Reach us on WhatsApp at ' + DEV + '.' },
+    sw: { titre: 'Rams Cod Innovation', sous: 'Msaidizi rasmi', accueil: 'Karibu Rams Cod Innovation. Mimi ni msaidizi rasmi. Naweza kukusaidiaje?', ph: 'Andika ujumbe wakoâ¦', devis: 'Omba bei', sugg: ['Huduma zenu?', 'Kutengeneza tovuti', 'Bei tafadhali', 'Kuzungumza na mtu'], errore: '', erreur: 'Muunganisho umekatika. Tuandikie WhatsApp ' + DEV + '.' },
+    ln: { titre: 'Rams Cod Innovation', sous: 'Mosungi ya mboka', accueil: 'Boyei malamu na Rams Cod Innovation. Nazali mosungi ya mboka. Nakoki kosalisa yo ndenge nini?', ph: 'Koma message na yoâ¦', devis: 'Senga devis', sugg: ['Misala na bino?', 'Kosala site', 'Devis, svp', 'Kolobela na moto'], erreur: 'Connexion ekata. Koma na WhatsApp ' + DEV + '.' }
   };
 
   var langue = (CONF.langue || 'fr');
   var conversationId = null;
   var etat = {};
+  try {
+    conversationId = window.localStorage.getItem('ramscod_conv') || null;
+    etat = JSON.parse(window.localStorage.getItem('ramscod_etat') || '{}') || {};
+  } catch (e) { conversationId = null; etat = {}; }
 
   var hote = document.createElement('div');
   hote.setAttribute('data-ramscod', '');
@@ -75,12 +79,12 @@
   panneau.setAttribute('role', 'dialog');
   panneau.setAttribute('aria-label', 'Assistant Rams Cod Innovation');
   panneau.innerHTML = [
-    '<header><div class="logo">RC</div><div><h1 id="t"></h1><p id="s"></p></div><button class="fermer" aria-label="Fermer">×</button></header>',
+    '<header><div class="logo">RC</div><div><h1 id="t"></h1><p id="s"></p></div><button class="fermer" aria-label="Fermer">Ã</button></header>',
     '<div class="langues"></div>',
     '<div class="fil" id="fil"></div>',
     '<div class="sugg" id="sugg"></div>',
-    '<form class="saisie"><input id="champ" autocomplete="off" maxlength="1200"><button type="submit">→</button></form>',
-    '<div class="pied"><a id="devis" target="_blank" rel="noopener"></a><span>Données conservées pour le suivi</span></div>'
+    '<form class="saisie"><input id="champ" autocomplete="off" maxlength="1200"><button type="submit">â</button></form>',
+    '<div class="pied"><a id="devis" target="_blank" rel="noopener"></a><span>DonnÃ©es conservÃ©es pour le suivi</span></div>'
   ].join('');
   racine.appendChild(panneau);
 
@@ -136,7 +140,7 @@
     ajouter(texte, 'moi');
     var attente = document.createElement('div');
     attente.className = 'msg bot';
-    attente.textContent = '…';
+    attente.textContent = 'â¦';
     fil.appendChild(attente);
     fil.scrollTop = fil.scrollHeight;
     try {
@@ -149,9 +153,10 @@
       attente.remove();
       if (d && d.reponse) {
         conversationId = d.conversationId || conversationId;
+        try { if (conversationId) window.localStorage.setItem('ramscod_conv', conversationId); } catch (e) {}
         ajouter(d.reponse, 'bot');
         if (d.langue) appliquerLangue(d.langue);
-        if (d.voie === 4 || d.transfert) ajouter('Un collègue prend le relais. Vous pouvez aussi écrire au ' + DEV + '.', 'bot');
+        if (d.voie === 4 || d.transfert) ajouter('Un collÃ¨gue prend le relais. Vous pouvez aussi Ã©crire au ' + DEV + '.', 'bot');
       } else {
         ajouter(TEXTES[langue].erreur, 'bot');
       }
