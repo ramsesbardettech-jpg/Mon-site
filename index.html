@@ -680,7 +680,10 @@ function buildChatPayload({ messages, cid, memoire }) {
     .filter((m) => m && (m.role === "user" || m.role === "assistant") && m.content)
     .slice(-MAX_MESSAGES_SENT)
     .map((m) => ({ role: m.role, content: String(m.content).slice(0, 6000) }));
-  return { messages: clean, cid: String(cid || ""), memoire: Boolean(memoire) };
+  const derniers = clean.filter((m) => m.role === "user");
+  let conv = "";
+  try { conv = window.localStorage.getItem("rcp_conv_id") || ""; } catch { conv = ""; }
+  return { message: derniers.length ? derniers[derniers.length - 1].content : "", conversationId: conv || undefined, messages: clean, cid: String(cid || ""), memoire: Boolean(memoire) };
 }
 async function sendChat({ messages, cid, memoire, signal }) {
   const payload = buildChatPayload({ messages, cid, memoire });
@@ -695,8 +698,10 @@ async function sendChat({ messages, cid, memoire, signal }) {
   try { data = await response.json(); } catch { data = {}; }
   if (response.status === 429) throw new ApiError("Limite temporaire atteinte", 429, "rate");
   if (!response.ok) throw new ApiError(data.error || data.message || "Erreur serveur", response.status, "server");
-  if (!data.reply) throw new ApiError("Réponse vide du serveur", response.status, "empty");
-  return { reply: String(data.reply), engine: data.moteur || "auto" };
+  const rep = data.reply || data.reponse || "";
+  if (!rep) throw new ApiError("Réponse vide du serveur", response.status, "empty");
+  if (data.conversationId) { try { window.localStorage.setItem("rcp_conv_id", String(data.conversationId)); } catch {} }
+  return { reply: String(rep), engine: data.moteur || data.modele || "auto" };
 }
 async function forgetMemory(cid) {
   let response;
