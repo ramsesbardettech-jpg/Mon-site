@@ -686,7 +686,7 @@ async function sendChat({ messages, cid, memoire, signal }) {
   const payload = buildChatPayload({ messages, cid, memoire });
   let response;
   try {
-    response = await fetch(API_BASE, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), signal });
+    response = await fetch(API_BASE + "/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), signal });
   } catch (error) {
     if (error && error.name === "AbortError") throw error;
     throw new ApiError("Réseau indisponible", 0, "network");
@@ -701,7 +701,7 @@ async function sendChat({ messages, cid, memoire, signal }) {
 async function forgetMemory(cid) {
   let response;
   try {
-    response = await fetch(API_BASE, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "oubli", cid: String(cid || "") }) });
+    response = await fetch(API_BASE + "/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "oubli", cid: String(cid || "") }) });
   } catch { throw new ApiError("Réseau indisponible", 0, "network"); }
   let data = {};
   try { data = await response.json(); } catch { data = {}; }
